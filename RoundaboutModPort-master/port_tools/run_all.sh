@@ -6,3 +6,5 @@ for i in 1 2 3; do python3 01_resource_location.py "$ROOT" | grep -v ' 0 constru
 python3 03_synched_data.py "$ROOT"
 python3 04_render_color.py "$ROOT"
 python3 06_signatures.py "$ROOT"
+python3 07_effects.py "$ROOT"
+python3 08_renames.py "$ROOT"

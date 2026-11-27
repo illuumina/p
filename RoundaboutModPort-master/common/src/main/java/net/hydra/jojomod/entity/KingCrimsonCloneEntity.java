@@ -287,10 +287,8 @@ public class KingCrimsonCloneEntity extends CloneEntity {
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(JUMPING)) {
-            super.defineSynchedData(builder);
-            builder.define(JUMPING, false);
-        }
+        super.defineSynchedData(builder);
+        builder.define(JUMPING, false);
     }
 
     private void redirectAggroBackToPlayer() {

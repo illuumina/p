@@ -307,10 +307,8 @@ public class Zombiefish extends PathfinderMob {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(CONTROLLER)) {
-            super.defineSynchedData(builder);
-            builder.define(CONTROLLER, -1);
-        }
+        super.defineSynchedData(builder);
+        builder.define(CONTROLLER, -1);
     }
 
     @Override

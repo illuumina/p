@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.core.Holder;
 import com.google.common.collect.Lists;
 import com.mojang.authlib.GameProfile;
 
@@ -634,7 +635,7 @@ public class PowersDiverDown extends NewPunchingStand {
     // used for zombie ai
     private boolean hasHarmfulEffects(LivingEntity entity) {
         for (MobEffectInstance instance : entity.getActiveEffects()) {
-            if (instance.getEffect().getCategory() == MobEffectCategory.HARMFUL) {
+            if (instance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL) {
                 return true;
             }
         }
@@ -4457,10 +4458,10 @@ public class PowersDiverDown extends NewPunchingStand {
         boolean hadSlowness = false;
 
         // get all the harmful effects
-        List<MobEffect> negativeEffects = new ArrayList<>();
+        List<Holder<MobEffect>> negativeEffects = new ArrayList<>();
         for (MobEffectInstance instance : targetLiving.getActiveEffects()) {
-            MobEffect effect = instance.getEffect();
-            if (effect.getCategory() == MobEffectCategory.HARMFUL) {
+            Holder<MobEffect> effect = instance.getEffect();
+            if (effect.value().getCategory() == MobEffectCategory.HARMFUL) {
                 if (!ClientNetworking.getAppropriateConfig().diverDownSettings.advancedClearEffect && MainUtil.isSpecialEffect(effect)) {
                     continue;
                 }
@@ -4473,7 +4474,7 @@ public class PowersDiverDown extends NewPunchingStand {
         if (negativeEffects.isEmpty()) return;
 
         // Remove all the effects
-        for (MobEffect effect : negativeEffects) {
+        for (Holder<MobEffect> effect : negativeEffects) {
             targetLiving.removeEffect(effect);
         }
 
@@ -4638,8 +4639,8 @@ public class PowersDiverDown extends NewPunchingStand {
         }
 
         for (MobEffectInstance instance : effects) {
-            MobEffect effect = instance.getEffect();
-            if (effect.getCategory() == MobEffectCategory.HARMFUL) {
+            Holder<MobEffect> effect = instance.getEffect();
+            if (effect.value().getCategory() == MobEffectCategory.HARMFUL) {
                 emergeServer();
             }
         }
@@ -4648,7 +4649,7 @@ public class PowersDiverDown extends NewPunchingStand {
         for (MobEffectInstance effect : effects) {
             int newDuration = effect.getDuration();
             // make potions with durations longer
-            if (!effect.getEffect().isInstantenous()) {
+            if (!effect.getEffect().value().isInstantenous()) {
                 newDuration = (int) (effect.getDuration() + 600); // extra 30 seconds
             }
             int newAmplifier = effect.getAmplifier() + ClientNetworking.getAppropriateConfig().diverDownSettings.potionStrengthBoost;

@@ -294,11 +294,9 @@ public class GentlyWeepsEntity extends WhiteAlbumFreezingEntity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(BLED)) {
-            super.defineSynchedData(builder);
-            builder.define(BLED, false);
-            builder.define(ATTACHED, -1);
-        }
+        super.defineSynchedData(builder);
+        builder.define(BLED, false);
+        builder.define(ATTACHED, -1);
     }
 
 }

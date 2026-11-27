@@ -1756,7 +1756,7 @@ public class PowersKingNothing extends NewDashPreset {
         }
         int ench = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, weapon);
         if (ench >= 1) {
-            target.setSecondsOnFire(ench * 4);
+            target.igniteForSeconds(ench * 4);
         }
     }
 

@@ -1442,7 +1442,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
                         || PowerTypes.isInADifferentExistence(target, owner)) {
                     continue;
                 }
-                target.setSecondsOnFire(5);
+                target.igniteForSeconds(5);
             }
             return;
         }
@@ -1697,7 +1697,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
                 serverLevel.sendParticles(ParticleTypes.FLAME, bodyPos.x, bodyPos.y, bodyPos.z,
                         20, 0.3, 0.4, 0.3, 0.05);
             }
-            holder.setSecondsOnFire(5);
+            holder.igniteForSeconds(5);
             holder.hurt(level.damageSources().onFire(), 3.0F);
             return;
         }

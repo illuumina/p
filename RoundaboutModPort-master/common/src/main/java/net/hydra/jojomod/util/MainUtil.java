@@ -1,5 +1,6 @@
 package net.hydra.jojomod.util;
 
+import net.minecraft.core.Holder;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
@@ -261,10 +262,10 @@ public class MainUtil {
     public static final Map<Item, Boolean> GOLD_EXPERIENCE_IS_BABY = new HashMap<>();
     public static final List<Item> GOLD_EXPERIENCE_DISGUISE_ITEMS = new ArrayList<>();
 
-    public static final Map<Item, List<MobEffect>> foodCuresThat = new HashMap<>();
-    public static final Map<Item, List<MobEffect>> foodAddsThat = new HashMap<>();
+    public static final Map<Item, List<Holder<MobEffect>>> foodCuresThat = new HashMap<>();
+    public static final Map<Item, List<Holder<MobEffect>>> foodAddsThat = new HashMap<>();
     public static final Map<Item, List<String>> specialFoodRemoves = new HashMap<>();
-    public static MobEffect pearlJamFallback;
+    public static Holder<MobEffect> pearlJamFallback;
     public static final Map<Item, Pair<ParticleOptions, String>> foodParticles = new HashMap<>();
     public static Pair<ParticleOptions, String> foodParticleFallback;
 
@@ -353,7 +354,7 @@ public class MainUtil {
     }
 
     public static boolean isEffectBanishable(MobEffectInstance mei) {
-        ResourceLocation rl = BuiltInRegistries.MOB_EFFECT.getKey(mei.getEffect());
+        ResourceLocation rl = BuiltInRegistries.MOB_EFFECT.getKey(mei.getEffect().value());
         if (occultChargeEffectsToBanish != null && !occultChargeEffectsToBanish.isEmpty() && rl != null
                 && occultChargeEffectsToBanish.contains(rl.toString())) {
             return true;
@@ -2578,7 +2579,7 @@ public class MainUtil {
                         break;
                     }
                     if (!value.fireImmune()) {
-                        value.setSecondsOnFire(15);
+                        value.igniteForSeconds(15);
                         float np = power;
                         if (value instanceof LivingEntity) {
                             ((StandUser) value).roundabout$setGasolineTime(-1);
@@ -3017,7 +3018,7 @@ public class MainUtil {
         return isSpecialEffect(value.getEffect());
     }
 
-    public static boolean isSpecialEffect(MobEffect value) {
+    public static boolean isSpecialEffect(Holder<MobEffect> value) {
         return value.equals(ModEffects.BLEED)
                 || value.equals(ModEffects.FACELESS)
                 || value.equals(ModEffects.BANISH)
@@ -3038,7 +3039,7 @@ public class MainUtil {
                 || value.equals(ModEffects.RECONSTRUCTION);
     }
 
-    public static boolean hidesPotionEffectSwirl(MobEffect value) {
+    public static boolean hidesPotionEffectSwirl(Holder<MobEffect> value) {
         return value.equals(ModEffects.BLEED)
                 || value.equals(ModEffects.CAPTURING_LOVE)
                 || value.equals(ModEffects.FACELESS)

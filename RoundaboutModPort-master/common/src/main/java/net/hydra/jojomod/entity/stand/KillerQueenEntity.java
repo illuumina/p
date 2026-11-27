@@ -32,12 +32,8 @@ public class KillerQueenEntity extends FollowingStandEntity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        if (!this.entityData.hasItem(PLANTED_BITES_THE_DUST)) {
-            builder.define(PLANTED_BITES_THE_DUST, false);
-        }
-        if (!this.entityData.hasItem(BUBBLE_SHIELD_ACTIVE)) {
-            builder.define(BUBBLE_SHIELD_ACTIVE, false);
-        }
+        builder.define(PLANTED_BITES_THE_DUST, false);
+        builder.define(BUBBLE_SHIELD_ACTIVE, false);
     }
 
     public void setPlantedBitesTheDust(boolean value) {

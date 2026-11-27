@@ -161,10 +161,8 @@ public class FallenSpider extends FallenMob implements PlayerRideableJumping {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(DATA_FLAGS_ID)) {
-            super.defineSynchedData(builder);
-            builder.define(DATA_FLAGS_ID, (byte) 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(DATA_FLAGS_ID, (byte) 0);
     }
 
 

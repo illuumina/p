@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.pearl_jam;
 
+import net.minecraft.core.Holder;
 import com.mojang.datafixers.util.Pair;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.util.MainUtil;
@@ -80,14 +81,14 @@ public class EnergizedFoodEffectMixin {
                 }
                 if (MainUtil.foodCuresThat.containsKey($$0.getItem()) || MainUtil.foodAddsThat.containsKey($$0.getItem()) || MainUtil.specialFoodRemoves.containsKey($$0.getItem())) {
                     if (MainUtil.foodCuresThat.containsKey($$0.getItem())) {
-                        List<MobEffect> effects = MainUtil.foodCuresThat.get($$0.getItem());
-                        for (MobEffect effect : effects) {
+                        List<Holder<MobEffect>> effects = MainUtil.foodCuresThat.get($$0.getItem());
+                        for (Holder<MobEffect> effect : effects) {
                             $$2.removeEffect(effect);
                         }
                     }
                     if (MainUtil.foodAddsThat.containsKey($$0.getItem())) {
-                        List<MobEffect> effects = MainUtil.foodAddsThat.get($$0.getItem());
-                        for (MobEffect effect : effects) {
+                        List<Holder<MobEffect>> effects = MainUtil.foodAddsThat.get($$0.getItem());
+                        for (Holder<MobEffect> effect : effects) {
                             MobEffectInstance effectInstance = new MobEffectInstance(effect, 200);
                             $$2.addEffect(effectInstance);
                         }

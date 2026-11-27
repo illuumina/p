@@ -243,7 +243,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
         if (PowerTypes.hasStandActive(this) && ((StandUser)this).roundabout$getStandPowers().hasPassiveCombatMode()){
             return true;
         }
-        if (getEntityData().hasItem(ROUNDABOUT$COMBAT_MODE)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$COMBAT_MODE);
         } else {
             return false;
@@ -311,7 +311,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public void rdbt$setHairColorX(float color){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$HAIR_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             Rotations rot = ((Player) (Object) this).getEntityData().get(ROUNDABOUT$HAIR_COLOR);
             ((Player) (Object) this).getEntityData().set(ROUNDABOUT$HAIR_COLOR,
                     new Rotations(color,rot.getY(),rot.getZ()));
@@ -320,7 +320,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public void rdbt$setHairColorY(float color){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$HAIR_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             Rotations rot = ((Player) (Object) this).getEntityData().get(ROUNDABOUT$HAIR_COLOR);
             ((Player) (Object) this).getEntityData().set(ROUNDABOUT$HAIR_COLOR,
                     new Rotations(rot.getX(),color,rot.getZ()));
@@ -329,7 +329,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public void rdbt$setHairColorZ(float color){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$HAIR_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             Rotations rot = ((Player) (Object) this).getEntityData().get(ROUNDABOUT$HAIR_COLOR);
             ((Player) (Object) this).getEntityData().set(ROUNDABOUT$HAIR_COLOR,
                     new Rotations(rot.getX(),rot.getY(),color));
@@ -338,7 +338,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public float rdbt$getHairColorX(){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$HAIR_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             return ((Player) (Object) this).getEntityData().get(ROUNDABOUT$HAIR_COLOR).getX();
         }
         return rdbt$hairColorX;
@@ -346,7 +346,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public float rdbt$getHairColorY(){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$HAIR_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             return ((Player) (Object) this).getEntityData().get(ROUNDABOUT$HAIR_COLOR).getY();
         }
         return rdbt$hairColorY;
@@ -354,7 +354,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public float rdbt$getHairColorZ(){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$HAIR_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             return ((Player) (Object) this).getEntityData().get(ROUNDABOUT$HAIR_COLOR).getZ();
         }
         return rdbt$hairColorZ;
@@ -417,14 +417,14 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public void roundabout$setTeamColor(byte color){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$TEAM_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             ((Player) (Object) this).getEntityData().set(ROUNDABOUT$TEAM_COLOR, color);
         }
     }
     @Unique
     @Override
     public byte roundabout$getTeamColor(){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$TEAM_COLOR)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             return this.entityData.get(ROUNDABOUT$TEAM_COLOR);
         }
         return 0;
@@ -440,7 +440,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public void roundabout$setFate(byte style){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$FATE)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             if (roundabout$getFate() != style) {
                 roundabout$SetPos2(PlayerPosIndex.NONE);
                 this.getEntityData().set(ROUNDABOUT$FATE, style);
@@ -450,7 +450,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public byte roundabout$getFate(){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$FATE)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             return this.entityData.get(ROUNDABOUT$FATE);
         }
         return 0;
@@ -458,7 +458,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public void roundabout$setPower(byte style){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$POWERS)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             roundabout$SetPos2(PlayerPosIndex.NONE);
             this.getEntityData().set(ROUNDABOUT$POWERS, style);
         }
@@ -466,7 +466,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public void roundabout$setPowerWithPenalty(byte style){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$POWERS)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             roundabout$SetPos2(PlayerPosIndex.NONE);
             if (style != this.getEntityData().get(ROUNDABOUT$POWERS) && this.getEntityData().get(ROUNDABOUT$POWERS) != PowerTypes.NONE.ordinal()){
                 if (ClientNetworking.getAppropriateConfig().powersSettings.powerSwitchingPenalty) {
@@ -509,7 +509,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
     @Unique
     @Override
     public byte roundabout$getPower(){
-        if (((Player)(Object)this).getEntityData().hasItem(ROUNDABOUT$POWERS)) {
+        if ((((Player)(Object)this).getEntityData() != null)) {
             byte pows = this.entityData.get(ROUNDABOUT$POWERS);
             if (!level().isClientSide()) {
                 if (pows == PowerTypes.NONE.ordinal() && ((StandUser) this).roundabout$hasAStand()) {
@@ -2137,7 +2137,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
         if (PowerTypes.hasStandActive(this) && user.roundabout$getStandPowers().hasPassiveCombatMode()){
             return true;
         }
-        if (getEntityData().hasItem(ROUNDABOUT$COMBAT_MODE)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$COMBAT_MODE) && (((StandUser)this).roundabout$hasAStand() &&
                     user.roundabout$getStandPowers().hasStandActive(((LivingEntity) (Object)this)));
         } else {

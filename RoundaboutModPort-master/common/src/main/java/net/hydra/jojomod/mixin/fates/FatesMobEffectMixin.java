@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.fates;
 
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.hydra.jojomod.event.index.FateTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
@@ -14,10 +15,10 @@ public class FatesMobEffectMixin {
 
     /**You cannot get hurt while transformed*/
     @Inject(method = "applyEffectTick", at = @At(value = "HEAD"), cancellable = true)
-    protected void roundabout$applyEffectTick(LivingEntity $$0, int $$1, CallbackInfo ci) {
+    protected void roundabout$applyEffectTick(LivingEntity $$0, int $$1, CallbackInfoReturnable<Boolean> cir) {
         if (!$$0.level().isClientSide()) {
             if (FateTypes.hasBloodHunger($$0)) {
-                if (((MobEffect) (Object) this) == MobEffects.HUNGER) {
+                if (((MobEffect) (Object) this) == MobEffects.HUNGER.value()) {
                     $$0.removeEffect(MobEffects.HUNGER);
                 }
             }

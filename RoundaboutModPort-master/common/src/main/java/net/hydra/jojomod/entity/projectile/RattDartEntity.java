@@ -60,66 +60,66 @@ public class RattDartEntity extends AbstractArrow {
     private static final EntityDataAccessor<Boolean> ROUNDABOUT$BREAKS_BLOCKS = SynchedEntityData.defineId(RattDartEntity.class, EntityDataSerializers.BOOLEAN);
 
     public byte getShotType() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$TYPE)) {
+        if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$TYPE);
         }
         return BASIC;
     }
 
     public void setShotType(byte b) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$TYPE)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().set(ROUNDABOUT$TYPE,b);
         }
     }
 
     public int getBounces() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$BOUNCES)) {
+        if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$BOUNCES);
         }
         return 0;
     }
 
     public void setBounces(int i) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$BOUNCES)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().set(ROUNDABOUT$BOUNCES,i);
         }
     }
 
     public int getSuperthrowTicks() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$SUPER_THROWN)) {
+        if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$SUPER_THROWN);
         }
         return 0;
     }
 
     public void setSuperthrowTicks(int i) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$SUPER_THROWN)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().set(ROUNDABOUT$SUPER_THROWN,i);
         }
     }
 
     public boolean shouldParticle() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$PARTICLES)) {
+        if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$PARTICLES);
         }
         return false;
     }
 
     public void setParticle(boolean b) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$PARTICLES)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().set(ROUNDABOUT$PARTICLES,b);
         }
     }
 
     public boolean getBlockBreak() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$BREAKS_BLOCKS)) {
+        if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$BREAKS_BLOCKS);
         }
         return false;
     }
 
     public void setBlockBreak(boolean b) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$BREAKS_BLOCKS)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().set(ROUNDABOUT$BREAKS_BLOCKS,b);
         }
     }
@@ -133,13 +133,11 @@ public class RattDartEntity extends AbstractArrow {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        if (!this.getEntityData().hasItem(ROUNDABOUT$SUPER_THROWN)) {
-            builder.define(ROUNDABOUT$SUPER_THROWN, 0);
-            builder.define(ROUNDABOUT$BOUNCES, 0);
-            builder.define(ROUNDABOUT$TYPE, RattDartEntity.BASIC);
-            builder.define(ROUNDABOUT$PARTICLES, true);
-            builder.define(ROUNDABOUT$BREAKS_BLOCKS, false);
-        }
+        builder.define(ROUNDABOUT$SUPER_THROWN, 0);
+        builder.define(ROUNDABOUT$BOUNCES, 0);
+        builder.define(ROUNDABOUT$TYPE, RattDartEntity.BASIC);
+        builder.define(ROUNDABOUT$PARTICLES, true);
+        builder.define(ROUNDABOUT$BREAKS_BLOCKS, false);
     }
 
     public boolean disableMelt = false;
@@ -169,19 +167,19 @@ public class RattDartEntity extends AbstractArrow {
     @Override
     public void addAdditionalSaveData(CompoundTag $$0) {
         super.addAdditionalSaveData($$0);
-        if (this.getEntityData().hasItem(ROUNDABOUT$SUPER_THROWN)) {
+        if ((this.getEntityData() != null)) {
             $$0.putInt("superthrow_ticks",this.getEntityData().get(ROUNDABOUT$SUPER_THROWN));
         }
-        if (this.getEntityData().hasItem(ROUNDABOUT$BOUNCES)) {
+        if ((this.getEntityData() != null)) {
             $$0.putInt("bounces",this.getEntityData().get(ROUNDABOUT$BOUNCES));
         }
-        if (this.getEntityData().hasItem(ROUNDABOUT$TYPE)) {
+        if ((this.getEntityData() != null)) {
             $$0.putByte("type",this.getEntityData().get(ROUNDABOUT$TYPE));
         }
-        if (this.getEntityData().hasItem(ROUNDABOUT$PARTICLES)) {
+        if ((this.getEntityData() != null)) {
             $$0.putBoolean("particles",this.getEntityData().get(ROUNDABOUT$PARTICLES));
         }
-        if (this.getEntityData().hasItem(ROUNDABOUT$BREAKS_BLOCKS)) {
+        if ((this.getEntityData() != null)) {
             $$0.putBoolean("breaks",this.getEntityData().get(ROUNDABOUT$BREAKS_BLOCKS));
         }
         $$0.putBoolean("disableMelt",disableMelt);

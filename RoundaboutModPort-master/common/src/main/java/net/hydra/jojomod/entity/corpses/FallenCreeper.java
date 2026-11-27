@@ -62,12 +62,10 @@ public class FallenCreeper extends FallenMob implements PowerableMob {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(DATA_SWELL_DIR)) {
-            super.defineSynchedData(builder);
-            builder.define(DATA_SWELL_DIR, -1);
-            builder.define(DATA_IS_POWERED, false);
-            builder.define(DATA_IS_IGNITED, false);
-        }
+        super.defineSynchedData(builder);
+        builder.define(DATA_SWELL_DIR, -1);
+        builder.define(DATA_IS_POWERED, false);
+        builder.define(DATA_IS_IGNITED, false);
     }
 
 

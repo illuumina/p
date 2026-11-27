@@ -263,11 +263,9 @@ public class SurvivorEntity extends MultipleTypeStand {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(RANDOM_SIZE)) {
-            super.defineSynchedData(builder);
-            builder.define(RANDOM_SIZE, 0F);
-            builder.define(ACTIVATED, false);
-        }
+        super.defineSynchedData(builder);
+        builder.define(RANDOM_SIZE, 0F);
+        builder.define(ACTIVATED, false);
     }
 
     @Override

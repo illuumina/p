@@ -1,12 +1,13 @@
 package net.hydra.jojomod.access;
 
+import net.minecraft.core.Holder;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 
 public interface RoundaboutMobEffectFogFunction {
-    MobEffect getMobEffect();
+    Holder<MobEffect> getMobEffect();
 
     default boolean isEnabled(LivingEntity $$0, float $$1) {
         return $$0.hasEffect(this.getMobEffect());

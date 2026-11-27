@@ -59,10 +59,8 @@ public class TuskHoleEntity extends GroundPathfindingStandAttackEntity {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        if (!this.entityData.hasItem(VORTEX)) {
-            builder.define(VORTEX, false);
-            builder.define(CLINGING, Direction.DOWN);
-        }
+        builder.define(VORTEX, false);
+        builder.define(CLINGING, Direction.DOWN);
     }
 
     int lifespan = 100;

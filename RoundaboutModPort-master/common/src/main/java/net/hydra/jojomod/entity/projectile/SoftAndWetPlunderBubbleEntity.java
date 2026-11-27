@@ -1375,17 +1375,15 @@ public class SoftAndWetPlunderBubbleEntity extends SoftAndWetBubbleEntity {
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(PLUNDER_TYPE)){
-            super.defineSynchedData(builder);
-            builder.define(PLUNDER_TYPE, (byte)0);
-            builder.define(BLOCK_POS, BlockPos.ZERO);
-            builder.define(FINISHED, false);
-            builder.define(SINGULAR, false);
-            builder.define(RETURNING, false);
-            builder.define(HELD_ITEM, ItemStack.EMPTY);
-            builder.define(ENTITY_STOLEN, -1);
-            builder.define(LIQUID_STOLEN, -1);
-        }
+        super.defineSynchedData(builder);
+        builder.define(PLUNDER_TYPE, (byte)0);
+        builder.define(BLOCK_POS, BlockPos.ZERO);
+        builder.define(FINISHED, false);
+        builder.define(SINGULAR, false);
+        builder.define(RETURNING, false);
+        builder.define(HELD_ITEM, ItemStack.EMPTY);
+        builder.define(ENTITY_STOLEN, -1);
+        builder.define(LIQUID_STOLEN, -1);
     }
 
     @Override

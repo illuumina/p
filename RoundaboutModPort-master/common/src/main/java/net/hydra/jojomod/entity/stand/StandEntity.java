@@ -711,18 +711,16 @@ public abstract class StandEntity extends Mob implements NoVibrationEntity {
      */
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(FADE_OUT)) {
-            super.defineSynchedData(builder);
-            builder.define(FADE_OUT, (byte) 0);
-            builder.define(FADE_PERCENT, 100);
-            builder.define(USER_ID, -1);
-            builder.define(ANIMATION, (byte) 0);
-            builder.define(IDLE_ANIMATION, (byte) 0);
-            builder.define(HELD_ITEM, ItemStack.EMPTY);
-            builder.define(SKIN, (byte) 0);
-            builder.define(MELT_LEVEL, 0);
-            builder.define(BS_GRABBED, 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(FADE_OUT, (byte) 0);
+        builder.define(FADE_PERCENT, 100);
+        builder.define(USER_ID, -1);
+        builder.define(ANIMATION, (byte) 0);
+        builder.define(IDLE_ANIMATION, (byte) 0);
+        builder.define(HELD_ITEM, ItemStack.EMPTY);
+        builder.define(SKIN, (byte) 0);
+        builder.define(MELT_LEVEL, 0);
+        builder.define(BS_GRABBED, 0);
     }
 
 

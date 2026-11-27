@@ -639,7 +639,7 @@ public class PWBigMeteorEntity extends AbstractHurtingProjectile implements Unbu
                     PPW.addEXP(15, LE);
                     MainUtil.makeBleed(LE, 2, 100, gotten);
 
-                    LE.setSecondsOnFire(5);
+                    LE.igniteForSeconds(5);
                 }
             }
         }

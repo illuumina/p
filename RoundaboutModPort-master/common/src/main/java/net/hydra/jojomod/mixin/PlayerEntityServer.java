@@ -385,7 +385,7 @@ public abstract class PlayerEntityServer extends Player implements IPlayerEntity
             }
             // blaze jumpscare
             case 3 -> {
-                this.setSecondsOnFire(10);
+                this.igniteForSeconds(10);
                 for (int i = 0; i < 3; i++) {
                     double angle = (Math.PI * 2.0 / 3.0) * i;
                     Blaze blaze = EntityType.BLAZE.create(sl);
@@ -587,7 +587,7 @@ public abstract class PlayerEntityServer extends Player implements IPlayerEntity
 
         if (index == 3) {
             if (this.isInWater()) {
-                this.setSecondsOnFire(10);
+                this.igniteForSeconds(10);
                 if (ticks % 10 == 0) {
                     this.invulnerableTime = 0;
                     this.hurt(this.damageSources().lava(), 6.0F);

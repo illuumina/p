@@ -200,10 +200,8 @@ public class ParallelChestEntity extends Entity {
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(OPENED)) {
-            builder.define(OPENED, false);
-            builder.define(AMMO, false);
-        }
+        builder.define(OPENED, false);
+        builder.define(AMMO, false);
     }
     @Override
     public void addAdditionalSaveData(CompoundTag $$0) {

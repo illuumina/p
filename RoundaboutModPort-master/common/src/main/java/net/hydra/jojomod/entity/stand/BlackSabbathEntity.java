@@ -120,7 +120,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
             SynchedEntityData.defineId(BlackSabbathEntity.class, EntityDataSerializers.INT);
     public BlackSabbathEntity(EntityType<? extends Mob> entityType, Level world) {
         super(entityType, world);
-        this.setPathfindingMalus(BlockPathTypes.BLOCKED, -1.0F);
+        this.setPathfindingMalus(PathType.BLOCKED, -1.0F);
     }
 
     public static final byte
@@ -894,7 +894,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                 setDamageImmunityTicks(10);
                                 super.hurt(damageSource, 1);
                             } else {
-                                this.setSecondsOnFire(1);
+                                this.igniteForSeconds(1);
                                 setDamageImmunityTicks(10);
                             }
                         }
@@ -904,7 +904,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                     if (damageImmunityTicks < 1) {
                         if(pb.moveMode == 3 && this.getHealth() < this.getMaxHealth()) {
                             setDamageImmunityTicks(10);
-                            setSecondsOnFire(0);
+                            igniteForSeconds(0);
                             if(!this.level().isClientSide){
                                 heal(1);
                             }
@@ -917,7 +917,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                         if(pb.moveMode == 3 && this.getHealth() < this.getMaxHealth()) {
                             setDamageImmunityTicks(10);
                             if(!this.level().isClientSide){
-                                setSecondsOnFire(0);
+                                igniteForSeconds(0);
                                 heal(1);
                             }
                         }
@@ -1057,24 +1057,22 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(IS_RIDING)) {
-            super.defineSynchedData(builder);
-            builder.define(ANIMATION, (byte) 0);
-            builder.define(CRIPPLED, false);
-            builder.define(IS_RIDING, false);
-            builder.define(IS_HUNTING, false);
-            builder.define(IS_GRABBING, 0);
-            builder.define(SLIDER, 0);
-            builder.define(NOT_RENDER_IT, false);
-            builder.define(IS_STRAFING, false);
-            builder.define(IS_TRIDENT, false);
-            builder.define(MOVEMENT_MODE, 0);
-            builder.define(HELD_ITEM_BLACK_SABBATH, ItemStack.EMPTY);
-            builder.define(HAS_TARGETS, true);
-            builder.define(MUST_UNRENDER, false);
-            builder.define(SLIM_SOUL, false);
-            builder.define(SOUL_ID, 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(ANIMATION, (byte) 0);
+        builder.define(CRIPPLED, false);
+        builder.define(IS_RIDING, false);
+        builder.define(IS_HUNTING, false);
+        builder.define(IS_GRABBING, 0);
+        builder.define(SLIDER, 0);
+        builder.define(NOT_RENDER_IT, false);
+        builder.define(IS_STRAFING, false);
+        builder.define(IS_TRIDENT, false);
+        builder.define(MOVEMENT_MODE, 0);
+        builder.define(HELD_ITEM_BLACK_SABBATH, ItemStack.EMPTY);
+        builder.define(HAS_TARGETS, true);
+        builder.define(MUST_UNRENDER, false);
+        builder.define(SLIM_SOUL, false);
+        builder.define(SOUL_ID, 0);
     }
     @Override
     public void die(@NotNull DamageSource source) {
@@ -1486,7 +1484,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                         if (!pbs.blackSabbathTargets.contains(shadowHidTarget())) {
                                             if (!isBlackSabbathUnderLight()) {
                                                 setRidingEntity(shadowHidTarget());
-                                                setSecondsOnFire(0);
+                                                igniteForSeconds(0);
                                                 if(!level().isClientSide()) {
                                                     setRiding(true);
                                                     setUnrender(true);
@@ -1562,13 +1560,13 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                             if(!level().isClientSide()) {
                                                 setUnrender(true);
                                             }
-                                            setSecondsOnFire(0);
+                                            igniteForSeconds(0);
                                         } else {
                                             if (((this.getY() > targetSabbath().getY() && !hasLineOfSight(targetSabbath())) || ((targetSabbath() instanceof Allay || targetSabbath() instanceof Vex) && targetSabbath().getY() - this.getY() > 2) || ((targetSabbath() instanceof Allay || targetSabbath() instanceof Vex) && targetSabbath().getY() - this.getY() > 7.9)) || MainUtil.cheapDistanceTo2(this.getX(), this.getZ(), targetSabbath().getX(), targetSabbath().getZ()) > 1.5) {
                                                 if(!level().isClientSide()) {
                                                 setUnrender(true);
                                             }
-                                                setSecondsOnFire(0);
+                                                igniteForSeconds(0);
                                             } else {
                                                 if (lungeTicks < 1) {
                                                     if (getUnrender()) {
@@ -2141,7 +2139,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
             }
             int ench = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, item);
             if (ench >= 1) {
-                attacked.setSecondsOnFire((ench) * 4);
+                attacked.igniteForSeconds((ench) * 4);
             }
         }
     }

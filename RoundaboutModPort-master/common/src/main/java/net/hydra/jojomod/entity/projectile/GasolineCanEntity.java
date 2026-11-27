@@ -290,12 +290,10 @@ public class GasolineCanEntity extends ThrowableItemProjectile {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(ROUNDABOUT$SUPER_THROWN)) {
-            super.defineSynchedData(builder);
-            builder.define(ROUNDABOUT$SUPER_THROWN, false);
-            builder.define(ROUNDABOUT$LAUNCHED, false);
-            builder.define(ROUNDABOUT$LAUNCHER, 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(ROUNDABOUT$SUPER_THROWN, false);
+        builder.define(ROUNDABOUT$LAUNCHED, false);
+        builder.define(ROUNDABOUT$LAUNCHER, 0);
     }
 
     public void scatterGoo(BlockPos pos){

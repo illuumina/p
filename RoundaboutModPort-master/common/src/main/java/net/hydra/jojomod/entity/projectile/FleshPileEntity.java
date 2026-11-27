@@ -47,10 +47,8 @@ public class FleshPileEntity extends ThrowableItemProjectile {
             EntityDataSerializers.INT);
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(FLESH_COUNT)) {
-            super.defineSynchedData(builder);
-            builder.define(FLESH_COUNT, 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(FLESH_COUNT, 0);
     }
     public void setFleshCount(int amount) {this.entityData.set(FLESH_COUNT,amount);}
     public int getFleshCount() {return this.entityData.get(FLESH_COUNT);}

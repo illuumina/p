@@ -71,11 +71,9 @@ public class HarpoonEntity extends AbstractArrow {
 
         @Override
         protected void defineSynchedData(SynchedEntityData.Builder builder) {
-            if (!this.entityData.hasItem(ID_LOYALTY)) {
-                super.defineSynchedData(builder);
-                builder.define(ID_LOYALTY, (byte) 0);
-                builder.define(ID_FOIL, false);
-            }
+            super.defineSynchedData(builder);
+            builder.define(ID_LOYALTY, (byte) 0);
+            builder.define(ID_FOIL, false);
         }
 
         int maxAccel = 0;

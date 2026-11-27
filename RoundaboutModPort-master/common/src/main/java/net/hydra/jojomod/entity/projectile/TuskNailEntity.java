@@ -83,10 +83,8 @@ public class TuskNailEntity extends AbstractArrow {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        if (!this.entityData.hasItem(ROUNDABOUT$ACT)) {
-            builder.define(ROUNDABOUT$ACT, 1);
-            builder.define(ROUNDABOUT$BONUS, NONE);
-        }
+        builder.define(ROUNDABOUT$ACT, 1);
+        builder.define(ROUNDABOUT$BONUS, NONE);
     }
     @Override
     public void readAdditionalSaveData(CompoundTag $$0) {
@@ -96,8 +94,8 @@ public class TuskNailEntity extends AbstractArrow {
     }
     @Override
     public void addAdditionalSaveData(CompoundTag $$0) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$ACT)) {$$0.putInt("act",this.getEntityData().get(ROUNDABOUT$ACT));}
-        if (this.getEntityData().hasItem(ROUNDABOUT$BONUS)) {$$0.putByte("rb_extra",this.getEntityData().get(ROUNDABOUT$BONUS));}
+        if ((this.getEntityData() != null)) {$$0.putInt("act",this.getEntityData().get(ROUNDABOUT$ACT));}
+        if ((this.getEntityData() != null)) {$$0.putByte("rb_extra",this.getEntityData().get(ROUNDABOUT$BONUS));}
         super.addAdditionalSaveData($$0);
     }
 

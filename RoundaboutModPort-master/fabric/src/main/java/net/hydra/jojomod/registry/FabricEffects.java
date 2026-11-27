@@ -1,5 +1,6 @@
 package net.hydra.jojomod.registry;
 
+import net.minecraft.core.Holder;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IFireBlock;
 import net.hydra.jojomod.block.ModBlocks;
@@ -19,71 +20,71 @@ import net.minecraft.world.level.block.FireBlock;
 
 public class FabricEffects extends MobEffect{
 
-    public static final MobEffect BLEED = register("bleed", new FabricEffects(MobEffectCategory.HARMFUL, 11994666));
-    public static final MobEffect STITCHED = register("stitched", new FabricEffects(MobEffectCategory.NEUTRAL, 11994666));
-    public static final MobEffect HEX = register("hex", new FabricEffects(MobEffectCategory.HARMFUL, 11606258)); //old color 16762706
-    public static final MobEffect BANISH = register("banish", new FabricEffects(MobEffectCategory.NEUTRAL, 15099838)); //old color 16762706
-    public static final MobEffect DOOMED = register("doom", new FabricEffects(MobEffectCategory.HARMFUL, 0));
-    public static final MobEffect DOOM_IMMUNITY = register("doom_immunity", new FabricEffects(MobEffectCategory.BENEFICIAL, 0));
-    public static final MobEffect STAND_VIRUS = register("stand_virus", new FabricEffects(MobEffectCategory.HARMFUL, 9979490));
-    public static final MobEffect CAPTURING_LOVE = register("capturing_love", new FabricEffects(MobEffectCategory.BENEFICIAL, 16772988));
-    public static final MobEffect FACELESS = register("faceless", new FabricEffects(MobEffectCategory.HARMFUL, 10329495));
-    public static final MobEffect MELTING =
+    public static final Holder<MobEffect> BLEED = register("bleed", new FabricEffects(MobEffectCategory.HARMFUL, 11994666));
+    public static final Holder<MobEffect> STITCHED = register("stitched", new FabricEffects(MobEffectCategory.NEUTRAL, 11994666));
+    public static final Holder<MobEffect> HEX = register("hex", new FabricEffects(MobEffectCategory.HARMFUL, 11606258)); //old color 16762706
+    public static final Holder<MobEffect> BANISH = register("banish", new FabricEffects(MobEffectCategory.NEUTRAL, 15099838)); //old color 16762706
+    public static final Holder<MobEffect> DOOMED = register("doom", new FabricEffects(MobEffectCategory.HARMFUL, 0));
+    public static final Holder<MobEffect> DOOM_IMMUNITY = register("doom_immunity", new FabricEffects(MobEffectCategory.BENEFICIAL, 0));
+    public static final Holder<MobEffect> STAND_VIRUS = register("stand_virus", new FabricEffects(MobEffectCategory.HARMFUL, 9979490));
+    public static final Holder<MobEffect> CAPTURING_LOVE = register("capturing_love", new FabricEffects(MobEffectCategory.BENEFICIAL, 16772988));
+    public static final Holder<MobEffect> FACELESS = register("faceless", new FabricEffects(MobEffectCategory.HARMFUL, 10329495));
+    public static final Holder<MobEffect> MELTING =
             register("melting", new FabricEffects(MobEffectCategory.HARMFUL, 10329495)
-                            .addAttributeModifier(Attributes.MAX_HEALTH,"6107DE5E-7CE8-4030-940E-514C1F160890",-0.7, AttributeModifier.Operation.ADDITION)
+                            .addAttributeModifier(Attributes.MAX_HEALTH, ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "effect.melting"), -0.7, AttributeModifier.Operation.ADD_VALUE)
             );
-    public static final MobEffect STAND_MELTING =
+    public static final Holder<MobEffect> STAND_MELTING =
             register("stand_melting", new FabricEffects(MobEffectCategory.HARMFUL, 10329495)
             );
-    public static final MobEffect GRAVITY_FLIP =
+    public static final Holder<MobEffect> GRAVITY_FLIP =
             register("gravity_flip", new FabricEffects(MobEffectCategory.NEUTRAL, 4906114));
-    public static final MobEffect WARDING =
+    public static final Holder<MobEffect> WARDING =
             register("warding", new FabricEffects(MobEffectCategory.BENEFICIAL, 16760283));
-    public static final MobEffect SWITCH =
+    public static final Holder<MobEffect> SWITCH =
             register("switch", new FabricEffects(MobEffectCategory.HARMFUL, 9974431));
-    public static final MobEffect VAMPIRE_BLOOD =
+    public static final Holder<MobEffect> VAMPIRE_BLOOD =
             register("vampire_blood", new FabricEffects(MobEffectCategory.HARMFUL, 8662571));
-    public static final MobEffect SINGE =
+    public static final Holder<MobEffect> SINGE =
             register("singe", new FabricEffects(MobEffectCategory.HARMFUL, 15428404));
-    public static final MobEffect UNBALANCED =
+    public static final Holder<MobEffect> UNBALANCED =
             register("unbalanced", new FabricEffects(MobEffectCategory.HARMFUL, 2738639));
-    public static final MobEffect MOLD =
+    public static final Holder<MobEffect> MOLD =
             register("mold", new FabricEffects(MobEffectCategory.HARMFUL, 0));
-    public static final MobEffect CRIPPLED = register("crippled", new FabricEffects(MobEffectCategory.HARMFUL, 725255)
-            .addAttributeModifier(Attributes.MOVEMENT_SPEED,"6107DE5E-7CE8-4030-940E-514C1F160890",-0.3, AttributeModifier.Operation.MULTIPLY_TOTAL)
+    public static final Holder<MobEffect> CRIPPLED = register("crippled", new FabricEffects(MobEffectCategory.HARMFUL, 725255)
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "effect.crippled"), -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
     );
 
-    public static final MobEffect IMPRINTING =
+    public static final Holder<MobEffect> IMPRINTING =
             register("imprinting", new FabricEffects(MobEffectCategory.NEUTRAL, 16134815));
-    public static final MobEffect SWAPPED =
+    public static final Holder<MobEffect> SWAPPED =
             register("swapped", new FabricEffects(MobEffectCategory.NEUTRAL, 16134815)
-                    .addAttributeModifier(Attributes.MAX_HEALTH,"6107DE5A-7CE8-4030-940E-514C1F160890",-2, AttributeModifier.Operation.ADDITION)
+                    .addAttributeModifier(Attributes.MAX_HEALTH, ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "effect.swapped"), -2, AttributeModifier.Operation.ADD_VALUE)
             );
-    public static final MobEffect FORTIFICATION =
+    public static final Holder<MobEffect> FORTIFICATION =
             register("fortification", new FabricEffects(MobEffectCategory.BENEFICIAL, 3137792));
 
 
-    public static final MobEffect HALLUCINATION = register("hallucination", new HallucinationEffect());
-    public static final MobEffect OLD = register("old", new OldEffect());
-    public static final MobEffect SLEEPING = register("sleeping", new FabricEffects(MobEffectCategory.HARMFUL, 0x9BA9E8));
-    public static final MobEffect REFRESHED =
+    public static final Holder<MobEffect> HALLUCINATION = register("hallucination", new HallucinationEffect());
+    public static final Holder<MobEffect> OLD = register("old", new OldEffect());
+    public static final Holder<MobEffect> SLEEPING = register("sleeping", new FabricEffects(MobEffectCategory.HARMFUL, 0x9BA9E8));
+    public static final Holder<MobEffect> REFRESHED =
             register("refreshed", new FabricEffects(MobEffectCategory.BENEFICIAL, 13302495));
-    public static final MobEffect INFINITE_SPIN =
+    public static final Holder<MobEffect> INFINITE_SPIN =
             register("infinite_spin", new FabricEffects(MobEffectCategory.HARMFUL, 16411584));
-    public static final MobEffect HAZE_VIRUS =
+    public static final Holder<MobEffect> HAZE_VIRUS =
             register("haze_virus", new FabricEffects(MobEffectCategory.HARMFUL, 10824365));
-    public static final MobEffect DISTORTION_VIRUS =
+    public static final Holder<MobEffect> DISTORTION_VIRUS =
             register("distortion_virus", new FabricEffects(MobEffectCategory.HARMFUL, 10824365));
-    public static final MobEffect VIRUS_IMMUNITY =
+    public static final Holder<MobEffect> VIRUS_IMMUNITY =
             register("virus_immunity", new FabricEffects(MobEffectCategory.BENEFICIAL, 10824365));
-    public static final MobEffect RECONSTRUCTION = register("reconstruction", new ReconstructionEffect());
+    public static final Holder<MobEffect> RECONSTRUCTION = register("reconstruction", new ReconstructionEffect());
 
     protected FabricEffects(MobEffectCategory mobEffectCategory, int i) {
         super(mobEffectCategory, i);
     }
 
-    private static MobEffect register(String $$1, MobEffect $$2) {
-        return Registry.register(BuiltInRegistries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, $$1), $$2);
+    private static Holder<MobEffect> register(String $$1, MobEffect $$2) {
+        return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, $$1), $$2);
     }
 
 

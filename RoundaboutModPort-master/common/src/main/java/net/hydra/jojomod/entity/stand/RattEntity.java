@@ -123,14 +123,12 @@ public class RattEntity extends StandEntity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(SAVED_SKIN)) {
-            super.defineSynchedData(builder);
-            builder.define(SAVED_SKIN,(byte)0);
-            builder.define(SAFE_TICKS, ConfigManager.getConfig().rattSettings.rattSafetyTicks);
-            builder.define(AUTO_MINING,false);
-            builder.define(MINING_COORDS,Vec3.ZERO.toVector3f());
-            builder.define(RATT_TARGET,0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(SAVED_SKIN,(byte)0);
+        builder.define(SAFE_TICKS, ConfigManager.getConfig().rattSettings.rattSafetyTicks);
+        builder.define(AUTO_MINING,false);
+        builder.define(MINING_COORDS,Vec3.ZERO.toVector3f());
+        builder.define(RATT_TARGET,0);
     }
 
     @Override

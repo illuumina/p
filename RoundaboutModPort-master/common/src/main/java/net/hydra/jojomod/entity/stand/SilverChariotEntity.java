@@ -81,13 +81,13 @@ public class SilverChariotEntity extends FollowingStandEntity {
     );
 
     public void setIsCarryingUser(boolean isCarryingUser) {
-        if (this.entityData.hasItem(IS_CARRYING_USER)) {
+        if ((this.entityData != null)) {
             this.entityData.set(IS_CARRYING_USER, isCarryingUser);
         }
     }
 
     public boolean getIsCarryingUser() {
-        if (this.entityData.hasItem(IS_CARRYING_USER)) {
+        if ((this.entityData != null)) {
             return this.entityData.get(IS_CARRYING_USER);
         }
         return false;
@@ -137,13 +137,13 @@ public class SilverChariotEntity extends FollowingStandEntity {
     );
 
     public void setHasRapier(boolean hasRapier) {
-        if (this.entityData.hasItem(HAS_RAPIER)) {
+        if ((this.entityData != null)) {
             this.entityData.set(HAS_RAPIER, hasRapier);
         }
     }
 
     public boolean getHasRapier() {
-        if (this.entityData.hasItem(HAS_RAPIER)) {
+        if ((this.entityData != null)) {
             return this.entityData.get(HAS_RAPIER);
         }
         return true;
@@ -163,26 +163,26 @@ public class SilverChariotEntity extends FollowingStandEntity {
     );
 
     public void setActiveHand(byte handValue) {
-        if (this.entityData.hasItem(ACTIVE_HAND)) {
+        if ((this.entityData != null)) {
             this.entityData.set(ACTIVE_HAND, handValue);
         }
     }
 
     public byte getActiveHand() {
-        if (this.entityData.hasItem(ACTIVE_HAND)) {
+        if ((this.entityData != null)) {
             return this.entityData.get(ACTIVE_HAND);
         }
         return RIGHT_HAND;
     }
 
     public void setArmoured(boolean armoured) {
-        if (this.entityData.hasItem(IS_ARMOURED)) {
+        if ((this.entityData != null)) {
             this.entityData.set(IS_ARMOURED, armoured);
         }
     }
 
     public boolean getArmoured() {
-        if (this.entityData.hasItem(IS_ARMOURED)) {
+        if ((this.entityData != null)) {
             return this.entityData.get(IS_ARMOURED);
         }
         return true;
@@ -1034,13 +1034,13 @@ public class SilverChariotEntity extends FollowingStandEntity {
     );
 
     public void setSilverChariotOffhandItem(ItemStack itemStack) {
-        if (this.entityData.hasItem(SilverChariotEntity.HELD_ITEM_SILVER_CHARIOT)) {
+        if ((this.entityData != null)) {
             this.entityData.set(SilverChariotEntity.HELD_ITEM_SILVER_CHARIOT, itemStack);
         }
     }
 
     public ItemStack getSilverChariotOffhandItem() {
-        if (this.entityData.hasItem(SilverChariotEntity.HELD_ITEM_SILVER_CHARIOT)) {
+        if ((this.entityData != null)) {
             return this.entityData.get(SilverChariotEntity.HELD_ITEM_SILVER_CHARIOT);
         }
         return ItemStack.EMPTY;

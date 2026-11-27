@@ -768,13 +768,11 @@ public class D4CCloneEntity extends CloneEntity implements ContainerListener,Has
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(STRATEGY)) {
-            super.defineSynchedData(builder);
-            builder.define(STRATEGY, 0);
-            builder.define(DATA_ID_FLAGS, (byte)0);
-            builder.define(SAFE_COPY, false);
-            builder.define(SPAWNED, false);
-        }
+        super.defineSynchedData(builder);
+        builder.define(STRATEGY, 0);
+        builder.define(DATA_ID_FLAGS, (byte)0);
+        builder.define(SAFE_COPY, false);
+        builder.define(SPAWNED, false);
     }
     public boolean getSafeCopy(){
         return entityData.get(SAFE_COPY);

@@ -42,9 +42,7 @@ public class AnubisSlipstreamEntity extends Entity {
             EntityDataSerializers.INT);
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(LIFETIME)) {
-            builder.define(LIFETIME,-1);
-        }
+        builder.define(LIFETIME,-1);
     }
 
     @Override

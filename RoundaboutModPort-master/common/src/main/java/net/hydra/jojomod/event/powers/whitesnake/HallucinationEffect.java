@@ -1,5 +1,7 @@
 package net.hydra.jojomod.event.powers.whitesnake;
 
+import net.hydra.jojomod.Roundabout;
+import net.minecraft.resources.ResourceLocation;
 import net.hydra.jojomod.access.IMob;
 import net.hydra.jojomod.event.index.PacketDataIndex;
 import net.hydra.jojomod.event.powers.StandUser;
@@ -29,7 +31,8 @@ import java.util.UUID;
 public final class HallucinationEffect extends MobEffect {
     public static final int MAX_LEVEL = 3;
     private static final int CONFUSION_PULSE_TICKS = 7;
-    private static final UUID SLOWNESS_ID = UUID.fromString("BBA1462A-85ED-4AD4-A6A0-08BEEA9C9177");
+    private static final ResourceLocation SLOWNESS_ID =
+            ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "effect.hallucination_slowdown");
 
     public HallucinationEffect() {
         super(MobEffectCategory.HARMFUL, 0xEEEAF7);
@@ -49,27 +52,27 @@ public final class HallucinationEffect extends MobEffect {
     }
 
     @Override
-    public void addAttributeModifiers(LivingEntity living, AttributeMap attributes, int amplifier) {
+    public void onEffectStarted(LivingEntity living, int amplifier) {
         syncIndicator(living, amplifier + 1);
+        AttributeMap attributes = living.getAttributes();
         if (amplifier < 1 || amplifier >= 2 && !(living instanceof Player)) return;
         AttributeInstance movement = attributes.getInstance(Attributes.MOVEMENT_SPEED);
         if (movement != null && movement.getModifier(SLOWNESS_ID) == null) {
             movement.addTransientModifier(new AttributeModifier(SLOWNESS_ID,
-                    "Hallucination movement slowdown", -0.06D, AttributeModifier.Operation.MULTIPLY_TOTAL));
+                    -0.06D, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
     }
 
     @Override
-    public void removeAttributeModifiers(LivingEntity living, AttributeMap attributes, int amplifier) {
-        syncIndicator(living, 0);
+    public void removeAttributeModifiers(AttributeMap attributes) {
         AttributeInstance movement = attributes.getInstance(Attributes.MOVEMENT_SPEED);
         if (movement != null) movement.removeModifier(SLOWNESS_ID);
     }
 
     @Override
-    public void applyEffectTick(LivingEntity living, int amplifier) {
-        MobEffectInstance hallucination = living.getEffect(this);
-        if (hallucination == null) return;
+    public boolean applyEffectTick(LivingEntity living, int amplifier) {
+        MobEffectInstance hallucination = living.getEffect(ModEffects.HALLUCINATION);
+        if (hallucination == null) return true;
         int duration = hallucination.getDuration();
         if (!living.level().isClientSide() && living.tickCount % 20 == 0) {
             syncIndicator(living, amplifier + 1);
@@ -96,14 +99,15 @@ public final class HallucinationEffect extends MobEffect {
                 living.addEffect(new MobEffectInstance(ModEffects.MELTING, duration, amplifier));
             }
         }
-    }
-
-    @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
         return true;
     }
 
-    private static void syncIndicator(LivingEntity target, int level) {
+    @Override
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+        return true;
+    }
+
+    public static void syncIndicator(LivingEntity target, int level) {
         if (!(target.level() instanceof ServerLevel serverLevel)) return;
         for (ServerPlayer viewer : serverLevel.players()) {
             if (viewer.distanceToSqr(target) > 400) continue;

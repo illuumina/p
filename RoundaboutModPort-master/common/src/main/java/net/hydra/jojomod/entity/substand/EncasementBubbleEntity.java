@@ -82,9 +82,7 @@ public class EncasementBubbleEntity extends Entity implements PenetratableWithPr
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(USER_ID)){
-            builder.define(USER_ID, -1);
-        }
+        builder.define(USER_ID, -1);
     }
 
     @Override

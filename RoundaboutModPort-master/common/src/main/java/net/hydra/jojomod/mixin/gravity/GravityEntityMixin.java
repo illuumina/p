@@ -217,7 +217,7 @@ public abstract class GravityEntityMixin implements IGravityEntity {
     @Unique
     @Override
     public void roundabout$setExistVec(byte adj, Vec3 exist) {
-        if (this.entityData.hasItem(ROUNDABOUT$EXIST_PLANE)) {
+        if ((this.entityData != null)) {
             this.getEntityData().set(ROUNDABOUT$EXIST_PLANE, adj);
         }
         rdb$existPlaneStartPoint = exist;
@@ -226,7 +226,7 @@ public abstract class GravityEntityMixin implements IGravityEntity {
     @Unique
     @Override
     public byte roundabout$getExistPlane() {
-        if (this.entityData.hasItem(ROUNDABOUT$EXIST_PLANE)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$EXIST_PLANE);
         }
         return 0;
@@ -235,7 +235,7 @@ public abstract class GravityEntityMixin implements IGravityEntity {
     @Unique
     @Override
     public Direction roundabout$getGravityDirection() {
-        if (this.entityData.hasItem(ROUNDABOUT$GRAVITY_DIRECTION)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$GRAVITY_DIRECTION);
         }
         return Direction.DOWN;
@@ -263,7 +263,7 @@ public abstract class GravityEntityMixin implements IGravityEntity {
     @Unique
     @Override
     public void roundabout$setGravityDirection(Direction direction) {
-        if (this.entityData.hasItem(ROUNDABOUT$GRAVITY_DIRECTION)) {
+        if ((this.entityData != null)) {
             this.getEntityData().set(ROUNDABOUT$GRAVITY_DIRECTION, direction);
         }
     }

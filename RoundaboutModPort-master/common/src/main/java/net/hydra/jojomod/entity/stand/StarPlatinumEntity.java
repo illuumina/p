@@ -220,11 +220,9 @@ public class StarPlatinumEntity extends FollowingStandEntity {
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(FINGER_LENGTH)) {
-            super.defineSynchedData(builder);
-            builder.define(FINGER_LENGTH, 1F);
-            builder.define(IS_SCOPING, false);
-        }
+        super.defineSynchedData(builder);
+        builder.define(FINGER_LENGTH, 1F);
+        builder.define(IS_SCOPING, false);
     }
 
     public int tsReleaseTime = 0;

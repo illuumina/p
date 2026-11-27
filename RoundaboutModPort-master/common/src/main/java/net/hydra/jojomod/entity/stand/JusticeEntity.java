@@ -56,11 +56,9 @@ public class JusticeEntity extends FollowingStandEntity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(JUSTICE_SZ)) {
-            super.defineSynchedData(builder);
-            builder.define(JUSTICE_SZ, 100);
-            builder.define(JUSTICE_TEAM, (byte) 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(JUSTICE_SZ, 100);
+        builder.define(JUSTICE_TEAM, (byte) 0);
     }
     @Override
     public boolean isNoGravity() {

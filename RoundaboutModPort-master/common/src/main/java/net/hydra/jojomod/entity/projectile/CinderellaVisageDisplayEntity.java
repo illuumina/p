@@ -179,13 +179,11 @@ public class CinderellaVisageDisplayEntity extends ThrowableItemProjectile imple
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(SIZE)) {
-            super.defineSynchedData(builder);
-            builder.define(SIZE, 0);
-            builder.define(USER_ID, -1);
-            builder.define(CROSS_NUMBER, 0);
-            builder.define(MAX_SIZE, 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(SIZE, 0);
+        builder.define(USER_ID, -1);
+        builder.define(CROSS_NUMBER, 0);
+        builder.define(MAX_SIZE, 0);
     }
     @Override
     protected Item getDefaultItem() {

@@ -1023,16 +1023,14 @@ public class BaseMinion extends PathfinderMob {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(CONTROLLER)) {
-            super.defineSynchedData(builder);
-            builder.define(TARGET_TACTIC, (byte) 0);
-            builder.define(MOVEMENT_TACTIC, (byte) 0);
-            builder.define(CONTROLLER, -1);
-            builder.define(DIGPROG, -1);
-            builder.define(DIED_IN_SUN, false);
-            builder.define(HEAD_ITEM, ItemStack.EMPTY);
-            builder.define(BODY_ITEM, ItemStack.EMPTY);
-        }
+        super.defineSynchedData(builder);
+        builder.define(TARGET_TACTIC, (byte) 0);
+        builder.define(MOVEMENT_TACTIC, (byte) 0);
+        builder.define(CONTROLLER, -1);
+        builder.define(DIGPROG, -1);
+        builder.define(DIED_IN_SUN, false);
+        builder.define(HEAD_ITEM, ItemStack.EMPTY);
+        builder.define(BODY_ITEM, ItemStack.EMPTY);
     }
 
     @Override

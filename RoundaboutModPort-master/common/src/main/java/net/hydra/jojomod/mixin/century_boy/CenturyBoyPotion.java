@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.century_boy;
 
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.Powers20thCenturyBoy;
@@ -15,13 +16,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class CenturyBoyPotion {
 
     @Inject(method = "applyEffectTick", at=@At("HEAD"), cancellable = true)
-    private void cancelRegen(LivingEntity entity, int $$1, CallbackInfo ci){
+    private void cancelRegen(LivingEntity entity, int $$1, CallbackInfoReturnable<Boolean> cir){
         MobEffect effect = (MobEffect) (Object) this;
 
         if (entity instanceof StandUser user && user.roundabout$getStandPowers() instanceof Powers20thCenturyBoy pcb) {
             if (pcb.invincibleState) {
-                if (effect != MobEffects.WITHER || effect != ModEffects.STAND_VIRUS) {
-                    ci.cancel();
+                if (effect != MobEffects.WITHER.value() || effect != ModEffects.STAND_VIRUS.value()) {
+                    cir.setReturnValue(true);
                 }
             }
         }

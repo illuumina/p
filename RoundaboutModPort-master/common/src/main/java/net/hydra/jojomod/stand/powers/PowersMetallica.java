@@ -1,5 +1,7 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.core.Holder;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IEntityAndData;
 import net.hydra.jojomod.client.ClientUtil;
@@ -743,7 +745,7 @@ public class PowersMetallica extends NewDashPreset {
 
         ResourceLocation bleedLoc = ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "bleed");
         if (BuiltInRegistries.MOB_EFFECT.containsKey(bleedLoc)) {
-            net.minecraft.world.effect.MobEffect bleedEffect = BuiltInRegistries.MOB_EFFECT.get(bleedLoc);
+            Holder<MobEffect> bleedEffect = BuiltInRegistries.MOB_EFFECT.getHolder(bleedLoc).orElseThrow();
 
             if (getMetalMode() != NAILS) {
                 int amp = 0;
@@ -787,7 +789,7 @@ public class PowersMetallica extends NewDashPreset {
         self.heal(dmg);
         ((IEntityAndData)self).roundabout$setLastDamageTaken(0);
         if (net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.containsKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(net.hydra.jojomod.Roundabout.MOD_ID, "bleed"))) {
-            self.removeEffect(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(net.hydra.jojomod.Roundabout.MOD_ID, "bleed")));
+            self.removeEffect(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getHolder(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(net.hydra.jojomod.Roundabout.MOD_ID, "bleed")).orElseThrow());
         }
         playSoundIfPossible(self.level(),null, self.getX(), self.getY(), self.getZ(), net.minecraft.sounds.SoundEvents.IRON_GOLEM_REPAIR, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.5f);
         return true;

@@ -51,10 +51,8 @@ public class StepRuleEntity extends Entity {
             SynchedEntityData.defineId(StepRuleEntity.class, EntityDataSerializers.BOOLEAN);
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(TURNED_BAD)) {
-            builder.define(DATA_START_POS, BlockPos.ZERO);
-            builder.define(TURNED_BAD, false);
-        }
+        builder.define(DATA_START_POS, BlockPos.ZERO);
+        builder.define(TURNED_BAD, false);
     }
 
     public static final float dimensions = 1F;

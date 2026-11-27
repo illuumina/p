@@ -85,10 +85,8 @@ public class KnifeEntity extends AbstractArrow {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(ID_FOIL)) {
-            super.defineSynchedData(builder);
-            builder.define(ID_FOIL, false);
-        }
+        super.defineSynchedData(builder);
+        builder.define(ID_FOIL, false);
     }
     public boolean isFoil() {
         return this.entityData.get(ID_FOIL);

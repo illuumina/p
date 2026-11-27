@@ -71,13 +71,11 @@ public class ReturningObjectEntity extends ThrowableItemProjectile {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.getEntityData().hasItem(RETURN_POS)) {
-            builder.define(BLOCK_STATE, Blocks.DIRT.defaultBlockState());
-            builder.define(RETURN_POS, BlockPos.ZERO);
-            builder.define(BOX_START, BlockPos.ZERO);
-            builder.define(BOX_END, BlockPos.ZERO);
-            builder.define(LIFETIME, 0);
-        }
+        builder.define(BLOCK_STATE, Blocks.DIRT.defaultBlockState());
+        builder.define(RETURN_POS, BlockPos.ZERO);
+        builder.define(BOX_START, BlockPos.ZERO);
+        builder.define(BOX_END, BlockPos.ZERO);
+        builder.define(LIFETIME, 0);
     }
 
     @Override

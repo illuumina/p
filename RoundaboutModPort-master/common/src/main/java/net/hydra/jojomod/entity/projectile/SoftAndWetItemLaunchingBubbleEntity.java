@@ -90,10 +90,8 @@ public class SoftAndWetItemLaunchingBubbleEntity extends SoftAndWetBubbleEntity{
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(HELD_ITEM)){
-            super.defineSynchedData(builder);
-            builder.define(HELD_ITEM, ItemStack.EMPTY);
-        }
+        super.defineSynchedData(builder);
+        builder.define(HELD_ITEM, ItemStack.EMPTY);
     }
     public void tick(){
         if (!this.level().isClientSide()) {

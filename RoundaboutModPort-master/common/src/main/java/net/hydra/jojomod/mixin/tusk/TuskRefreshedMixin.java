@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.tusk;
 
+import net.minecraft.core.Holder;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.event.index.PowerTypes;
@@ -20,7 +21,7 @@ public abstract class TuskRefreshedMixin {
 
     @Shadow
     @Final
-    private MobEffect effect;
+    private Holder<MobEffect> effect;
 
     @Shadow
     protected abstract int tickDownDuration();

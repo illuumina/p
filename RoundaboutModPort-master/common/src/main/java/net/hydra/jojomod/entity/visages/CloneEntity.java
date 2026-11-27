@@ -126,13 +126,11 @@ public class CloneEntity extends PathfinderMob {
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(PLAYER)) {
-            super.defineSynchedData(builder);
-            builder.define(PLAYER, Optional.empty());
-            builder.define(VISAGE, ItemStack.EMPTY);
-            builder.define(DISGUISE_NAME, "Player");
-            builder.define(ROUNDABOUT$WIDTH_FACTOR, (byte)0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(PLAYER, Optional.empty());
+        builder.define(VISAGE, ItemStack.EMPTY);
+        builder.define(DISGUISE_NAME, "Player");
+        builder.define(ROUNDABOUT$WIDTH_FACTOR, (byte)0);
     }
 
     public void roundabout$setWidthFactor(byte level){

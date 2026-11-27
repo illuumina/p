@@ -1,5 +1,7 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.event.powers.whitesnake.HallucinationEffect;
+import net.minecraft.core.Holder;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.mojang.authlib.GameProfile;
@@ -138,10 +140,10 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     protected abstract float getFrictionInfluencedSpeed(float $$0);
 
     @Shadow
-    public abstract Map<MobEffect, MobEffectInstance> getActiveEffectsMap();
+    public abstract Map<Holder<MobEffect>, MobEffectInstance> getActiveEffectsMap();
 
     @Shadow
-    public abstract boolean removeEffect(MobEffect $$0);
+    public abstract boolean removeEffect(Holder<MobEffect> $$0);
 
     @Shadow
     public abstract boolean addEffect(MobEffectInstance $$0);
@@ -198,7 +200,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
     @Shadow
     @javax.annotation.Nullable
-    public abstract MobEffectInstance getEffect(MobEffect $$0);
+    public abstract MobEffectInstance getEffect(Holder<MobEffect> $$0);
 
     @Shadow
     protected boolean jumping;
@@ -229,7 +231,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
     @Shadow
     @Final
-    private Map<MobEffect, MobEffectInstance> activeEffects;
+    private Map<Holder<MobEffect>, MobEffectInstance> activeEffects;
 
     /**
      * If you are stand guarding, this controls you blocking enemy atttacks.
@@ -237,7 +239,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
      * damageShield
      */
     @Shadow
-    public boolean hasEffect(MobEffect $$0) {
+    public boolean hasEffect(Holder<MobEffect> $$0) {
         return this.activeEffects.containsKey($$0);
     }
 
@@ -619,9 +621,9 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
             boolean onlyBleeding = true;
             if (!this.activeEffects.isEmpty()) {
-                Iterator<MobEffect> $$0 = this.activeEffects.keySet().iterator();
+                Iterator<Holder<MobEffect>> $$0 = this.activeEffects.keySet().iterator();
                 while ($$0.hasNext()) {
-                    MobEffect $$1 = $$0.next();
+                    Holder<MobEffect> $$1 = $$0.next();
                     MobEffectInstance $$2 = this.activeEffects.get($$1);
                     if ($$2.isVisible() && !MainUtil.hidesPotionEffectSwirl($$2.getEffect())) {
                         onlyBleeding = false;
@@ -813,9 +815,9 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                         ClientUtil.getPlayer()))) {
             // tick effects down but don't spawn particles
             try {
-                Iterator<MobEffect> $$0 = this.activeEffects.keySet().iterator();
+                Iterator<Holder<MobEffect>> $$0 = this.activeEffects.keySet().iterator();
                 while ($$0.hasNext()) {
-                    MobEffect $$1 = $$0.next();
+                    Holder<MobEffect> $$1 = $$0.next();
                     MobEffectInstance $$2 = this.activeEffects.get($$1);
                     if (!$$2.tick(rdbt$this(), () -> this.onEffectUpdated($$2, true, null))) {
                         if (!this.level().isClientSide) {
@@ -874,6 +876,9 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
     @Inject(method = "onEffectRemoved", at = @At(value = "HEAD"), cancellable = true, require = 0)
     public void roundabout$onEffectRemoved(MobEffectInstance $$0, CallbackInfo ci) {
+        if ($$0.getEffect().equals(ModEffects.HALLUCINATION)) {
+            HallucinationEffect.syncIndicator((LivingEntity) (Object) this, 0);
+        }
         if ($$0.getEffect().equals(ModEffects.CAPTURING_LOVE) && !roundabout$safeToRemoveLove) {
             roundabout$prepUglyFace = true;
         }
@@ -1246,7 +1251,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public byte roundabout$getGlow() {
-        if (getEntityData().hasItem(ROUNDABOUT$GLOW)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$GLOW);
         } else {
             return 0;
@@ -1296,7 +1301,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public void roundabout$setBoundToID(int bound) {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_BOUND_TO)) {
+        if ((this.entityData != null)) {
             this.getEntityData().set(ROUNDABOUT$IS_BOUND_TO, bound);
         }
     }
@@ -1304,7 +1309,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public int roundabout$getBoundToID() {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_BOUND_TO)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$IS_BOUND_TO);
         }
         return -1;
@@ -1313,7 +1318,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public void roundabout$setZappedToID(int bound) {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_ZAPPED_TO_ATTACK)) {
+        if ((this.entityData != null)) {
             roundabout$zappedTicks = 0;
             this.getEntityData().set(ROUNDABOUT$IS_ZAPPED_TO_ATTACK, bound);
         }
@@ -1322,7 +1327,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public int roundabout$getZappedToID() {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_ZAPPED_TO_ATTACK)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$IS_ZAPPED_TO_ATTACK);
         }
         return -1;
@@ -1381,7 +1386,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public void roundabout$setAdjustedGravity(int adj) {
-        if (this.entityData.hasItem(ROUNDABOUT$ADJUSTED_GRAVITY)) {
+        if ((this.entityData != null)) {
             this.getEntityData().set(ROUNDABOUT$ADJUSTED_GRAVITY, adj);
         }
     }
@@ -1389,7 +1394,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public int roundabout$getAdjustedGravity() {
-        if (this.entityData.hasItem(ROUNDABOUT$ADJUSTED_GRAVITY)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$ADJUSTED_GRAVITY);
         }
         return -1;
@@ -1398,7 +1403,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public void roundabout$setBubbleEncased(byte adj) {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_BUBBLE_ENCASED)) {
+        if ((this.entityData != null)) {
             this.getEntityData().set(ROUNDABOUT$IS_BUBBLE_ENCASED, adj);
         }
     }
@@ -1407,7 +1412,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Override
     public void roundabout$setBubbleLaunchEncased() {
         this.roundabout$encasedTimer = 140;
-        if (this.entityData.hasItem(ROUNDABOUT$IS_BUBBLE_ENCASED)) {
+        if ((this.entityData != null)) {
             this.getEntityData().set(ROUNDABOUT$IS_BUBBLE_ENCASED, (byte) 2);
         }
     }
@@ -1415,7 +1420,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public byte roundabout$getBubbleEncased() {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_BUBBLE_ENCASED)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$IS_BUBBLE_ENCASED);
         }
         return 0;
@@ -1470,7 +1475,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public boolean roundabout$isBubbleEncased() {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_BUBBLE_ENCASED)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$IS_BUBBLE_ENCASED) > 0;
         }
         return false;
@@ -1479,7 +1484,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public boolean roundabout$isLaunchBubbleEncased() {
-        if (this.entityData.hasItem(ROUNDABOUT$IS_BUBBLE_ENCASED)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$IS_BUBBLE_ENCASED) == 2;
         }
         return false;
@@ -2056,7 +2061,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Override
     @Unique
     public byte roundabout$getStandAnimation() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$STAND_ANIMATION)) {
+        if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$STAND_ANIMATION);
         }
         return 0;
@@ -2073,7 +2078,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     public boolean roundabout$getUniqueStandModeToggle() {
         return this.roundabout$getSynchedFlag(SyncedDataIndex.UNIQUE_STAND_MODE_TOGGLE);
 
-        /*if (this.getEntityData().hasItem(ROUNDABOUT$UNIQUE_STAND_MODE_TOGGLE)) {
+        /*if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$UNIQUE_STAND_MODE_TOGGLE);
         }*/
         //return false;
@@ -2327,7 +2332,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
     @Unique
     public byte roundabout$getStoredDamageByte() {
-        if (getEntityData().hasItem(ROUNDABOUT_TS_DAMAGE)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT_TS_DAMAGE);
         } else {
             return 0;
@@ -2392,7 +2397,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public byte roundabout$getLocacacaCurse() {
-        if (getEntityData().hasItem(ROUNDABOUT$LOCACACA_CURSE)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$LOCACACA_CURSE);
         } else {
             return 0;
@@ -2402,7 +2407,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public byte roundabout$getOnStandFire() {
-        if (getEntityData().hasItem(ROUNDABOUT$ON_STAND_FIRE)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$ON_STAND_FIRE);
         } else {
             return 0;
@@ -2421,7 +2426,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Override
     public int roundabout$getBleedLevel() {
 
-        if (getEntityData().hasItem(ROUNDABOUT$BLEED_LEVEL)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$BLEED_LEVEL);
         } else {
             return 0;
@@ -2433,7 +2438,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     public boolean roundabout$getOnlyBleeding() {
         return this.roundabout$getSynchedFlag(SyncedDataIndex.ONLY_BLEEDING);
 
-        /*if (getEntityData().hasItem(ROUNDABOUT$ONLY_BLEEDING)) {
+        /*if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$ONLY_BLEEDING);
         } else {
             return false;
@@ -2500,7 +2505,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public ItemStack roundabout$getStandDisc() {
-        if (getEntityData().hasItem(ROUNDABOUT$STAND_DISC)) {
+        if ((getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$STAND_DISC);
         } else {
             return ItemStack.EMPTY;
@@ -2762,7 +2767,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
     @Unique
     public boolean roundabout$getActive() {
-        /*if (((LivingEntity) (Object) this).getEntityData().hasItem(ROUNDABOUT$STAND_ACTIVE) &&
+        /*if ((((LivingEntity) (Object) this).getEntityData() != null) &&
                 ((LivingEntity) (Object) this).getEntityData().get(ROUNDABOUT$STAND_ACTIVE) instanceof Boolean) {
             return ((LivingEntity) (Object) this).getEntityData().get(ROUNDABOUT$STAND_ACTIVE);
         } else {
@@ -3900,7 +3905,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Nullable
     public StandEntity roundabout$getStand() {
         if (this.level().isClientSide
-                && (((LivingEntity) (Object) this).getEntityData().hasItem(ROUNDABOUT$STAND_ID))) {
+                && ((((LivingEntity) (Object) this).getEntityData() != null))) {
             Entity entity = this.level()
                     .getEntity(((LivingEntity) (Object) this).getEntityData().get(ROUNDABOUT$STAND_ID));
             if (entity instanceof StandEntity SE) {
@@ -4456,7 +4461,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public void roundabout$setTrueInvis(int bound) {
-        if (this.entityData.hasItem(ROUNDABOUT$TRUE_INVISIBILITY)) {
+        if ((this.entityData != null)) {
             roundabout$zappedTicks = 0;
             this.getEntityData().set(ROUNDABOUT$TRUE_INVISIBILITY, bound);
         }
@@ -4465,7 +4470,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Unique
     @Override
     public int roundabout$getTrueInvis() {
-        if (this.entityData.hasItem(ROUNDABOUT$TRUE_INVISIBILITY)) {
+        if ((this.entityData != null)) {
             return this.getEntityData().get(ROUNDABOUT$TRUE_INVISIBILITY);
         }
         return -1;
@@ -4771,7 +4776,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Override
     public double roundabout$getGravity(double ogGrav) {
 
-        if (this.getEntityData().hasItem(ROUNDABOUT$ADJUSTED_GRAVITY) && this.getDeltaMovement().y <= 0) {
+        if ((this.getEntityData() != null) && this.getDeltaMovement().y <= 0) {
             double basegrav = roundabout$getAdjustedGravity();
             if (basegrav >= 0) {
                 ogGrav *= (basegrav / 1000);
@@ -6230,17 +6235,17 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     public int roundabout$encasedTimer = 0;
 
     @Unique
-    public void rdbt$reduceOtherEffectDurations(int ticks, MobEffect... exclude) {
+    public void rdbt$reduceOtherEffectDurations(int ticks, Holder<MobEffect>... exclude) {
         if (this.activeEffects.isEmpty())
             return;
 
-        List<MobEffect> toRemove = new ArrayList<>();
+        List<Holder<MobEffect>> toRemove = new ArrayList<>();
 
-        for (Map.Entry<MobEffect, MobEffectInstance> entry : new ArrayList<>(this.activeEffects.entrySet())) {
-            MobEffect effect = entry.getKey();
+        for (Map.Entry<Holder<MobEffect>, MobEffectInstance> entry : new ArrayList<>(this.activeEffects.entrySet())) {
+            Holder<MobEffect> effect = entry.getKey();
 
             boolean skip = false;
-            for (MobEffect ex : exclude) {
+            for (Holder<MobEffect> ex : exclude) {
                 if (effect.equals(ex)) {
                     skip = true;
                     break;
@@ -6269,7 +6274,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
             }
         }
 
-        for (MobEffect effect : toRemove) {
+        for (Holder<MobEffect> effect : toRemove) {
             this.removeEffect(effect);
         }
     }
@@ -7372,7 +7377,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
     @Unique
     private void roundabout$setSynchedFlag(int flag, boolean value) {
-        if (this.entityData.hasItem(ROUNDABOUT$SYNCHED_FLAGS)) {
+        if ((this.entityData != null)) {
             int $$2 = this.entityData.get(ROUNDABOUT$SYNCHED_FLAGS);
             if (value) {
                 this.entityData.set(ROUNDABOUT$SYNCHED_FLAGS, ($$2 | 1 << flag));
@@ -7384,7 +7389,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
     @Unique
     private boolean roundabout$getSynchedFlag(int flag) {
-        if (this.entityData.hasItem(ROUNDABOUT$SYNCHED_FLAGS)) {
+        if ((this.entityData != null)) {
             return (this.entityData.get(ROUNDABOUT$SYNCHED_FLAGS) & 1 << flag) != 0;
         }
         return false;

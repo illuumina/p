@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.pearl_jam;
 
+import net.minecraft.core.Holder;
 import net.hydra.jojomod.util.MainUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -24,15 +25,15 @@ public class EnergizedFoodLoreTextMixin {
             if ($$0.getTag().contains("pearljamfood")){
                 if (MainUtil.foodCuresThat.containsKey($$0.getItem()) || MainUtil.foodAddsThat.containsKey($$0.getItem()) || MainUtil.specialFoodRemoves.containsKey($$0.getItem())){
                     if (MainUtil.foodCuresThat.containsKey($$0.getItem())) {
-                        List<MobEffect> effects = MainUtil.foodCuresThat.get($$0.getItem());
-                        for (MobEffect effect : effects) {
-                            $$2.add(Component.translatable("text.roundabout.pearl_jam.cure_lore", Component.translatable(effect.getDescriptionId()).withStyle(ChatFormatting.GOLD)));
+                        List<Holder<MobEffect>> effects = MainUtil.foodCuresThat.get($$0.getItem());
+                        for (Holder<MobEffect> effect : effects) {
+                            $$2.add(Component.translatable("text.roundabout.pearl_jam.cure_lore", Component.translatable(effect.value().getDescriptionId()).withStyle(ChatFormatting.GOLD)));
                         }
                     }
                     if (MainUtil.foodAddsThat.containsKey($$0.getItem())) {
-                        List<MobEffect> effects = MainUtil.foodAddsThat.get($$0.getItem());
-                        for (MobEffect effect : effects) {
-                            $$2.add(Component.translatable("text.roundabout.pearl_jam.add_lore", Component.translatable(effect.getDescriptionId()).withStyle(ChatFormatting.GOLD)));
+                        List<Holder<MobEffect>> effects = MainUtil.foodAddsThat.get($$0.getItem());
+                        for (Holder<MobEffect> effect : effects) {
+                            $$2.add(Component.translatable("text.roundabout.pearl_jam.add_lore", Component.translatable(effect.value().getDescriptionId()).withStyle(ChatFormatting.GOLD)));
                         }
                     }
                     if (MainUtil.specialFoodRemoves.containsKey($$0.getItem())) {
@@ -42,7 +43,7 @@ public class EnergizedFoodLoreTextMixin {
                         }
                     }
                 } else {
-                    $$2.add(Component.translatable("text.roundabout.pearl_jam.cure_lore", Component.translatable(MainUtil.pearlJamFallback.getDescriptionId()).withStyle(ChatFormatting.GOLD)));
+                    $$2.add(Component.translatable("text.roundabout.pearl_jam.cure_lore", Component.translatable(MainUtil.pearlJamFallback.value().getDescriptionId()).withStyle(ChatFormatting.GOLD)));
                 }
             }
         }

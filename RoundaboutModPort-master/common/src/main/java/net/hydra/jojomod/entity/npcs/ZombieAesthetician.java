@@ -72,11 +72,9 @@ public class ZombieAesthetician extends Zombie {
     }
 
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(ROUNDABOUT$SKIN_NUMBER)) {
-            super.defineSynchedData(builder);
-            builder.define(DATA_CONVERTING_ID, false);
-            builder.define(ROUNDABOUT$SKIN_NUMBER, 1);
-        }
+        super.defineSynchedData(builder);
+        builder.define(DATA_CONVERTING_ID, false);
+        builder.define(ROUNDABOUT$SKIN_NUMBER, 1);
     }
 
     public void setBaby(boolean $$0) {

@@ -186,27 +186,27 @@ public class SilverChariotSwordProjectile extends AbstractArrow implements Unbur
     }
 
     public int getBounces() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$BOUNCES)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().get(ROUNDABOUT$BOUNCES);
         }
         return 0;
     }
 
     public void setBounces(int bounces) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$BOUNCES)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().set(ROUNDABOUT$BOUNCES, bounces);
         }
     }
 
     public byte getRapierShotType() {
-        if (this.getEntityData().hasItem(ROUNDABOUT$TYPE)) {
+        if ((this.getEntityData() != null)) {
             return this.getEntityData().get(ROUNDABOUT$TYPE);
         }
         return BASE;
     }
 
     public void setRapierShotType(byte type) {
-        if (this.getEntityData().hasItem(ROUNDABOUT$TYPE)) {
+        if ((this.getEntityData() != null)) {
             this.getEntityData().set(ROUNDABOUT$TYPE, type);
         }
     }
@@ -486,16 +486,12 @@ public class SilverChariotSwordProjectile extends AbstractArrow implements Unbur
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         /*
-        if (!this.getEntityData().hasItem(USER_ID)) {
-            builder.define(USER_ID, -1);
-            builder.define(ROUNDABOUT$TYPE, BASE);
-            builder.define(ROUNDABOUT$BOUNCES, 0);
-        }
+        builder.define(USER_ID, -1);
+        builder.define(ROUNDABOUT$TYPE, BASE);
+        builder.define(ROUNDABOUT$BOUNCES, 0);
 
          */
-        if (!this.entityData.hasItem(USER_ID)) {
-            builder.define(USER_ID, -1);
-        }
+        builder.define(USER_ID, -1);
     }
 
     @Override

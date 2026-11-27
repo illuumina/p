@@ -163,11 +163,9 @@ public class ConcealedFlameObjectEntity extends ThrowableItemProjectile implemen
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(USER_ID)) {
-            super.defineSynchedData(builder);
-            builder.define(SIZE, 0);
-            builder.define(USER_ID, -1);
-        }
+        super.defineSynchedData(builder);
+        builder.define(SIZE, 0);
+        builder.define(USER_ID, -1);
     }
     @Override
     protected Item getDefaultItem() {

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.century_boy;
 
+import net.minecraft.core.Holder;
 import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.Powers20thCenturyBoy;
@@ -17,9 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(MobEffectInstance.class)
 public abstract class CenturyBoyPotionDuration{
 
-    @Shadow public abstract MobEffect getEffect();
+    @Shadow public abstract Holder<MobEffect> getEffect();
 
-    @Shadow @Final private MobEffect effect;
+    @Shadow @Final private Holder<MobEffect> effect;
 
     @Inject(method = "tick", at=@At("HEAD"), cancellable = true)
     private void pauseDuration(LivingEntity entity, Runnable run, CallbackInfoReturnable<Boolean> cir){

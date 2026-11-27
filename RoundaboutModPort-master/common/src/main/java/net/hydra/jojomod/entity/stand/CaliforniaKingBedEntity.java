@@ -42,10 +42,8 @@ public class CaliforniaKingBedEntity extends FollowingStandEntity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(YAW_FORCE)) {
-            super.defineSynchedData(builder);
-            builder.define(YAW_FORCE, 0F);
-        }
+        super.defineSynchedData(builder);
+        builder.define(YAW_FORCE, 0F);
     }
     public final void setYawForce(float blocks) {
         this.entityData.set(YAW_FORCE, blocks);

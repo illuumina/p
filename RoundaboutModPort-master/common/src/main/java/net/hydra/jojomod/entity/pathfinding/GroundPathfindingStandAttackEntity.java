@@ -79,10 +79,8 @@ public class GroundPathfindingStandAttackEntity extends PathfinderMob {
     }
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(USER_ID)) {
-            super.defineSynchedData(builder);
-            builder.define(USER_ID, -1);
-        }
+        super.defineSynchedData(builder);
+        builder.define(USER_ID, -1);
     }
     @Override
     public boolean hurt(DamageSource source, float amount) {

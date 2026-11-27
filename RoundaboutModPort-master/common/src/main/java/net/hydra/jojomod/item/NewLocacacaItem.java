@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.core.Holder;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -154,12 +155,12 @@ public class NewLocacacaItem extends Item {
                             SoundEvent $$6 = ModSounds.LOCACACA_FUSION_EVENT;
                             level.playSound(null,entity,$$6, SoundSource.PLAYERS, 1.0F, 1F);
                             entity.setHealth(health);
-                            List<MobEffect> effects = Lists.newArrayList();
+                            List<Holder<MobEffect>> effects = Lists.newArrayList();
                             Iterator<MobEffectInstance> collection = entity.getActiveEffectsMap().values().iterator();
 
                             while (collection.hasNext()) {
                                 MobEffectInstance effectInstance = collection.next();
-                                if (!effectInstance.getEffect().isBeneficial()){
+                                if (!effectInstance.getEffect().value().isBeneficial()){
                                     ent.addEffect(effectInstance);
                                     effects.add(effectInstance.getEffect());
                                 }

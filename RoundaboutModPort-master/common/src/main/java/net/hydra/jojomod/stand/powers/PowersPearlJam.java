@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.core.Holder;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -206,7 +207,7 @@ public class PowersPearlJam extends NewDashPreset {
                 if (effectList != null) {
                     for (int i = 0; i < effectList.size(); i++) {
 
-                        MobEffect effect = effectList.get(i).getEffect();
+                        Holder<MobEffect> effect = effectList.get(i).getEffect();
                         float x = effectList.size() > 3 ? ((i % 3) * 20F - (3 * 20) / 2F) : (i * 20F - (effectList.size() * 20F) / 2F);
                         float y = -((int) (i / 3)) * 20F;
                         TextureAtlasSprite sprite = mc.getMobEffectTextures().get(effect);

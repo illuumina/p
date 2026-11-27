@@ -17,7 +17,7 @@ Mojang mappings, and common is compiled into each loader as source.
 All code changes are scripted so they can be re-run on top of newer upstream commits:
 
 ```
-port_tools/run_all.sh <repo-root>      # replays 00, 01, 03, 04, 06 on a pristine 1.20.1 tree
+port_tools/run_all.sh <repo-root>      # replays 00, 01, 03, 04, 06-08 on a pristine 1.20.1 tree
 python3 port_tools/02_data_migration.py <repo-root>   # data pack migration (run once; moves folders)
 python3 port_tools/05_item_predicates.py <repo-root>     # after 02; safe to re-run
 ```
@@ -31,6 +31,10 @@ python3 port_tools/05_item_predicates.py <repo-root>     # after 02; safe to re-
 | `04_render_color.py` | `renderToBuffer`/`ModelPart.render` 4 float colours → 1 ARGB int; adds `util/ColorUtil` | 197 decls + 484 calls |
 | `05_item_predicates.py` | Advancement item predicates `"tag": x` → `"items": "#x"` | 40 JSON files |
 | `06_signatures.py` | `appendHoverText` takes `Item.TooltipContext` (+2 mixin handlers); BlockEntity `load`→`loadAdditional`, `saveAdditional`/`getUpdateTag` gain `HolderLookup.Provider`, ItemStack save/parse inside them; 4 call sites. Item NBT and `ContainerSingleItem` not migrated | 20 tooltips / 37 methods |
+| `07_effects.py` | `ModEffects` and effect APIs use `Holder<MobEffect>`; custom effects use 1.21.1 method signatures; attribute modifier ids; Hallucination hooks moved | 23 files, run once |
+| `08_renames.py` | `hasItem` removed (guards in define methods unwrapped, others become null checks); `setSecondsOnFire` → `igniteForSeconds`; `BlockPathTypes` → `PathType` | 52 guards, 77 checks |
+
+**To test in game:** in 1.21.1 hunger and some other vanilla effects override `applyEffectTick`, so the `MobEffect` mixins (20th Century Boy, Fates hunger) may not reach them. Item NBT will move to **dedicated data components** (decided).
 
 **Note on `hasItem` guards:** in 1.21 `entityData` is still `null` while `defineSynchedData` runs, so the old
 `if (!entityData.hasItem(X)) define(X)` guards would NPE during entity construction. They were unwrapped. If you

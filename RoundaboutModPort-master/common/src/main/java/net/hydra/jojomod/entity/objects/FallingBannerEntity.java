@@ -145,8 +145,6 @@ public class FallingBannerEntity extends Entity {
     }
     @Override
     public void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(BANNER)) {
-            builder.define(BANNER, ItemStack.EMPTY);
-        }
+        builder.define(BANNER, ItemStack.EMPTY);
     }
 }

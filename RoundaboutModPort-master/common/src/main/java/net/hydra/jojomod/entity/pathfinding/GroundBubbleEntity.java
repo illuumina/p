@@ -48,10 +48,8 @@ public class GroundBubbleEntity extends GroundPathfindingStandAttackEntity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(SIZE)) {
-            super.defineSynchedData(builder);
-            builder.define(SIZE, 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(SIZE, 0);
     }
     @Override
     public boolean hurt(DamageSource source, float amount) {

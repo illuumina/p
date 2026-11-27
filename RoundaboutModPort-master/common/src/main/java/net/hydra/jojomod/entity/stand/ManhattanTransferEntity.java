@@ -178,12 +178,10 @@ public class ManhattanTransferEntity extends StandEntity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        if (!this.entityData.hasItem(HELD_ITEM_MANHATTAN)) {
-            super.defineSynchedData(builder);
-            builder.define(HELD_ITEM_MANHATTAN, ItemStack.EMPTY);
-            builder.define(HELD_ITEM_MANHATTAN_FULL, ItemStack.EMPTY);
-            builder.define(MANHATTAN_TARGET, 0);
-        }
+        super.defineSynchedData(builder);
+        builder.define(HELD_ITEM_MANHATTAN, ItemStack.EMPTY);
+        builder.define(HELD_ITEM_MANHATTAN_FULL, ItemStack.EMPTY);
+        builder.define(MANHATTAN_TARGET, 0);
     }
 
     protected static final EntityDataAccessor<ItemStack> HELD_ITEM_MANHATTAN_FULL = SynchedEntityData.defineId(ManhattanTransferEntity.class,
