@@ -19,8 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Entity.class)
 public abstract class WardingEntityMixin {
     /**Warding cancels being set on fire outside the context of fire or lava*/
-    @Inject(method = "igniteForSeconds(F)V", at = @At(value = "HEAD"),cancellable = true)
-    public void rdbt$setSecondsOnFire(float $$0, CallbackInfo ci) {
+    @Inject(method = "igniteForTicks(I)V", at = @At(value = "HEAD"),cancellable = true)
+    public void rdbt$igniteForTicks(int $$0, CallbackInfo ci) {
         if (((net.minecraft.world.entity.Entity)(Object)this) instanceof LivingEntity LE){
             if (((StandUser)LE).roundabout$getStandPowers().surpassesFire()){
                 ci.cancel();

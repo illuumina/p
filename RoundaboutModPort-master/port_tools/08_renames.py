@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mechanical 1.21.1 renames. Usage: 08_renames.py <repo-root>   (safe to re-run)
   * SynchedEntityData#hasItem is gone: unwrap `if (!has)` guards inside defineSynchedData, elsewhere test for null data
-  * Entity#setSecondsOnFire(int) -> igniteForSeconds(float)
+  * Entity#setSecondsOnFire(int) -> igniteForSeconds(float); overrides -> igniteForTicks
   * BlockPathTypes -> PathType (methods that use it may still need new signatures)"""
 import pathlib, re, sys
 
@@ -49,10 +49,11 @@ for path in sorted(src.rglob("*.java")):
     text = unwrap(path, old.replace("\r\n", "\n"))
     text, n = re.subn(r"(" + RECEIVER + r")\.hasItem\([\w$.]+\)", r"(\1 != null)", text)
     counts["null_checks"] += n
+    # igniteForSeconds is final; overrides and injections go on igniteForTicks
     if path.name == "WardingEntityMixin.java":
-        text = text.replace('"setSecondsOnFire(I)V"', '"igniteForSeconds(F)V"').replace(
-            "rdbt$setSecondsOnFire(int $$0,", "rdbt$setSecondsOnFire(float $$0,")
-    text = re.sub(r"public void setSecondsOnFire\(int (\w+)\)", r"public void igniteForSeconds(float \1)", text)
+        text = text.replace('"setSecondsOnFire(I)V"', '"igniteForTicks(I)V"').replace(
+            "rdbt$setSecondsOnFire(int $$0,", "rdbt$igniteForTicks(int $$0,")
+    text = re.sub(r"public void setSecondsOnFire\(int (\w+)\)", r"public void igniteForTicks(int ticks)", text)
     text, n = re.subn(r"(?<![\w$])setSecondsOnFire\((?!int )", "igniteForSeconds(", text)
     counts["fire"] += n
     text, n = re.subn(r"\bBlockPathTypes\b", "PathType", text)

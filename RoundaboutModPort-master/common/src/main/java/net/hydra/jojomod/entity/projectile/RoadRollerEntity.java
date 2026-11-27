@@ -219,7 +219,7 @@ public class RoadRollerEntity extends LivingEntity implements PlayerRideable {
     }
 
     @Override
-    public void igniteForSeconds(float seconds) {
+    public void igniteForTicks(int ticks) {
     }
 
     @Override

@@ -87,7 +87,7 @@ public class SilverChariotMountEntity extends LivingEntity {
     }
 
     @Override
-    public void igniteForSeconds(float seconds) {
+    public void igniteForTicks(int ticks) {
     }
 
     private static final EntityDataAccessor<Integer> USER_ID = SynchedEntityData.defineId(SilverChariotMountEntity.class, EntityDataSerializers.INT);
