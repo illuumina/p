@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.menu.GamblingGame;
 import net.hydra.jojomod.menu.GamblingTableMenu;
 import net.hydra.jojomod.menu.gambling_games.*;
@@ -306,8 +307,8 @@ public class GamblingTableBlockEntity extends BlockEntity implements Container, 
 
     // saves and loads whatever is in storage
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putInt("SelectedGame", this.selectedGame);
         if (this.activeGame != null) {
             CompoundTag gameTag = new CompoundTag();
@@ -317,8 +318,8 @@ public class GamblingTableBlockEntity extends BlockEntity implements Container, 
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         this.selectedGame = tag.getInt("SelectedGame");
         if (tag.contains("ActiveGameData")) {
             startGamble();
@@ -331,8 +332,8 @@ public class GamblingTableBlockEntity extends BlockEntity implements Container, 
     // packet syncs
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     @Override

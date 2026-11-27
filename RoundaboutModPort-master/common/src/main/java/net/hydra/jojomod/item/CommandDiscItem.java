@@ -156,7 +156,7 @@ public final class CommandDiscItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         DiscItemData.addOwnerTooltip(stack, lines, false);
 
         for (String str : ClientUtil.splitIntoLine(Component.translatable(getDescriptionId() + ".desc").getString(), 40)) {

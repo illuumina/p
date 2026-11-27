@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.item.Item;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.client.ClientUtil;
@@ -339,7 +340,7 @@ public class StandArrowItem extends RoundaboutArrowItem {
 
 
     @Override
-    public void appendHoverText(ItemStack $$0, @Nullable Level $$1, List<Component> $$2, TooltipFlag $$3) {
+    public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
         if (!($$0.getDamageValue() >= $$0.getMaxDamage())) {
             CompoundTag tag = $$0.isEmpty() ? null : $$0.getTagElement("StandDisc");
             CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;

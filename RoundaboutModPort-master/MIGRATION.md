@@ -17,8 +17,9 @@ Mojang mappings, and common is compiled into each loader as source.
 All code changes are scripted so they can be re-run on top of newer upstream commits:
 
 ```
-port_tools/run_all.sh <repo-root>      # replays 00, 01, 03, 04 on a pristine 1.20.1 tree
+port_tools/run_all.sh <repo-root>      # replays 00, 01, 03, 04, 06 on a pristine 1.20.1 tree
 python3 port_tools/02_data_migration.py <repo-root>   # data pack migration (run once; moves folders)
+python3 port_tools/05_item_predicates.py <repo-root>     # after 02; safe to re-run
 ```
 
 | Script | What it does | Scale |
@@ -28,6 +29,8 @@ python3 port_tools/02_data_migration.py <repo-root>   # data pack migration (run
 | `02_data_migration.py` | Folder singularisation (`recipes`→`recipe`, `loot_tables`→`loot_table`, `advancements`, `structures`, `tags/blocks→block`, …); recipe/advancement result `item`→`id`; cooking/stonecutting string results → objects; `match_tool` enchantment predicate; `random_chance_with_looting` → `random_chance_with_enchanted_bonus`; `looting_enchant` → `enchanted_count_increase` | 168 JSON files |
 | `03_synched_data.py` | `defineSynchedData()` → `(SynchedEntityData.Builder)`; `entityData.define` → `builder.define`; mixin injectors get the builder param; dead `hasItem` guards removed (see note) | 105 overrides + 17 injectors |
 | `04_render_color.py` | `renderToBuffer`/`ModelPart.render` 4 float colours → 1 ARGB int; adds `util/ColorUtil` | 197 decls + 484 calls |
+| `05_item_predicates.py` | Advancement item predicates `"tag": x` → `"items": "#x"` | 40 JSON files |
+| `06_signatures.py` | `appendHoverText` takes `Item.TooltipContext` (+2 mixin handlers); BlockEntity `load`→`loadAdditional`, `saveAdditional`/`getUpdateTag` gain `HolderLookup.Provider`, ItemStack save/parse inside them; 4 call sites. Item NBT and `ContainerSingleItem` not migrated | 20 tooltips / 37 methods |
 
 **Note on `hasItem` guards:** in 1.21 `entityData` is still `null` while `defineSynchedData` runs, so the old
 `if (!entityData.hasItem(X)) define(X)` guards would NPE during entity construction. They were unwrapped. If you

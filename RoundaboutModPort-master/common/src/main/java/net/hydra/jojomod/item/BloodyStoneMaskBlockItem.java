@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.item.Item;
 import net.hydra.jojomod.block.ModBlocks;
 import net.hydra.jojomod.event.index.FateTypes;
 import net.minecraft.ChatFormatting;
@@ -46,7 +47,7 @@ public class BloodyStoneMaskBlockItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack $$0, @org.jetbrains.annotations.Nullable Level $$1, List<Component> $$2, TooltipFlag $$3) {
+    public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
 
     }
 }

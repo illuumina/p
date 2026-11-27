@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.PowersJustice;
@@ -46,7 +47,7 @@ public class FogTrapBlockEntity extends BlockEntity {
         }
     }
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         if(owner != null) {
             tag.putUUID("owner", owner);
         }
@@ -55,12 +56,12 @@ public class FogTrapBlockEntity extends BlockEntity {
         }
         tag.putInt("range",range);
 
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if(tag.contains("owner")) {
             owner = tag.getUUID("owner");
         }

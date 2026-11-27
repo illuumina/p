@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.event.ModParticles;
 import net.hydra.jojomod.event.index.PowerTypes;
@@ -37,19 +38,19 @@ public class D4CPortalBlockEntity extends BlockEntity {
         super(ModBlocks.D4C_PORTAL_BLOCK_ENTITY, $$0, $$1);
     }
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("TicksLeft", ticksUntilRestore);
         tag.putInt("WorldId", worldId);
         tag.putBoolean("Intialized", initialized);
         if (creator != null){
             tag.putUUID("Creator", creator);
         }
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains("TicksLeft")) {
             ticksUntilRestore = tag.getInt("TicksLeft");
         }

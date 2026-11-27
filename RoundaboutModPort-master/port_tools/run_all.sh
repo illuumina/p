@@ -5,3 +5,4 @@ python3 00_misc_fixes.py "$ROOT"
 for i in 1 2 3; do python3 01_resource_location.py "$ROOT" | grep -v ' 0 constructions' || true; done
 python3 03_synched_data.py "$ROOT"
 python3 04_render_color.py "$ROOT"
+python3 06_signatures.py "$ROOT"

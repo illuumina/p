@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.event.powers.whitesnake.AcidExposureTracker;
@@ -161,8 +162,8 @@ public final class HallucinatoryAcidBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         if (owner != null) tag.putUUID("Owner", owner);
         tag.putLong("ExpiresAt", expiresAt);
         tag.putBoolean("AcidTossAlwaysExpires", acidTossAlwaysExpires);
@@ -172,8 +173,8 @@ public final class HallucinatoryAcidBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
         expiresAt = tag.getLong("ExpiresAt");
         acidTossAlwaysExpires = tag.getBoolean("AcidTossAlwaysExpires");

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.item.Item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.hydra.jojomod.access.IGEProjectile;
@@ -329,7 +330,7 @@ public abstract class FirearmItem extends Item {
 
     // for ammo count
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.literal("Ammo: " + getAmmo(stack) + " / " + getMaxAmmo()).withStyle(ChatFormatting.GRAY));
     }
 

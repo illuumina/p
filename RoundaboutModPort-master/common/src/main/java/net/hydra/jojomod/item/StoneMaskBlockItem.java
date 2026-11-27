@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.item.Item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -76,7 +77,7 @@ public class StoneMaskBlockItem extends BlockItem {
 
 
     @Override
-    public void appendHoverText(ItemStack $$0, @org.jetbrains.annotations.Nullable Level $$1, List<Component> $$2, TooltipFlag $$3) {
+    public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
 
     }
 }

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.item.Item;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.block.ChessPieceBlockEntity;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -296,7 +297,7 @@ public class MemoryChessPieceItem extends BlockItem implements Vanishable {
         return stack;
     }
     @Override
-    public void appendHoverText(ItemStack $$0, @Nullable Level $$1, List<Component> $$2, TooltipFlag $$3) {
+    public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
         String comp = $$0.getOrCreateTag().getString("vicName");
         boolean comp2 = $$0.getOrCreateTag().hasUUID("victim");
         if (comp != null && !comp.isBlank()){

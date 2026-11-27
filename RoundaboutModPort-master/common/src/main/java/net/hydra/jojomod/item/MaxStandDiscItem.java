@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.item.Item;
 import net.hydra.jojomod.event.powers.StandPowers;
 import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
 import net.minecraft.ChatFormatting;
@@ -31,7 +32,7 @@ public class MaxStandDiscItem extends StandDiscItem{
     }
 
     @Override
-    public void appendHoverText(ItemStack $$0, @Nullable Level $$1, List<Component> $$2, TooltipFlag $$3) {
+    public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
 
         if(this.standPowers != null && this.standPowers.isWip()){
             $$2.add(Component.translatable("leveling.roundabout.disc_wip").withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD));
@@ -49,7 +50,7 @@ public class MaxStandDiscItem extends StandDiscItem{
             $$2.add(Component.translatable("leveling.roundabout.disc_maxed").withStyle(ChatFormatting.GRAY));
         }
         CompoundTag $$4 = $$0.getTagElement("Memory");
-        if ($$4 != null && $$1 != null) {
+        if ($$4 != null && context.registries() != null) {
             if ($$4.contains("Skin")) {
                 byte skin = ($$4.getByte("Skin"));
                 $$2.add(Component.literal(standPowers.getSkinName(skin).getString()).withStyle(ChatFormatting.BLUE));

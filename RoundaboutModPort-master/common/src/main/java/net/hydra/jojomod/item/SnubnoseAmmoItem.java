@@ -16,7 +16,7 @@ public class SnubnoseAmmoItem extends AmmoItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("text.roundabout.bullets.revolver").withStyle(ChatFormatting.YELLOW));
     }
 }

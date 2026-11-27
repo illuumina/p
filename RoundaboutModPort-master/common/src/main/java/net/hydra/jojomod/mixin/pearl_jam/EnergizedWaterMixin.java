@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.pearl_jam;
 
+import net.minecraft.world.item.Item;
 import com.mojang.datafixers.util.Pair;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IGravityEntity;
@@ -41,7 +42,7 @@ import java.util.concurrent.ThreadLocalRandom;
 @Mixin(PotionItem.class)
 public class EnergizedWaterMixin {
     @Inject(method = "appendHoverText", at = @At(value = "HEAD"), cancellable = true)
-    public void appendWaterLore(ItemStack $$0, Level $$1, List<Component> $$2, TooltipFlag $$3, CallbackInfo ci) {
+    public void appendWaterLore(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3, CallbackInfo ci) {
         if ($$0.hasTag()) {
             if ($$0.getTag().contains("pearljamfood")) {
                 if (MainUtil.foodCuresThat.containsKey($$0.getItem()) || MainUtil.foodAddsThat.containsKey($$0.getItem()) || MainUtil.specialFoodRemoves.containsKey($$0.getItem())) {

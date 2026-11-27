@@ -157,7 +157,7 @@ public class StandDiscItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack $$0, @Nullable Level $$1, List<Component> $$2, TooltipFlag $$3) {
+    public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
 
         if(standPowers != null && this.standPowers.isWip()){
             $$2.add(Component.translatable("leveling.roundabout.disc_wip").withStyle(ChatFormatting.RED).withStyle(ChatFormatting.BOLD));
@@ -173,7 +173,7 @@ public class StandDiscItem extends Item {
         $$2.add(this.getDisplayName2().withStyle(ChatFormatting.AQUA));
         CompoundTag $$4 = $$0.getTagElement("Memory");
         // && $$1.getGameRules().getBoolean(ModGamerules.ROUNDABOUT_STAND_LEVELING)
-        if ($$4 != null && $$1 != null) {
+        if ($$4 != null && context.registries() != null) {
             if (standPowers != null && !standPowers.isSecondaryStand() && $$4.contains("Level")) {
                 if (ClientNetworking.getAppropriateConfig().standLevelingSettings.enableStandLeveling) {
                     byte lvl = (byte) ($$4.getByte("Level") + 1);

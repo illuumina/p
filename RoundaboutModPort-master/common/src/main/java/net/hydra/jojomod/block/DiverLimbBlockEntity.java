@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.PowersDiverDown;
 import net.minecraft.core.BlockPos;
@@ -35,16 +36,16 @@ public class DiverLimbBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         // Inherits required x, y, z, and id tags
-        CompoundTag tag = super.getUpdateTag();
-        saveAdditional(tag);
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
         return tag;
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putInt("Facing", facing.get3DDataValue());
         tag.putInt("LimbIndex", limbIndex);
         tag.putByte("StandSkin", standSkin);
@@ -54,8 +55,8 @@ public class DiverLimbBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains("Facing")) {
             this.facing = Direction.from3DDataValue(tag.getInt("Facing"));
         }

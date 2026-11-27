@@ -19,7 +19,7 @@ import java.util.List;
 public class EnergizedFoodLoreTextMixin {
 
     @Inject(method = "appendHoverText", at = @At(value = "TAIL"))
-    public void appendFoodLore(ItemStack $$0, Level $$1, List<Component> $$2, TooltipFlag $$3, CallbackInfo ci){
+    public void appendFoodLore(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3, CallbackInfo ci){
         if ($$0.hasTag()){
             if ($$0.getTag().contains("pearljamfood")){
                 if (MainUtil.foodCuresThat.containsKey($$0.getItem()) || MainUtil.foodAddsThat.containsKey($$0.getItem()) || MainUtil.specialFoodRemoves.containsKey($$0.getItem())){

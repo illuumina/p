@@ -1020,7 +1020,7 @@ public class MainUtil {
                     if (player.level().isLoaded(blockpos)) {
                         BlockEntity blockentity = player.level().getBlockEntity(blockpos);
                         if (blockentity != null) {
-                            blockentity.saveToItem(itemstack);
+                            blockentity.saveToItem(itemstack, player.registryAccess());
                         }
                     }
                 }

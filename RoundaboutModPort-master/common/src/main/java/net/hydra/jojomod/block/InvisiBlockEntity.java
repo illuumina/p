@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.event.ModParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -62,7 +63,7 @@ public class InvisiBlockEntity extends BlockEntity {
             if (originalTag != null) {
                 BlockEntity restored = level.getBlockEntity(worldPosition);
                 if (restored != null) {
-                    restored.load(originalTag);
+                    restored.loadWithComponents(originalTag, level.registryAccess());
                 }
             }
             restoreParticles();
@@ -103,18 +104,18 @@ public class InvisiBlockEntity extends BlockEntity {
         super(ModBlocks.INVISIBLE_BLOCK_ENTITY, $$0, $$1);
     }
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("OriginalState", NbtUtils.writeBlockState(originalState));
         tag.putInt("TicksLeft", ticksUntilRestore);
         if (originalTag != null) {
             tag.put("OriginalBlockEntity", originalTag);
         }
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains("OriginalState")) {
             originalState = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("OriginalState"));
         }
@@ -134,7 +135,7 @@ public class InvisiBlockEntity extends BlockEntity {
                     BlockEntity restored = level.getBlockEntity(worldPosition);
                     level.scheduleTick(worldPosition, originalState.getBlock(), 1);
                     if (restored != null) {
-                        restored.load(originalTag);
+                        restored.loadWithComponents(originalTag, level.registryAccess());
                     }
                 }
             }
@@ -145,8 +146,8 @@ public class InvisiBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        CompoundTag tag = super.getUpdateTag();
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
         tag.put("stored_state", NbtUtils.writeBlockState(this.originalState));
         return tag;
     }

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.item.Item;
 import net.hydra.jojomod.block.ChessPieceBlockEntity;
 import net.hydra.jojomod.sound.ModSounds;
 import net.minecraft.ChatFormatting;
@@ -183,7 +184,7 @@ public class ExperienceBishopItem extends BlockItem implements Vanishable {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level $$1, List<Component> $$2, TooltipFlag $$3) {
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
 
         int stored = stack.getOrCreateTag().getInt("StoredXP");
 

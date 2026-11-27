@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -29,8 +30,8 @@ public class FancyLighterBlockEntity extends BlockEntity {
         return storedStack;
     }
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     /*This is the integer in which the owner's id gets saved*/
@@ -73,24 +74,24 @@ public class FancyLighterBlockEntity extends BlockEntity {
         }
     }
     @Override
-    protected void saveAdditional(CompoundTag tag) {
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         if(owner != null) {
             tag.putUUID("owner", owner);
         }
         if (!storedStack.isEmpty()) {
-            tag.put("StoredStack", storedStack.save(new CompoundTag()));
+            tag.put("StoredStack", storedStack.save(registries, new CompoundTag()));
         }
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if(tag.contains("owner")) {
             owner = tag.getUUID("owner");
         }
         if (tag.contains("StoredStack")) {
-            storedStack = ItemStack.of(tag.getCompound("StoredStack"));
+            storedStack = ItemStack.parseOptional(registries, tag.getCompound("StoredStack"));
         } else {
             storedStack = ItemStack.EMPTY;
         }
