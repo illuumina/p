@@ -17,7 +17,7 @@ Mojang mappings, and common is compiled into each loader as source.
 All code changes are scripted so they can be re-run on top of newer upstream commits:
 
 ```
-port_tools/run_all.sh <repo-root>      # replays 00, 01, 03, 04, 06-09 on a pristine 1.20.1 tree
+port_tools/run_all.sh <repo-root>      # replays 00, 01, 03, 04, 06-10 on a pristine 1.20.1 tree
 python3 port_tools/02_data_migration.py <repo-root>   # data pack migration (run once; moves folders)
 python3 port_tools/05_item_predicates.py <repo-root>     # after 02; safe to re-run
 ```
@@ -34,8 +34,9 @@ python3 port_tools/05_item_predicates.py <repo-root>     # after 02; safe to re-
 | `07_effects.py` | `ModEffects` and effect APIs use `Holder<MobEffect>`; custom effects use 1.21.1 method signatures; attribute modifier ids; Hallucination hooks moved | 23 files, run once |
 | `08_renames.py` | `hasItem` removed (guards in define methods unwrapped, others become null checks); `setSecondsOnFire` → `igniteForSeconds`; `BlockPathTypes` → `PathType` | 52 guards, 77 checks |
 | `09_disc_components.py` | Stand disc, memory disc, stand arrow and Anubis item NBT to typed data components (`item/component/`), registered in Fabric; `isSameItemSameTags` to `isSameItemSameComponents`. Per-Stand state and memory readings stay free-form inside `CustomData`. Forge still needs to register the components | 32 files, 4 new, run once |
+| `10_api_renames.py` | `VertexConsumer` builder calls; `hurtAndBreak` takes a slot, old `ItemStack#hurt` moved to `util/ItemDamage`; `Vanishable` removed; `isPathfindable`, `getCloneItemStack`, `playerWillDestroy` signatures; frame timer, dimension type, skin, thrower, `BlockSource`, sneaking speed, model location renames | 204 files, run once |
 
-**To test in game:** in 1.21.1 hunger and some other vanilla effects override `applyEffectTick`, so the `MobEffect` mixins (20th Century Boy, Fates hunger) may not reach them. Item NBT will move to **dedicated data components** (decided).
+**To test in game:** items lost curse of vanishing support with `Vanishable` (needs the `enchantable/vanishing` item tag); the extra held-item models (`ModItemModels`) may need Fabric's model loading plugin; Achtung's arrow renderer mixin still uses the old vertex signature. Also, in 1.21.1, hunger and some other vanilla effects override `applyEffectTick`, so the `MobEffect` mixins (20th Century Boy, Fates hunger) may not reach them. Item NBT will move to **dedicated data components** (decided).
 
 **Note on `hasItem` guards:** in 1.21 `entityData` is still `null` while `defineSynchedData` runs, so the old
 `if (!entityData.hasItem(X)) define(X)` guards would NPE during entity construction. They were unwrapped. If you

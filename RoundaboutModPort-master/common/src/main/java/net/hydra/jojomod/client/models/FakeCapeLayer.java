@@ -83,7 +83,7 @@ public class FakeCapeLayer<T extends LivingEntity, M extends EntityModel<T>> ext
                 }
             }
             if (ce.getPlayer() instanceof AbstractClientPlayer $$3) {
-            if ($$3.isCapeLoaded() && !$$3.isInvisible() && $$3.isModelPartShown(PlayerModelPart.CAPE) && $$3.getSkin().capeTexture() != null) {
+            if (!$$3.isInvisible() && $$3.isModelPartShown(PlayerModelPart.CAPE) && $$3.getSkin().capeTexture() != null) {
                 ItemStack $$10 = $$3.getItemBySlot(EquipmentSlot.CHEST);
                 if (!$$10.is(Items.ELYTRA)) {
                     $$0.pushPose();
@@ -179,7 +179,7 @@ public class FakeCapeLayer<T extends LivingEntity, M extends EntityModel<T>> ext
                     }
                 }
             }
-            if ($$3.isCapeLoaded() && !$$3.isInvisible() && $$3.isModelPartShown(PlayerModelPart.CAPE) && $$3.getSkin().capeTexture() != null) {
+            if (!$$3.isInvisible() && $$3.isModelPartShown(PlayerModelPart.CAPE) && $$3.getSkin().capeTexture() != null) {
                 ItemStack $$10 = $$3.getItemBySlot(EquipmentSlot.CHEST);
                 if (!$$10.is(Items.ELYTRA)) {
                     $$0.pushPose();

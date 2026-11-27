@@ -207,6 +207,7 @@ def renames(path, text):
     if path.stem in SKIN_FILES:
         r("skin", r"\.getSkinTextureLocation\(\)", ".getSkin().texture()")
         r("cape", r"\.getCloakTextureLocation\(\)", ".getSkin().capeTexture()")
+        r("cape", r"[\w$]+\.isCapeLoaded\(\) && ", "")
     if "Vanishable" in text:
         r("vanishable", r"import net\.minecraft\.world\.item\.Vanishable;\n", "")
         r("vanishable", r" implements Vanishable(?=\s*\{)", "")
@@ -231,8 +232,8 @@ for path in sorted((root / "common/src/main/java").rglob("*.java")):
         text = text.replace("    public static void saveStandProgress(",
 '''    /** Crouching speed as a fraction of walking speed; only some entities have the attribute. */
     public static float getSneakingSpeed(LivingEntity entity) {
-        return entity.getAttributes().hasAttribute(Attributes.PLAYER_SNEAKING_SPEED)
-                ? (float) entity.getAttributeValue(Attributes.PLAYER_SNEAKING_SPEED) : 0.3F;
+        return entity.getAttributes().hasAttribute(Attributes.SNEAKING_SPEED)
+                ? (float) entity.getAttributeValue(Attributes.SNEAKING_SPEED) : 0.3F;
     }
 
     public static void saveStandProgress(''', 1)
@@ -256,6 +257,14 @@ for rel, (param, local, pose) in HELPERS.items():
     text = text.replace("\r\n", "\n")
     text = imports(text, "com.mojang.blaze3d.vertex.PoseStack")
     path.write_bytes((text.replace("\n", "\r\n") if "\r\n" in raw else text).encode("utf-8"))
+
+painting = base / "client/models/paintings/CustomPaintingRenderer.java"
+raw = painting.read_bytes().decode("utf-8")
+text, d = re.subn(r"\r?\n[ \t]*Matrix3f normal = last\.normal\(\);", "", raw)
+text, n = re.subn(r"Matrix3f normal(?=,)", "PoseStack.Pose last", text)
+text, c = re.subn(r"vertex\(pose, normal,", "vertex(pose, last,", text)
+if d < 1 or n != 1 or c < 1: sys.exit(f"CustomPaintingRenderer changed upstream ({d}, {n}, {c})")
+painting.write_bytes(text.encode("utf-8"))
 
 (base / "util/ItemDamage.java").write_text('''package net.hydra.jojomod.util;
 

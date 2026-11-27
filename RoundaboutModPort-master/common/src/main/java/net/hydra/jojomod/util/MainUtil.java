@@ -982,8 +982,8 @@ public class MainUtil {
 
     /** Crouching speed as a fraction of walking speed; only some entities have the attribute. */
     public static float getSneakingSpeed(LivingEntity entity) {
-        return entity.getAttributes().hasAttribute(Attributes.PLAYER_SNEAKING_SPEED)
-                ? (float) entity.getAttributeValue(Attributes.PLAYER_SNEAKING_SPEED) : 0.3F;
+        return entity.getAttributes().hasAttribute(Attributes.SNEAKING_SPEED)
+                ? (float) entity.getAttributeValue(Attributes.SNEAKING_SPEED) : 0.3F;
     }
 
     public static void saveStandProgress(IPlayerEntity player, ItemStack disc) {

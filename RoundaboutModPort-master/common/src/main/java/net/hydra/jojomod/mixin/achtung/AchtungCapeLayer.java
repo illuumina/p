@@ -117,7 +117,7 @@ public abstract class AchtungCapeLayer extends RenderLayer<AbstractClientPlayer,
             ClientUtil.setThrowFadeToTheEther(ClientUtil.getThrowFadePercent($$3, $$4));
         }
         if (ClientUtil.getThrowFadeToTheEther() != 1) {
-            if ($$3.isCapeLoaded() && !$$3.isInvisible() && $$3.isModelPartShown(PlayerModelPart.CAPE)
+            if (!$$3.isInvisible() && $$3.isModelPartShown(PlayerModelPart.CAPE)
                 && $$3.getSkin().capeTexture() != null && !ClientUtil.checkIfClientCanSeeMobsForWindVision()
             ) {
                 ItemStack $$10 = $$3.getItemBySlot(EquipmentSlot.CHEST);

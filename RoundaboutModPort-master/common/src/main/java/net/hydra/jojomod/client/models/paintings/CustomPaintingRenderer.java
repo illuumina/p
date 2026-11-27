@@ -72,7 +72,6 @@ public class CustomPaintingRenderer extends EntityRenderer<RoundaboutPainting> {
                                 MultiBufferSource source) {
         PoseStack.Pose last = stack.last();
         Matrix4f pose = last.pose();
-        Matrix3f normal = last.normal();
         float x0 = -width / 2.0F;
         float y0 = -height / 2.0F;
 
@@ -117,19 +116,19 @@ public class CustomPaintingRenderer extends EntityRenderer<RoundaboutPainting> {
                 float v0 = (float) (vStep * (tilesY - ty));
                 float v1 = (float) (vStep * (tilesY - (ty + 1)));
 
-                vertex(pose, normal, frontBuffer2, x1, y2, u1, v0, -0.5F, 0, 0, -1, light);
-                vertex(pose, normal, frontBuffer2, x2, y2, u0, v0, -0.5F, 0, 0, -1, light);
-                vertex(pose, normal, frontBuffer2, x2, y1, u0, v1, -0.5F, 0, 0, -1, light);
-                vertex(pose, normal, frontBuffer2, x1, y1, u1, v1, -0.5F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x1, y2, u1, v0, -0.5F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x2, y2, u0, v0, -0.5F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x2, y1, u0, v1, -0.5F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x1, y1, u1, v1, -0.5F, 0, 0, -1, light);
 
                 // ---- BACK FACE ----
                 VertexConsumer backBuffer2 = source.getBuffer(RenderType.entitySolid(backBuffer));
                 u0 = 0.0F; u1 = 1.0F; v0 = 0.0F; v1 = 1.0F;
 
-                vertex(pose, normal, backBuffer2, x1, y1, u1, v0, 0.5F, 0, 0, 1, light);
-                vertex(pose, normal, backBuffer2, x2, y1, u0, v0, 0.5F, 0, 0, 1, light);
-                vertex(pose, normal, backBuffer2, x2, y2, u0, v1, 0.5F, 0, 0, 1, light);
-                vertex(pose, normal, backBuffer2, x1, y2, u1, v1, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x1, y1, u1, v0, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x2, y1, u0, v0, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x2, y2, u0, v1, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x1, y2, u1, v1, 0.5F, 0, 0, 1, light);
 
                 // ---- edges (optional, like vanilla) ----
                 // You can repeat with backTexture and fixed UVs (0..1) for top/bottom/side strips
@@ -140,49 +139,49 @@ public class CustomPaintingRenderer extends EntityRenderer<RoundaboutPainting> {
                 float zBack  = 0.5f;
 
 // top edge spans x2 → x1 (full width) but only 1px tall
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, topY, 1f, 0f, zFront, 0, 1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, topY, 0f, 0f, zFront, 0, 1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, topY, 0f, 1f/16f, zBack, 0, 1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, topY, 1f, 1f/16f, zBack, 0, 1, 0, light);
 
                 float bottomY = y2;
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, bottomY, 1f, 15f/16f, zBack, 0, -1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, bottomY, 0f, 15f/16f, zBack, 0, -1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, bottomY, 0f, 1f, zFront, 0, -1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, bottomY, 1f, 1f, zFront, 0, -1, 0, light);
 
                 float leftX = x2;
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y1, 15f/16f, 0f, zFront, -1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y2, 15f/16f, 1f, zFront, -1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y2, 1f, 1f, zBack, -1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y1, 1f, 0f, zBack, -1, 0, 0, light);
 
                 float rightX = x1;
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y1, 0f, 0f, zBack, 1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y2, 0f, 1f, zBack, 1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y2, 1f/16f, 1f, zFront, 1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y1, 1f/16f, 0f, zFront, 1, 0, 0, light);
             }
         }
     }
 
-    private void vertex(Matrix4f pose, Matrix3f normal, VertexConsumer consumer,
+    private void vertex(Matrix4f pose, PoseStack.Pose last, VertexConsumer consumer,
                         float x, float y, float u, float v,
                         float zOffset, int nx, int ny, int nz, int light) {
         consumer.addVertex(pose, x, y, zOffset)
@@ -204,7 +203,6 @@ public class CustomPaintingRenderer extends EntityRenderer<RoundaboutPainting> {
                                 MultiBufferSource source) {
         PoseStack.Pose last = stack.last();
         Matrix4f pose = last.pose();
-        Matrix3f normal = last.normal();
         float x0 = -width / 2.0F;
         float y0 = -height / 2.0F;
 
@@ -249,19 +247,19 @@ public class CustomPaintingRenderer extends EntityRenderer<RoundaboutPainting> {
                 float v0 = (float) (vStep * (tilesY - ty));
                 float v1 = (float) (vStep * (tilesY - (ty + 1)));
 
-                vertex(pose, normal, frontBuffer2, x1, y2, u1, v0, 0.4F, 0, 0, -1, light);
-                vertex(pose, normal, frontBuffer2, x2, y2, u0, v0, 0.4F, 0, 0, -1, light);
-                vertex(pose, normal, frontBuffer2, x2, y1, u0, v1, 0.4F, 0, 0, -1, light);
-                vertex(pose, normal, frontBuffer2, x1, y1, u1, v1, 0.4F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x1, y2, u1, v0, 0.4F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x2, y2, u0, v0, 0.4F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x2, y1, u0, v1, 0.4F, 0, 0, -1, light);
+                vertex(pose, last, frontBuffer2, x1, y1, u1, v1, 0.4F, 0, 0, -1, light);
 
                 // ---- BACK FACE ----
                 VertexConsumer backBuffer2 = source.getBuffer(RenderType.entityTranslucent(backBuffer));
                 u0 = 0.0F; u1 = 1.0F; v0 = 0.0F; v1 = 1.0F;
 
-                vertex(pose, normal, backBuffer2, x1, y1, u1, v0, 0.5F, 0, 0, 1, light);
-                vertex(pose, normal, backBuffer2, x2, y1, u0, v0, 0.5F, 0, 0, 1, light);
-                vertex(pose, normal, backBuffer2, x2, y2, u0, v1, 0.5F, 0, 0, 1, light);
-                vertex(pose, normal, backBuffer2, x1, y2, u1, v1, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x1, y1, u1, v0, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x2, y1, u0, v0, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x2, y2, u0, v1, 0.5F, 0, 0, 1, light);
+                vertex(pose, last, backBuffer2, x1, y2, u1, v1, 0.5F, 0, 0, 1, light);
 
                 // ---- edges (optional, like vanilla) ----
                 // You can repeat with backTexture and fixed UVs (0..1) for top/bottom/side strips
@@ -272,43 +270,43 @@ public class CustomPaintingRenderer extends EntityRenderer<RoundaboutPainting> {
                 float zBack  = 0.5f;
 
 // top edge spans x2 → x1 (full width) but only 1px tall
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, topY, 1f, 0f, zFront, 0, 1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, topY, 0f, 0f, zFront, 0, 1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, topY, 0f, 1f/16f, zBack, 0, 1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, topY, 1f, 1f/16f, zBack, 0, 1, 0, light);
 
                 float bottomY = y2;
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, bottomY, 1f, 15f/16f, zBack, 0, -1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, bottomY, 0f, 15f/16f, zBack, 0, -1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x2, bottomY, 0f, 1f, zFront, 0, -1, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         x1, bottomY, 1f, 1f, zFront, 0, -1, 0, light);
 
                 float leftX = x2;
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y1, 15f/16f, 0f, zFront, -1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y2, 15f/16f, 1f, zFront, -1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y2, 1f, 1f, zBack, -1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         leftX, y1, 1f, 0f, zBack, -1, 0, 0, light);
 
                 float rightX = x1;
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y1, 0f, 0f, zBack, 1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y2, 0f, 1f, zBack, 1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y2, 1f/16f, 1f, zFront, 1, 0, 0, light);
-                vertex(pose, normal, edgeBuffer,
+                vertex(pose, last, edgeBuffer,
                         rightX, y1, 1f/16f, 0f, zFront, 1, 0, 0, light);
             }
         }

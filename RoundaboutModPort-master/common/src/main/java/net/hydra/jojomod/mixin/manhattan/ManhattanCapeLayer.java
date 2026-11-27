@@ -74,7 +74,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
         private void roundabout$renderCape(PoseStack $$0, MultiBufferSource $$1, int $$2, AbstractClientPlayer $$3, float $$4, float $$5, float $$6, float $$7, float $$8, float $$9, CallbackInfo ci) {
             IEntityAndData entityAndData = ((IEntityAndData) $$3);
             if (ClientUtil.getThrowFadeToTheEther() != 1) {
-                if ($$3.isCapeLoaded() && $$3.isModelPartShown(PlayerModelPart.CAPE)
+                if ($$3.isModelPartShown(PlayerModelPart.CAPE)
                         && $$3.getSkin().capeTexture() != null && entityAndData.roundabout$getTrueInvisibilityManhattan() < 1
                         && ClientUtil.checkIfClientCanSeeMobsForWindVision()
                 ) {
