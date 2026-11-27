@@ -1147,7 +1147,7 @@ public class RoadRollerEntity extends LivingEntity implements PlayerRideable {
             concreteEnabled = true;
             if (getPavingBoolean()) {
                 ItemStack current = getConcreteColour();
-                if (!ItemStack.isSameItemSameTags(current, item)) {
+                if (!ItemStack.isSameItemSameComponents(current, item)) {
                     setConcreteColour(item);
                 }
 

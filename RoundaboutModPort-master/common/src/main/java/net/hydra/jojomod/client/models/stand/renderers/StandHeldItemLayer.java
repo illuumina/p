@@ -1,5 +1,7 @@
 package net.hydra.jojomod.client.models.stand.renderers;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomModelData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.hydra.jojomod.Roundabout;
@@ -160,7 +162,7 @@ public class StandHeldItemLayer <T extends StandEntity, M extends StandModel<T>>
             }
             if (itemStack.getItem() instanceof AnubisItem) {
                 ItemStack stack = new ItemStack(ModItems.ANUBIS_ITEM);
-                stack.getOrCreateTag().putFloat("CustomModelData", 1F);
+                stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
                 poseStack.rotateAround(new Quaternionf().fromAxisAngleDeg(0,1,0,90),0,0,0);
                 poseStack.scale(1.2F,1.2F,1.2F);
                 this.itemInHandRenderer.renderItem(livingEntity,stack,ItemDisplayContext.GROUND,true,poseStack,bufferSource,p_117191_);

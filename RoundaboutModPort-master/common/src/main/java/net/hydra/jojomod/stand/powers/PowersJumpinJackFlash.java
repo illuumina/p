@@ -1286,7 +1286,7 @@ public class PowersJumpinJackFlash extends NewPunchingStand {
 
         int capacity = getAmmoCapacity(held);
         ItemStack loaded = launcher.hasLoadedItem() ? launcher.getLoadedItem() : ItemStack.EMPTY;
-        if (!loaded.isEmpty() && !ItemStack.isSameItemSameTags(loaded, held)) {
+        if (!loaded.isEmpty() && !ItemStack.isSameItemSameComponents(loaded, held)) {
             return;
         }
         int loadedCount = launcher.getLoadedCount();
@@ -1530,7 +1530,7 @@ public class PowersJumpinJackFlash extends NewPunchingStand {
         if (volleyShotsRemaining > 0 && player.isAlive()
                 && net.hydra.jojomod.event.index.PowerTypes.hasStandActive(player)
                 && player instanceof JJFLauncherAccess access
-                && ItemStack.isSameItemSameTags(volleyAmmo, access.jjf$getLauncherState().getLoadedItem())
+                && ItemStack.isSameItemSameComponents(volleyAmmo, access.jjf$getLauncherState().getLoadedItem())
                 && fireSingleShot(player)) {
             volleyShotsRemaining--;
             nextVolleyShot = now + SINGLE_SHOT_COOLDOWN_TICKS;

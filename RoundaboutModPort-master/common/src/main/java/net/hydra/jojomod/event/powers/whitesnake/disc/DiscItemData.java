@@ -1,5 +1,10 @@
 package net.hydra.jojomod.event.powers.whitesnake.disc;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.hydra.jojomod.item.component.DiscOwner;
+import net.hydra.jojomod.item.component.TameOwner;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.HolderLookup;
 import net.hydra.jojomod.access.DiscBearer;
 import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.item.MemoryDiscItem;
@@ -9,7 +14,6 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
@@ -29,14 +33,6 @@ import net.minecraft.world.level.Level;
 import java.util.Optional;
 
 public final class DiscItemData {
-    public static final String DATA_TAG = "RoundaboutDiscData";
-    public static final String OWNER_ID = "OwnerId";
-    public static final String OWNER_NAME = "OwnerName";
-    public static final String OWNER_TYPE = "OwnerType";
-    public static final String PERSONALITY = "Personality";
-    public static final String TAME_OWNER_ID = "TameOwnerId";
-    public static final String TAME_OWNER_NAME = "TameOwnerName";
-    public static final String MEMORY_READING = "MemoryReading";
     public static final String READING_KIND = "Kind";
     public static final String READING_ENTITY_TYPE = "EntityType";
     public static final String READING_INVENTORY = "Inventory";
@@ -52,25 +48,23 @@ public final class DiscItemData {
     private DiscItemData() {
     }
 
-    public static CompoundTag data(ItemStack stack) {
-        return stack.getOrCreateTagElement(DATA_TAG);
-    }
-
     public static String ownerName(LivingEntity owner) {
         return owner instanceof Player ? owner.getName().getString() : owner.getType().getDescription().getString();
     }
 
+    /** A copy of the data the disc's StandPowers saved; empty if there is none. */
+    public static CompoundTag standState(ItemStack stack) {
+        return stack.getOrDefault(ModDataComponents.STAND_STATE, CustomData.EMPTY).copyTag();
+    }
+
     public static void setOwner(ItemStack stack, LivingEntity owner) {
-        CompoundTag tag = data(stack);
-        tag.putString(OWNER_ID, owner.getUUID().toString());
-        tag.putString(OWNER_NAME, ownerName(owner));
-        tag.putString(OWNER_TYPE, BuiltInRegistries.ENTITY_TYPE.getKey(owner.getType()).toString());
+        stack.set(ModDataComponents.DISC_OWNER, new DiscOwner(owner.getUUID().toString(), ownerName(owner),
+                BuiltInRegistries.ENTITY_TYPE.getKey(owner.getType()).toString()));
     }
 
     public static void setOwner(ItemStack stack, String id, String name) {
-        CompoundTag tag = data(stack);
-        tag.putString(OWNER_ID, id);
-        tag.putString(OWNER_NAME, name);
+        stack.set(ModDataComponents.DISC_OWNER,
+                new DiscOwner(id == null ? "" : id, name == null ? "" : name, getOwnerType(stack)));
     }
 
     public static void setOwnerIfMissing(ItemStack stack, LivingEntity owner) {
@@ -79,49 +73,45 @@ public final class DiscItemData {
         }
     }
 
+    private static DiscOwner owner(ItemStack stack) {
+        return stack.getOrDefault(ModDataComponents.DISC_OWNER, DiscOwner.EMPTY);
+    }
+
     public static boolean hasOwner(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag != null && tag.contains(OWNER_NAME) && !tag.getString(OWNER_NAME).isEmpty();
+        return !owner(stack).name().isEmpty();
     }
 
     public static String getOwnerId(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag == null ? "" : tag.getString(OWNER_ID);
+        return owner(stack).id();
     }
 
     public static String getOwnerName(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag == null ? "" : tag.getString(OWNER_NAME);
+        return owner(stack).name();
     }
 
     public static String getOwnerType(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag == null ? "" : tag.getString(OWNER_TYPE);
+        return owner(stack).type();
     }
 
     public static byte getPersonality(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag == null ? MemoryPersonality.PASSIVE : tag.getByte(PERSONALITY);
+        return stack.getOrDefault(ModDataComponents.MEMORY_PERSONALITY, MemoryPersonality.PASSIVE);
     }
 
     public static void setPersonality(ItemStack stack, byte personality) {
-        data(stack).putByte(PERSONALITY, personality);
+        stack.set(ModDataComponents.MEMORY_PERSONALITY, personality);
     }
 
     public static String getTameOwnerId(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag == null ? "" : tag.getString(TAME_OWNER_ID);
+        return stack.getOrDefault(ModDataComponents.TAME_OWNER, TameOwner.EMPTY).id();
     }
 
     public static String getTameOwnerName(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag == null ? "" : tag.getString(TAME_OWNER_NAME);
+        return stack.getOrDefault(ModDataComponents.TAME_OWNER, TameOwner.EMPTY).name();
     }
 
     public static void setTameOwner(ItemStack stack, String id, String name) {
-        CompoundTag tag = data(stack);
-        tag.putString(TAME_OWNER_ID, id == null ? "" : id);
-        tag.putString(TAME_OWNER_NAME, name == null ? "" : name);
+        stack.set(ModDataComponents.TAME_OWNER,
+                new TameOwner(id == null ? "" : id, name == null ? "" : name));
     }
 
     public static void copyTameOwner(ItemStack stack, LivingEntity source) {
@@ -150,15 +140,12 @@ public final class DiscItemData {
     }
 
     public static CompoundTag getMemoryReading(ItemStack stack) {
-        CompoundTag tag = stack.getTagElement(DATA_TAG);
-        return tag != null && tag.contains(MEMORY_READING, Tag.TAG_COMPOUND)
-                ? tag.getCompound(MEMORY_READING).copy() : new CompoundTag();
+        return stack.getOrDefault(ModDataComponents.MEMORY_READING, CustomData.EMPTY).copyTag();
     }
 
     public static void setMemoryReading(ItemStack stack, CompoundTag reading) {
-        CompoundTag tag = data(stack);
-        if (reading == null || reading.isEmpty()) tag.remove(MEMORY_READING);
-        else tag.put(MEMORY_READING, reading.copy());
+        if (reading == null || reading.isEmpty()) stack.remove(ModDataComponents.MEMORY_READING);
+        else stack.set(ModDataComponents.MEMORY_READING, CustomData.of(reading));
     }
 
     public static void captureMemoryReading(ItemStack stack, LivingEntity source) {
@@ -167,7 +154,7 @@ public final class DiscItemData {
                 BuiltInRegistries.ENTITY_TYPE.getKey(source.getType()).toString());
         if (source instanceof ServerPlayer player) {
             reading.putByte(READING_KIND, READING_PLAYER);
-            reading.put(READING_INVENTORY, captureInventory(player.getInventory()));
+            reading.put(READING_INVENTORY, captureInventory(player.getInventory(), player.registryAccess()));
             BlockPos spawn = player.getRespawnPosition();
             ResourceKey<Level> dimension = player.getRespawnDimension();
             if (spawn == null) {
@@ -213,37 +200,40 @@ public final class DiscItemData {
                 && "minecraft:wolf".equals(getMemoryEntityType(stack));
     }
 
-    private static ListTag captureInventory(Inventory inventory) {
+    private static ListTag captureInventory(Inventory inventory, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         for (int slot = 0; slot < inventory.items.size(); slot++) {
-            addSnapshotStack(list, slot, inventory.items.get(slot));
+            addSnapshotStack(list, slot, inventory.items.get(slot), registries);
         }
         for (int slot = 0; slot < inventory.armor.size(); slot++) {
-            addSnapshotStack(list, 36 + slot, inventory.armor.get(slot));
+            addSnapshotStack(list, 36 + slot, inventory.armor.get(slot), registries);
         }
         for (int slot = 0; slot < inventory.offhand.size(); slot++) {
-            addSnapshotStack(list, 40 + slot, inventory.offhand.get(slot));
+            addSnapshotStack(list, 40 + slot, inventory.offhand.get(slot), registries);
         }
         return list;
     }
 
-    private static void addSnapshotStack(ListTag list, int slot, ItemStack source) {
+    private static void addSnapshotStack(ListTag list, int slot, ItemStack source,
+                                         HolderLookup.Provider registries) {
         if (source.isEmpty()) return;
         ItemStack copy = source.copy();
-        CompoundTag stackTag = copy.getTag();
-        if (stackTag != null && stackTag.contains(DATA_TAG, Tag.TAG_COMPOUND)) {
-            stackTag.getCompound(DATA_TAG).remove(MEMORY_READING);
-        }
-        CompoundTag saved = copy.save(new CompoundTag());
+        copy.remove(ModDataComponents.MEMORY_READING);
+        CompoundTag saved = (CompoundTag) copy.save(registries);
         saved.putInt(READING_SLOT, slot);
         list.add(saved);
+    }
+
+    private static boolean hasDiscData(ItemStack stack) {
+        return stack.has(ModDataComponents.DISC_OWNER) || stack.has(ModDataComponents.MEMORY_PERSONALITY)
+                || stack.has(ModDataComponents.TAME_OWNER) || stack.has(ModDataComponents.MEMORY_READING);
     }
 
     public static void addOwnerTooltip(ItemStack stack, java.util.List<Component> lines, boolean showPersonality) {
         if (hasOwner(stack)) {
             lines.add(Component.literal("Owner: " + getOwnerName(stack)).withStyle(ChatFormatting.GRAY));
         }
-        if (showPersonality && stack.getTagElement(DATA_TAG) != null) {
+        if (showPersonality && hasDiscData(stack)) {
             lines.add(Component.literal("Memory: " + MemoryPersonality.name(getPersonality(stack)))
                     .withStyle(ChatFormatting.DARK_PURPLE));
             String tameOwner = getTameOwnerName(stack);

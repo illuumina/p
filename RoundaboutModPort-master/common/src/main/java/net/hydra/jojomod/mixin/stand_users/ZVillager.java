@@ -1,5 +1,8 @@
 package net.hydra.jojomod.mixin.stand_users;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomModelData;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
 import net.hydra.jojomod.Roundabout;
@@ -212,7 +215,7 @@ public abstract class ZVillager extends AbstractVillager implements ReputationEv
                 at--;
 
                 ItemStack stack = new ItemStack(ModItems.ANUBIS_ITEM);
-                stack.getOrCreateTag().putFloat("CustomModelData",this.roundabout$getAnubisType()+1);
+                stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(this.roundabout$getAnubisType()+1));
 
                 this.setItemSlot(EquipmentSlot.MAINHAND,stack);
                 this.setDropChance(EquipmentSlot.MAINHAND, 1.0F);
@@ -306,9 +309,9 @@ public abstract class ZVillager extends AbstractVillager implements ReputationEv
                         This.setVillagerXp(This.getVillagerXp()+2);
 
                         roundabout$setAnubisTicks(60);
-                        CompoundTag tag = stack.getTagElement("SkinType");
-                        if (tag != null) {
-                            roundabout$setAnubisType(tag.getByte("SkinType"));
+                        Byte skinType = stack.get(ModDataComponents.ANUBIS_SKIN);
+                        if (skinType != null) {
+                            roundabout$setAnubisType(skinType);
                         }
 
                         $$0.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.AIR));
@@ -340,8 +343,7 @@ public abstract class ZVillager extends AbstractVillager implements ReputationEv
                 20, 0, 0, 0, 0.4);
         ItemStack stack = new ItemStack(ModItems.STAND_DISC_ANUBIS,1);
         if (roundabout$getAnubisType() != (byte)-1) {
-            CompoundTag $$4 = stack.getOrCreateTagElement("Memory");
-            $$4.putByte("AnubisSkin",roundabout$getAnubisType());
+            stack.set(ModDataComponents.ANUBIS_SKIN, roundabout$getAnubisType());
         }
         roundabout$setAnubisType((byte)-1);
 

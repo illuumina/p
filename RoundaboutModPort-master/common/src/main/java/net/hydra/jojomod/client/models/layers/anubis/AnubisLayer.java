@@ -1,5 +1,7 @@
 package net.hydra.jojomod.client.models.layers.anubis;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomModelData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.hydra.jojomod.Roundabout;
@@ -236,11 +238,11 @@ public class AnubisLayer<T extends LivingEntity, A extends HumanoidModel<T>> ext
                 }
             }
         } else if (entity.getMainHandItem().getItem() instanceof AnubisItem && !user.roundabout$getEffectiveCombatMode()) {
-            CompoundTag tag = entity.getMainHandItem().getTag();
-            if (tag != null) {
-                if (tag.getFloat("CustomModelData") == 2F) {
+            CustomModelData model = entity.getMainHandItem().get(DataComponents.CUSTOM_MODEL_DATA);
+            if (model != null) {
+                if (model.value() == 2) {
                     skin = (byte) 17;
-                } else if (tag.getFloat("CustomModelData") == 3F) {
+                } else if (model.value() == 3) {
                     skin = (byte) 18;
                 }
             }

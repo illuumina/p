@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IKeyMapping;
@@ -2345,11 +2346,11 @@ public class PowersAnubis extends NewDashPreset {
 
                 Level lv = PE.level();
                 ItemStack disc = this.getStandUserSelf().roundabout$getStandDisc();
-                CompoundTag tag = disc.getTagElement("Memory");
-                if (tag != null && !((IPlayerEntity)PE).roundabout$getUnlockedBonusSkin()) {
-                    if (tag.contains("AnubisSkin")) {
+                Byte traitorSkin = disc.get(ModDataComponents.ANUBIS_SKIN);
+                if (!((IPlayerEntity)PE).roundabout$getUnlockedBonusSkin()) {
+                    if (traitorSkin != null) {
                         ((IPlayerEntity)PE).roundabout$setUnlockedBonusSkin(true);
-                        this.getStandUserSelf().roundabout$setStandSkin(tag.getByte("AnubisSkin"));
+                        this.getStandUserSelf().roundabout$setStandSkin(traitorSkin);
                         playSoundIfPossible(lv,null, PE.getX(), PE.getY(),
                                 PE.getZ(), ModSounds.UNLOCK_SKIN_EVENT, PE.getSoundSource(), 2.0F, 1.0F);
                         sendParticlesIfPossible(self.level(),ParticleTypes.END_ROD, PE.getX(),
@@ -2358,7 +2359,7 @@ public class PowersAnubis extends NewDashPreset {
                         PE.displayClientMessage(
                                 Component.translatable("unlock_skin.roundabout.anubis.traitor"), true);
 
-                        tag.remove("AnubisSkin");
+                        disc.remove(ModDataComponents.ANUBIS_SKIN);
                     }
                 }
             }

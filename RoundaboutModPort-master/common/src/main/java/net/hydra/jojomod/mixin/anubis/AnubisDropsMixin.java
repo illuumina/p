@@ -1,5 +1,8 @@
 package net.hydra.jojomod.mixin.anubis;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomModelData;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.event.powers.StandUser;
@@ -38,8 +41,7 @@ public abstract class AnubisDropsMixin {
                             && !((IPlayerEntity) P).roundabout$getUnlockedBonusSkin()) {
                         PA.unlockSkin(SU.roundabout$getStandSkin());
                     } else {
-                        CompoundTag tag = stack.getOrCreateTagElement("SkinType");
-                        tag.putByte("SkinType", SU.roundabout$getStandSkin());
+                        stack.set(ModDataComponents.ANUBIS_SKIN, SU.roundabout$getStandSkin());
 
                         float skin = 0;
                         if (This instanceof Evoker || This instanceof Illusioner) {
@@ -47,7 +49,7 @@ public abstract class AnubisDropsMixin {
                         } else {
                             skin = 2F;
                         }
-                        stack.getTag().putFloat("CustomModelData",skin);
+                        stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData((int) skin));
                     }
                     This.spawnAtLocation(stack);
 

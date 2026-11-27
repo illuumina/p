@@ -1,5 +1,9 @@
 package net.hydra.jojomod.util;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.hydra.jojomod.item.component.StandProgress;
+import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.core.Holder;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
@@ -966,21 +970,25 @@ public class MainUtil {
         if (ent instanceof Player PE && !(stack.getItem() instanceof MaxStandDiscItem)) {
             IPlayerEntity IPE = ((IPlayerEntity) PE);
             if (stack.getItem() instanceof StandDiscItem SD && !SD.standPowers.isSecondaryStand()) {
-                stack.getOrCreateTagElement("Memory").putByte("Level",
-                        (byte) Math.max(IPE.roundabout$getStandLevel() - 1, 0));
-                stack.getOrCreateTagElement("Memory").putInt("Experience", IPE.roundabout$getStandExp());
-                stack.getOrCreateTagElement("Memory").putBoolean("BonusSkin", IPE.roundabout$getUnlockedBonusSkin());
+                saveStandProgress(IPE, stack);
             }
         }
         if (stack.getItem() instanceof StandDiscItem SD) {
-            ((StandUser) ent).roundabout$getStandPowers().addAdditionalSaveData(stack.getOrCreateTagElement("Memory"));
+            CustomData.update(ModDataComponents.STAND_STATE, stack,
+                    ((StandUser) ent).roundabout$getStandPowers()::addAdditionalSaveData);
         }
         return stack;
     }
 
+    public static void saveStandProgress(IPlayerEntity player, ItemStack disc) {
+        disc.set(ModDataComponents.STAND_PROGRESS, new StandProgress(
+                (byte) Math.max(player.roundabout$getStandLevel() - 1, 0),
+                player.roundabout$getStandExp(), player.roundabout$getUnlockedBonusSkin()));
+    }
+
     public static void handleChangeItem(Player player, byte context, ItemStack stack) {
         if (context == PacketDataIndex.ITEM_SWITCH_MAIN || context == PacketDataIndex.ITEM_SWITCH_SECONDARY) {
-            boolean offh = ItemStack.isSameItemSameTags(player.getOffhandItem(), stack);
+            boolean offh = ItemStack.isSameItemSameComponents(player.getOffhandItem(), stack);
             if (player.getInventory().contains(stack) || offh) {
                 if (stack.getItem() instanceof StandArrowItem) {
                     StandArrowItem.rerollStand(player, offh, stack, context);
@@ -1051,7 +1059,7 @@ public class MainUtil {
     public static boolean canAddItem(ItemStack itemStack, Inventory inventory) {
         boolean bl = false;
         for (ItemStack itemStack2 : inventory.items) {
-            if (!itemStack2.isEmpty() && (!ItemStack.isSameItemSameTags(itemStack2, itemStack)
+            if (!itemStack2.isEmpty() && (!ItemStack.isSameItemSameComponents(itemStack2, itemStack)
                     || itemStack2.getCount() >= itemStack2.getMaxStackSize()))
                 continue;
             bl = true;
@@ -1276,54 +1284,25 @@ public class MainUtil {
     }
 
     public static void extractDiscData(LivingEntity ent, StandDiscItem SD, ItemStack stack) {
-        StandUser user = ((StandUser) ent);
-        CompoundTag $$4 = stack.getOrCreateTagElement("Memory");
-        if ($$4 != null) {
-            ((StandUser) ent).roundabout$getStandPowers().readAdditionalSaveData($$4);
-            if (SD instanceof MaxStandDiscItem) {
-                if (ent instanceof Player PE) {
-                    IPlayerEntity IPE = ((IPlayerEntity) PE);
-                    IPE.roundabout$setStandLevel(SD.standPowers.getMaxLevel());
-                }
-            } else {
-                if (ent instanceof Player PE) {
-                    IPlayerEntity IPE = ((IPlayerEntity) PE);
-                    if ($$4.contains("Level")) {
-                        byte lvl = (byte) ($$4.getByte("Level") + 1);
-                        lvl = (byte) Mth.clamp(lvl, 1, SD.standPowers.getMaxLevel());
-                        IPE.roundabout$setStandLevel(lvl);
-
-                        if ($$4.contains("Experience")) {
-                            int exp = ($$4.getInt("Experience"));
-                            exp = Mth.clamp(exp, 0, SD.standPowers.getExpForLevelUp(lvl));
-                            IPE.roundabout$setStandExp(exp);
-                        } else {
-                            IPE.roundabout$setStandExp(0);
-                        }
-                    } else {
-                        IPE.roundabout$setStandLevel((byte) 1);
-                        IPE.roundabout$setStandExp(0);
-                    }
-                    if ($$4.contains("BonusSkin")) {
-                        IPE.roundabout$setUnlockedBonusSkin($$4.getBoolean("BonusSkin"));
-                    } else {
-                        IPE.roundabout$setUnlockedBonusSkin(false);
-                    }
-                }
-            }
-
-        } else {
-            if (ent instanceof Player PE) {
-                IPlayerEntity IPE = ((IPlayerEntity) PE);
-                IPE.roundabout$setStandLevel((byte) 1);
-                IPE.roundabout$setStandExp(0);
-                IPE.roundabout$setUnlockedBonusSkin(false);
-            }
-            ;
-            user.roundabout$setStandSkinLight((byte) 0);
-            user.roundabout$setIdlePosLight((byte) 0);
+        ((StandUser) ent).roundabout$getStandPowers().readAdditionalSaveData(DiscItemData.standState(stack));
+        if (!(ent instanceof Player PE)) return;
+        IPlayerEntity IPE = ((IPlayerEntity) PE);
+        if (SD instanceof MaxStandDiscItem) {
+            IPE.roundabout$setStandLevel(SD.standPowers.getMaxLevel());
+            return;
         }
-
+        StandProgress progress = stack.get(ModDataComponents.STAND_PROGRESS);
+        if (progress != null) {
+            byte lvl = (byte) (progress.level() + 1);
+            lvl = (byte) Mth.clamp(lvl, 1, SD.standPowers.getMaxLevel());
+            IPE.roundabout$setStandLevel(lvl);
+            IPE.roundabout$setStandExp(Mth.clamp(progress.experience(), 0, SD.standPowers.getExpForLevelUp(lvl)));
+            IPE.roundabout$setUnlockedBonusSkin(progress.bonusSkin());
+        } else {
+            IPE.roundabout$setStandLevel((byte) 1);
+            IPE.roundabout$setStandExp(0);
+            IPE.roundabout$setUnlockedBonusSkin(false);
+        }
     }
 
     public static LivingEntity homeOnFlier(Level level, Vec3 vec3, double range, Entity owner) {
@@ -4087,9 +4066,9 @@ public class MainUtil {
                 FirearmItem.cycleReload = true;
                 ItemStack stack = player.getUseItem();
                 InteractionHand hand = InteractionHand.MAIN_HAND;
-                if (ItemStack.isSameItemSameTags(player.getMainHandItem(), stack)) {
+                if (ItemStack.isSameItemSameComponents(player.getMainHandItem(), stack)) {
                     hand = InteractionHand.MAIN_HAND;
-                } else if (ItemStack.isSameItemSameTags(player.getOffhandItem(), stack)) {
+                } else if (ItemStack.isSameItemSameComponents(player.getOffhandItem(), stack)) {
                     hand = InteractionHand.OFF_HAND;
                 }
                 fm.use(player.level(), player, hand);
@@ -4812,16 +4791,12 @@ public class MainUtil {
     }
 
     public static boolean isUnremovableDisc(ItemStack itemStack) {
-        CompoundTag tag = itemStack.getTagElement("Special");
-        return tag != null;
+        return itemStack.has(ModDataComponents.SPECIAL_DISC);
     }
 
     public static boolean isTraitorDisc(ItemStack itemStack) {
-        CompoundTag tag = itemStack.getTagElement("Special");
-        if (tag != null) {
-            return tag.getByte("Type") == (byte) 1;
-        }
-        return false;
+        Byte type = itemStack.get(ModDataComponents.SPECIAL_DISC);
+        return type != null && type == ModDataComponents.TRAITOR_DISC;
     }
 
     public static byte getWornStandIdleSafe(StandUser user, Class<? extends StandPowers> SP) {

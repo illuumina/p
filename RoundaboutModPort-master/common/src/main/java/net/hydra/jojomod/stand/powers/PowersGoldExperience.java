@@ -138,8 +138,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
         }
 
         if (standArrow != null && !standArrow.isEmpty()) {
-            CompoundTag tag2 = new CompoundTag();
-            tag.put("StandArrow", standArrow.save(tag2));
+            tag.put("StandArrow", standArrow.save(self.registryAccess()));
         }else {
             tag.remove("StandArrow"); // dupe prevention
         }
@@ -172,7 +171,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
 
         if (tag.contains("StandArrow")) {
             CompoundTag compoundtag = tag.getCompound("StandArrow");
-            standArrow = ItemStack.of(compoundtag);
+            standArrow = ItemStack.parseOptional(self.registryAccess(), compoundtag);
         } else {
             standArrow = null;
         }

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
 import net.hydra.jojomod.event.powers.whitesnake.HallucinationEffect;
 import net.minecraft.core.Holder;
 import com.google.common.collect.ImmutableList;
@@ -3561,10 +3562,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                     roundabout$itemParityClient = standDisc;
 
                     if (this.roundabout$Powers != null) {
-                        CompoundTag $$4 = standDisc.getOrCreateTagElement("Memory");
-                        if ($$4 != null) {
-                            this.roundabout$Powers.readAdditionalSaveData($$4);
-                        }
+                        this.roundabout$Powers.readAdditionalSaveData(DiscItemData.standState(standDisc));
                     }
 
                 } else {
@@ -3584,10 +3582,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                 }
                 if (this.level().isClientSide()) {
                     if (this.roundabout$Powers != null) {
-                        CompoundTag $$4 = StandDisc.getOrCreateTagElement("Memory");
-                        if ($$4 != null) {
-                            this.roundabout$Powers.readAdditionalSaveData($$4);
-                        }
+                        this.roundabout$Powers.readAdditionalSaveData(DiscItemData.standState(StandDisc));
                     }
                 }
             }

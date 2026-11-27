@@ -1777,7 +1777,7 @@ public class PowersKingNothing extends NewDashPreset {
             if (playerHeld.isEmpty()) {
                 this.getSelf().setItemSlot(EquipmentSlot.MAINHAND, standEntity.getHeldItem());
             }
-            else if ((ItemStack.isSameItemSameTags(standEntity.getHeldItem(), playerHeld)
+            else if ((ItemStack.isSameItemSameComponents(standEntity.getHeldItem(), playerHeld)
                     && playerHeld.getCount() < playerHeld.getMaxStackSize())) {
                 this.getSelf().setItemSlot(EquipmentSlot.MAINHAND, playerHeld.copyWithCount(playerHeld.getCount() + 1));
             }
@@ -1799,7 +1799,7 @@ public class PowersKingNothing extends NewDashPreset {
     public boolean canAddItem(ItemStack itemStack, Inventory inventory) {
         boolean bl = false;
         for (ItemStack itemStack2 : inventory.items) {
-            if (!itemStack2.isEmpty() && (!ItemStack.isSameItemSameTags(itemStack2, itemStack)
+            if (!itemStack2.isEmpty() && (!ItemStack.isSameItemSameComponents(itemStack2, itemStack)
                     || itemStack2.getCount() >= itemStack2.getMaxStackSize())) {
                 continue;
             }

@@ -1,5 +1,9 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.hydra.jojomod.item.component.StandProgress;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -37,6 +41,12 @@ public class StandArrowItem extends RoundaboutArrowItem {
         super($$0);
     }
 
+    /** A fresh copy of the disc this arrow has rolled, or an empty stack. */
+    public static ItemStack getRolledDisc(ItemStack arrow) {
+        Holder<Item> disc = arrow.get(ModDataComponents.ROLLED_STAND_DISC);
+        return disc == null ? ItemStack.EMPTY : disc.value().getDefaultInstance();
+    }
+
     public static void rerollStand(Player player, boolean offh, ItemStack stack,byte context){
         ItemStack item;
         if (offh){
@@ -46,9 +56,8 @@ public class StandArrowItem extends RoundaboutArrowItem {
         }
 
         if (!player.isCreative()) {
-            CompoundTag tag = stack.isEmpty() ? null : stack.getTagElement("StandDisc");
-            CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-            if (tag2 != null) {
+            ItemStack rolled = getRolledDisc(stack);
+            if (!rolled.isEmpty()) {
                 player.giveExperienceLevels(-ClientNetworking.getAppropriateConfig().itemSettings.levelsToRerollStandWithArrow);
             }
         }
@@ -63,9 +72,8 @@ public class StandArrowItem extends RoundaboutArrowItem {
     public InteractionResultHolder<ItemStack> use(Level $$0, Player $$1, InteractionHand $$2) {
         ItemStack $$3 = $$1.getItemInHand($$2);
         if (!($$3.getDamageValue() >= $$3.getMaxDamage())) {
-            CompoundTag tag = $$3.isEmpty() ? null : $$3.getTagElement("StandDisc");
-            CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-            if (tag2 != null) {
+            ItemStack rolled = getRolledDisc($$3);
+            if (!rolled.isEmpty()) {
                 if ($$1.isCrouching() && !ConfigManager.getAdvancedConfig().standArrowSecondaryPoolv9.isEmpty()) {
                     int reroll = ClientNetworking.getAppropriateConfig().itemSettings.levelsToRerollStandWithArrow;
                     if ($$1.experienceLevel >= reroll || $$1.isCreative()) {
@@ -139,10 +147,9 @@ public class StandArrowItem extends RoundaboutArrowItem {
     }
 
     public boolean isWorthinessType(ItemStack itemStack, LivingEntity LE){
-        CompoundTag tag = itemStack.isEmpty() ? null : itemStack.getTagElement("StandDisc");
-        CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-        if (tag2 != null) {
-            ItemStack itemstack = ItemStack.of(tag2);
+        ItemStack rolled = getRolledDisc(itemStack);
+        if (!rolled.isEmpty()) {
+            ItemStack itemstack = rolled;
             if (itemstack.getItem() instanceof StandDiscItem de) {
                 if (de.standPowers.isWorthinessType(LE)) {
                     return true;
@@ -161,24 +168,16 @@ public class StandArrowItem extends RoundaboutArrowItem {
 
     public static void grantMobStand(ItemStack $$0, Level $$1, LivingEntity live){
         if (!$$1.isClientSide) {
-            CompoundTag tag = $$0.isEmpty() ? null : $$0.getTagElement("StandDisc");
-            CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-            ItemStack itemstack = ItemStack.EMPTY;
-            if (tag2 == null){
-                itemstack = rerollStand($$0,true);
-            }
-            if (tag2 != null) {
-                itemstack = ItemStack.of(tag2);
-            }
-            if (!itemstack.isEmpty() && itemstack.getItem() instanceof StandDiscItem de) {
+            ItemStack rolled = getRolledDisc($$0);
+            ItemStack itemstack = rolled.isEmpty() ? rerollStand($$0,true) : rolled;
+            if (itemstack != null && !itemstack.isEmpty() && itemstack.getItem() instanceof StandDiscItem de) {
                 if (grantStand(itemstack, live)) {
                     PowerTypes.forceInitializeStandPower(live);
                     $$1.playSound(null, live.blockPosition(), ModSounds.STAND_ARROW_USE_EVENT, SoundSource.PLAYERS, 1.5F, 1F);
                     ((ServerLevel) $$1).sendParticles(ParticleTypes.FIREWORK, live.getX(),
                             live.getY() + live.getEyeHeight(), live.getZ(),
                             20, 0, 0, 0, 0.4);
-                    $$0.removeTagKey("StandDisc");
-                    //$$0.removeTagKey("StandDisc");
+                    $$0.remove(ModDataComponents.ROLLED_STAND_DISC);
                 }
             }
         }
@@ -186,19 +185,12 @@ public class StandArrowItem extends RoundaboutArrowItem {
 
 
     public static void grantMobRejection(ItemStack $$0, Level $$1, LivingEntity live){
-            CompoundTag tag = $$0.isEmpty() ? null : $$0.getTagElement("StandDisc");
-            CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-            ItemStack itemstack = ItemStack.EMPTY;
-            if (tag2 == null){
-                itemstack = rerollStand($$0,true);
-            }
-            if (tag2 != null) {
-                itemstack = ItemStack.of(tag2);
-            }
+            ItemStack rolled = getRolledDisc($$0);
+            ItemStack itemstack = rolled.isEmpty() ? rerollStand($$0,true) : rolled;
             if (itemstack != null && !itemstack.isEmpty() && itemstack.getItem() instanceof StandDiscItem de) {
                 ((StandUser)live).roundabout$setRejectionStandDisc(itemstack.copy());
                 de.generateStandPowerRejection(live);
-                $$0.removeTagKey("StandDisc");
+                $$0.remove(ModDataComponents.ROLLED_STAND_DISC);
             }
     }
 
@@ -231,10 +223,9 @@ public class StandArrowItem extends RoundaboutArrowItem {
                             }
                         } else {
                             int get = ClientNetworking.getAppropriateConfig().itemSettings.levelsToGetStand;
-                            CompoundTag tag = $$0.isEmpty() ? null : $$0.getTagElement("StandDisc");
-                            CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-                            if (tag2 != null) {
-                                ItemStack itemstack = ItemStack.of(tag2);
+                            ItemStack rolled = getRolledDisc($$0);
+                            if (!rolled.isEmpty()) {
+                                ItemStack itemstack = rolled;
                                 if (itemstack.getItem() instanceof StandDiscItem de) {
                                     if (de.standPowers.isSecondaryStand()){
                                         get = 0;
@@ -250,9 +241,8 @@ public class StandArrowItem extends RoundaboutArrowItem {
                                             if (!PE.isCreative() && get > 0) {
                                                 PE.giveExperienceLevels(-get);
                                             }
-                                            $$0.removeTagKey("StandDisc");
+                                            $$0.remove(ModDataComponents.ROLLED_STAND_DISC);
                                             $$0.hurt(1,PE.level().getRandom(),(ServerPlayer) PE);
-                                            //$$0.removeTagKey("StandDisc");
                                         }
 
                                     } else {
@@ -278,38 +268,20 @@ public class StandArrowItem extends RoundaboutArrowItem {
         if (ModItems.STAND_ARROW_POOL.isEmpty())
             return null;
 
-        CompoundTag tag = $$0.getOrCreateTagElement("StandDisc");
         int index = (int) (Math.floor(Math.random()* ModItems.STAND_ARROW_POOL.size()));
         Item item = ModItems.STAND_ARROW_POOL.get(index);
         if (!primary){
             index = (int) (Math.floor(Math.random()* ModItems.STAND_ARROW_SECONDARY_STAND_POOL.size()));
             item = ModItems.STAND_ARROW_SECONDARY_STAND_POOL.get(index);
         }
-        if (tag.get("DiscItem") != null) {
-            CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-            if (tag2 != null) {
-                ItemStack stack2 = ItemStack.of(tag2);
-                if (!stack2.isEmpty()) {
-                    if (stack2.is(item)){
-                        index += 1;
-                        if (primary) {
-                            if (index >= ModItems.STAND_ARROW_POOL.size()) {
-                                index = 0;
-                            }
-                            item = ModItems.STAND_ARROW_POOL.get(index);
-                        } else {
-                            if (index >= ModItems.STAND_ARROW_SECONDARY_STAND_POOL.size()) {
-                                index = 0;
-                            }
-                            item = ModItems.STAND_ARROW_SECONDARY_STAND_POOL.get(index);
-                        }
-                    }
-                }
-            }
+        ItemStack previous = getRolledDisc($$0);
+        if (!previous.isEmpty() && previous.is(item)) {
+            List<Item> pool = primary ? ModItems.STAND_ARROW_POOL : ModItems.STAND_ARROW_SECONDARY_STAND_POOL;
+            item = pool.get((index + 1) % pool.size());
         }
         ItemStack itemStack = item.getDefaultInstance();
 
-        $$0.getOrCreateTagElement("StandDisc").put("DiscItem", itemStack.save(new CompoundTag()));
+        $$0.set(ModDataComponents.ROLLED_STAND_DISC, BuiltInRegistries.ITEM.wrapAsHolder(item));
         return itemStack;
     }
 
@@ -323,7 +295,8 @@ public class StandArrowItem extends RoundaboutArrowItem {
         if (MainUtil.isDiscEntityBlacklisted(target)) return false;
         if (discStack.getItem() instanceof StandDiscItem de){
             if (!target.level().getGameRules().getBoolean(ModGamerules.ROUNDABOUT_STAND_LEVELING)){
-                discStack.getOrCreateTagElement("Memory").putByte("Level",de.standPowers.getMaxLevel());
+                StandProgress progress = discStack.getOrDefault(ModDataComponents.STAND_PROGRESS, StandProgress.DEFAULT);
+                discStack.set(ModDataComponents.STAND_PROGRESS, progress.withLevel(de.standPowers.getMaxLevel()));
             }
 
             ((StandUser) target).roundabout$setStand(null);
@@ -342,10 +315,9 @@ public class StandArrowItem extends RoundaboutArrowItem {
     @Override
     public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
         if (!($$0.getDamageValue() >= $$0.getMaxDamage())) {
-            CompoundTag tag = $$0.isEmpty() ? null : $$0.getTagElement("StandDisc");
-            CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-            if (tag2 != null) {
-                ItemStack itemstack = ItemStack.of(tag2);
+            ItemStack rolled = getRolledDisc($$0);
+            if (!rolled.isEmpty()) {
+                ItemStack itemstack = rolled;
                 if (itemstack.isEmpty()) {
                     $$2.add(
                             Component.translatable("item.roundabout.stand_arrow.roll").withStyle(ChatFormatting.GRAY)

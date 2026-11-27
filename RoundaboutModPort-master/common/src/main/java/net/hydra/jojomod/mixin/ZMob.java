@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.Dynamic;
 import net.hydra.jojomod.Roundabout;
@@ -1158,8 +1159,7 @@ public abstract class ZMob extends LivingEntity implements IMob {
                         $$0.level().playSound(null,$$0.blockPosition(), ModSounds.ANUBIS_EXTRA_EVENT, SoundSource.PLAYERS,3F,1F);
 
                         ItemStack itemStack = new ItemStack(ModItems.STAND_DISC_ANUBIS);
-                        CompoundTag tag = itemStack.getOrCreateTagElement("Special");
-                        tag.putByte("Type",(byte)1);
+                        itemStack.set(ModDataComponents.SPECIAL_DISC, ModDataComponents.TRAITOR_DISC);
 
 
                         StandArrowItem.grantStand(itemStack, AI);

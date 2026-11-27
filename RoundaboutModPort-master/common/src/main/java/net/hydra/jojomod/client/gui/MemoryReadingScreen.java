@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.gui;
 
+import net.minecraft.client.Minecraft;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
 import net.hydra.jojomod.event.powers.whitesnake.disc.MemoryDiscConversionService;
@@ -45,7 +46,7 @@ public final class MemoryReadingScreen extends Screen {
             for (int index = 0; index < items.size(); index++) {
                 CompoundTag saved = items.getCompound(index);
                 int slot = saved.getInt(DiscItemData.READING_SLOT);
-                if (slot >= 0 && slot < inventory.size()) inventory.set(slot, ItemStack.of(saved));
+                if (slot >= 0 && slot < inventory.size()) inventory.set(slot, ItemStack.parseOptional(Minecraft.getInstance().level.registryAccess(), saved));
             }
         }
     }

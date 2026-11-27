@@ -52,7 +52,7 @@ public abstract class ServerPlayerZeroGravitySyncMixin {
             int count = launcher.getLoadedCount();
             ItemStack icon = launcher.getLoadedItem();
             if (count != jjf$lastAmmoCount
-                    || !ItemStack.isSameItemSameTags(icon, jjf$lastAmmoIcon)
+                    || !ItemStack.isSameItemSameComponents(icon, jjf$lastAmmoIcon)
                     || player.tickCount % 200 == 0) {
                 LauncherAmmoSync.send(player, launcher);
                 jjf$lastAmmoCount = count;

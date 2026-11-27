@@ -211,7 +211,7 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
                     return;
                 }
 
-                if (!$$8.isEmpty() && !$$9.isEmpty() && ItemStack.isSameItemSameTags($$8, $$9)) {
+                if (!$$8.isEmpty() && !$$9.isEmpty() && ItemStack.isSameItemSameComponents($$8, $$9)) {
                     if ($$2 == 0) {
                         if (flag) {
                             $$8.setCount($$8.getMaxStackSize());

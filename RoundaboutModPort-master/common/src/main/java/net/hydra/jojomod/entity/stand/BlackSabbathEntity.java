@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.stand;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.TypeRewriteRule;
 import net.hydra.jojomod.access.*;
@@ -2475,9 +2476,8 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                 } else if (i.getItem() instanceof StandArrowItem st) {
                                     if(!(i.getDamageValue() >= i.getMaxDamage())) {
 
-                                        CompoundTag tag = i.isEmpty() ? null : i.getTagElement("StandDisc");
-                                        CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
-                                        if(tag2 == null){
+                                        ItemStack rolled = StandArrowItem.getRolledDisc(i);
+                                        if(rolled.isEmpty()){
                                             int in = random.nextInt(1, 3);
                                             StandArrowItem.rerollStand(i, in > 1);
                                         }
@@ -2576,7 +2576,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
         for(int i = 0; i <= this.size; i++) {
             if(i != 0 && i < 9) {
                 ItemStack itemstack = bs.getItem(i);
-                if (ItemStack.isSameItemSameTags(itemstack, item)) {
+                if (ItemStack.isSameItemSameComponents(itemstack, item)) {
                     this.moveItemsBetweenStacks(item, itemstack, bs, it);
                     if (item.isEmpty()) {
                         return;
@@ -2611,8 +2611,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
         $$6 = this.damageSources().mobAttack(this.getUser());
         boolean hadStandEffect = false;
 
-        CompoundTag tag = i.isEmpty() ? null : i.getTagElement("StandDisc");
-        CompoundTag tag2 = tag != null ? tag.getCompound("DiscItem") : null;
+        ItemStack rolled = StandArrowItem.getRolledDisc(i);
         int get = ClientNetworking.getAppropriateConfig().itemSettings.levelsToGetStand;
         boolean isMobWorthy = (!($$1 instanceof Player) && $$1 instanceof Mob mob && MainUtil.canGrantStand(mob));
         boolean isPlayerWorthy = $$1 instanceof Player;
@@ -2637,7 +2636,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                     }
                 }
                 this.level().playSound((Player) null, this, ModSounds.BLACK_SABBATH_STAB_EVENT, SoundSource.HOSTILE, 2.0F, (float) (0.85F + Math.random() * 0.12f));
-                i.removeTagKey("StandDisc");
+                i.remove(ModDataComponents.ROLLED_STAND_DISC);
             }
         } else {
             if (!level().isClientSide) {
@@ -2648,8 +2647,8 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                     }
                 }
                 if ($$1 instanceof Player PE) {
-                    if (tag2 != null) {
-                        ItemStack itemstack = ItemStack.of(tag2);
+                    if (!rolled.isEmpty()) {
+                        ItemStack itemstack = rolled;
                         if (itemstack.getItem() instanceof StandDiscItem de) {
                             this.level().playSound((Player) null, this, ModSounds.BLACK_SABBATH_STAB_EVENT, SoundSource.HOSTILE, 2.0F, (float) (0.85F + Math.random() * 0.12f));
                             if (de.standPowers.isSecondaryStand()) {
@@ -2669,7 +2668,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                         if (!PE.isCreative() && get > 0) {
                                             PE.giveExperienceLevels(-get);
                                         }
-                                        i.removeTagKey("StandDisc");
+                                        i.remove(ModDataComponents.ROLLED_STAND_DISC);
                                     }
 
                                 } else {
@@ -2679,12 +2678,12 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                         $$1.addEffect(new MobEffectInstance(ModEffects.STAND_VIRUS, 200, 0), this.getUser());
                                         StandArrowItem.grantMobRejection(i, this.level(), $$1);
                                     }
-                                    i.removeTagKey("StandDisc");
+                                    i.remove(ModDataComponents.ROLLED_STAND_DISC);
                                 }
                             } else {
                                 $$1.hurt($$6, 4);
                                 this.level().playSound((Player) null, this, ModSounds.BLACK_SABBATH_STAB_EVENT, SoundSource.HOSTILE, 2.0F, (float) (0.85F + Math.random() * 0.12f));
-                                i.removeTagKey("StandDisc");
+                                i.remove(ModDataComponents.ROLLED_STAND_DISC);
                             }
                         }
                     }

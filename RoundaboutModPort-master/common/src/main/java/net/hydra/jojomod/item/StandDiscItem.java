@@ -1,5 +1,7 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.hydra.jojomod.item.component.StandProgress;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.event.index.PacketDataIndex;
 import net.hydra.jojomod.event.powers.StandPowers;
@@ -171,12 +173,13 @@ public class StandDiscItem extends Item {
                     .append(this.standPowers.ifWipListDev()));
         }
         $$2.add(this.getDisplayName2().withStyle(ChatFormatting.AQUA));
-        CompoundTag $$4 = $$0.getTagElement("Memory");
+        StandProgress progress = $$0.get(ModDataComponents.STAND_PROGRESS);
+        CompoundTag $$4 = DiscItemData.standState($$0);
         // && $$1.getGameRules().getBoolean(ModGamerules.ROUNDABOUT_STAND_LEVELING)
-        if ($$4 != null && context.registries() != null) {
-            if (standPowers != null && !standPowers.isSecondaryStand() && $$4.contains("Level")) {
+        if ((progress != null || !$$4.isEmpty()) && context.registries() != null) {
+            if (standPowers != null && !standPowers.isSecondaryStand() && progress != null) {
                 if (ClientNetworking.getAppropriateConfig().standLevelingSettings.enableStandLeveling) {
-                    byte lvl = (byte) ($$4.getByte("Level") + 1);
+                    byte lvl = (byte) (progress.level() + 1);
                     if(!(this.standPowers.isWip())) {
                         if (lvl < standPowers.getMaxLevel()) {
                             $$2.add(Component.translatable("leveling.roundabout.disc_development_potential_level", lvl).withStyle(ChatFormatting.GRAY));

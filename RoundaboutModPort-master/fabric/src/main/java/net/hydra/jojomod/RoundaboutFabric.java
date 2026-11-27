@@ -1,5 +1,6 @@
 package net.hydra.jojomod;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -64,6 +65,8 @@ public class RoundaboutFabric implements ModInitializer {
 
         FabricLootTables.modifyLootTables();
 
+        ModDataComponents.register((name, type) -> Registry.register(
+                BuiltInRegistries.DATA_COMPONENT_TYPE, Roundabout.location(name), type));
         FabricEffects.register();
         FabricEntities.register();
         FabricJJFNetworking.register();

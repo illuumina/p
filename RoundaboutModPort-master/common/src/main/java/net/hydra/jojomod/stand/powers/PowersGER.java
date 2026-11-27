@@ -102,20 +102,16 @@ public class PowersGER extends PowersGoldExperience {
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
-        if (originalDisc != null) {
-            CompoundTag compoundtag = new CompoundTag();
+        if (originalDisc != null && !originalDisc.isEmpty()) {
 
             if (self instanceof Player PE && !(originalDisc.getItem() instanceof MaxStandDiscItem)) {
                 IPlayerEntity IPE = ((IPlayerEntity) PE);
                 if (originalDisc.getItem() instanceof StandDiscItem SD && !SD.standPowers.isSecondaryStand()) {
-                    originalDisc.getOrCreateTagElement("Memory").putByte("Level",
-                            (byte) Math.max(IPE.roundabout$getStandLevel() - 1, 0));
-                    originalDisc.getOrCreateTagElement("Memory").putInt("Experience", IPE.roundabout$getStandExp());
-                    originalDisc.getOrCreateTagElement("Memory").putBoolean("BonusSkin", IPE.roundabout$getUnlockedBonusSkin());
+                    MainUtil.saveStandProgress(IPE, originalDisc);
                 }
             }
 
-            tag.put("roundabout.originalDisc", originalDisc.save(compoundtag));
+            tag.put("roundabout.originalDisc", originalDisc.save(self.registryAccess()));
         }
         super.addAdditionalSaveData(tag);
     }
@@ -128,7 +124,7 @@ public class PowersGER extends PowersGoldExperience {
     public void readAdditionalSaveData(CompoundTag tag) {
         if (tag.contains("roundabout.originalDisc", 10)) {
             CompoundTag compoundtag = tag.getCompound("roundabout.originalDisc");
-            originalDisc = ItemStack.of(compoundtag);
+            originalDisc = ItemStack.parseOptional(self.registryAccess(), compoundtag);
         }
 
         super.readAdditionalSaveData(tag);

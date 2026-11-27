@@ -1,5 +1,7 @@
 package net.hydra.jojomod.client.models.stand;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomModelData;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hydra.jojomod.Roundabout;
@@ -260,11 +262,11 @@ public class AnubisModel extends PsuedoHierarchicalModel {
         } else if ( (user.roundabout$getStandPowers() instanceof PowersAnubis && PowerTypes.hasStandActive(entity) ) || (ticks != 0 && !entity.getMainHandItem().is(ModItems.ANUBIS_ITEM)   ) ) {
             skin = MainUtil.getWornStandSkinSafe(user, PowersAnubis.class);
         } else if (entity.getMainHandItem().getItem() instanceof AnubisItem && !user.roundabout$getEffectiveCombatMode()) {
-            CompoundTag tag = entity.getMainHandItem().getTag();
-            if (tag != null) {
-                if (tag.getFloat("CustomModelData") == 2F) {
+            CustomModelData model = entity.getMainHandItem().get(DataComponents.CUSTOM_MODEL_DATA);
+            if (model != null) {
+                if (model.value() == 2) {
                     skin = (byte) 17;
-                } else if (tag.getFloat("CustomModelData") == 3F) {
+                } else if (model.value() == 3) {
                     skin = (byte) 18;
                 }
             }
