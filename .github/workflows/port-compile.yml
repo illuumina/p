@@ -1,0 +1,55 @@
+name: Port compile
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['RoundaboutModPort-master/**', '.github/workflows/port-compile.yml']
+permissions:
+  contents: write
+concurrency:
+  group: port-compile
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: RoundaboutModPort-master
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compile and keep the full log
+        id: compile
+        working-directory: RoundaboutModPort-master
+        run: |
+          cat > "$RUNNER_TEMP/maxerrs.gradle" <<'GRADLE'
+          allprojects {
+              tasks.withType(JavaCompile).configureEach {
+                  options.compilerArgs += ["-Xmaxerrs", "100000"]
+              }
+          }
+          GRADLE
+          set +e
+          bash gradlew :common:compileJava :fabric:compileJava --continue --console=plain \
+            --init-script "$RUNNER_TEMP/maxerrs.gradle" > "$RUNNER_TEMP/compile.log" 2>&1
+          code=$?
+          echo "exit code: $code" >> "$RUNNER_TEMP/compile.log"
+          tail -n 60 "$RUNNER_TEMP/compile.log"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Publish the log to the build-logs branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/logs" && cd "$RUNNER_TEMP/logs"
+          cp ../compile.log .
+          git init -q -b build-logs
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add compile.log
+          git commit -q -m "compile log for $GITHUB_SHA"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" build-logs
+      - name: Report compile result
+        run: exit ${{ steps.compile.outputs.code }}
