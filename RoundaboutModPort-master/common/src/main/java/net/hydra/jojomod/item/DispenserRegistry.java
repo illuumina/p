@@ -1,10 +1,11 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.entity.projectile.*;
 import net.hydra.jojomod.sound.ModSounds;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
@@ -24,12 +25,12 @@ public class DispenserRegistry {
 
     public static DefaultDispenseItemBehavior KNIFE = new DefaultDispenseItemBehavior() {
         public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
-            Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+            Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
             Position position = DispenserBlock.getDispensePosition(p_123556_);
             double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
             double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F);
             double d2 = position.z() + (double) ((float) direction.getStepZ() * 0.3F);
-            Level level = p_123556_.getLevel();
+            Level level = p_123556_.level();
             RandomSource randomsource = level.random;
             double d3 = randomsource.triangle((double) direction.getStepX(), 0.11485000000000001D)*2;
             double d4 = randomsource.triangle((double) direction.getStepY(), 0.11485000000000001D)*2;
@@ -44,19 +45,19 @@ public class DispenserRegistry {
         }
 
         protected void playSound(BlockSource p_123554_) {
-            p_123554_.getLevel().playSound(null, p_123554_.getPos(), ModSounds.KNIFE_THROW_SOUND_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            p_123554_.level().playSound(null, p_123554_.pos(), ModSounds.KNIFE_THROW_SOUND_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
     };
 
 
     public static DefaultDispenseItemBehavior KNIFE_BUNDLE = new DefaultDispenseItemBehavior() {
         public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
-            Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+            Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
             Position position = DispenserBlock.getDispensePosition(p_123556_);
             double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
             double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F);
             double d2 = position.z() + (double) ((float) direction.getStepZ() * 0.3F);
-            Level level = p_123556_.getLevel();
+            Level level = p_123556_.level();
             RandomSource randomsource = level.random;
 
             int knifeCount = 4;
@@ -75,19 +76,19 @@ public class DispenserRegistry {
         }
 
         protected void playSound(BlockSource p_123554_) {
-            p_123554_.getLevel().playSound(null, p_123554_.getPos(), ModSounds.KNIFE_BUNDLE_THROW_SOUND_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            p_123554_.level().playSound(null, p_123554_.pos(), ModSounds.KNIFE_BUNDLE_THROW_SOUND_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
     };
 
 
     public static DefaultDispenseItemBehavior MATCH = new DefaultDispenseItemBehavior() {
         public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
-            Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+            Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
             Position position = DispenserBlock.getDispensePosition(p_123556_);
             double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
             double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F);
             double d2 = position.z() + (double) ((float) direction.getStepZ() * 0.3F);
-            Level level = p_123556_.getLevel();
+            Level level = p_123556_.level();
             RandomSource randomsource = level.random;
             double d3 = (randomsource.triangle((double) direction.getStepX(), 0.11485000000000001D)*1.4)*0.9;
             double d4 = randomsource.triangle((double) direction.getStepY(), 0.11485000000000001D)*1.4*0.9;
@@ -101,19 +102,19 @@ public class DispenserRegistry {
         }
 
         protected void playSound(BlockSource p_123554_) {
-            p_123554_.getLevel().playSound(null, p_123554_.getPos(), ModSounds.MATCH_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            p_123554_.level().playSound(null, p_123554_.pos(), ModSounds.MATCH_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
     };
 
     public static DefaultDispenseItemBehavior MATCH_BUNDLE =
         new DefaultDispenseItemBehavior() {
             public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
-                Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+                Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
                 Position position = DispenserBlock.getDispensePosition(p_123556_);
                 double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
                 double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F);
                 double d2 = position.z() + (double) ((float) direction.getStepZ() * 0.3F);
-                Level level = p_123556_.getLevel();
+                Level level = p_123556_.level();
                 RandomSource randomsource = level.random;
 
                 int knifeCount = 4;
@@ -131,7 +132,7 @@ public class DispenserRegistry {
             }
 
             protected void playSound(BlockSource p_123554_) {
-                p_123554_.getLevel().playSound(null, p_123554_.getPos(), ModSounds.MATCH_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
+                p_123554_.level().playSound(null, p_123554_.pos(), ModSounds.MATCH_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
     };
 
@@ -140,8 +141,8 @@ public class DispenserRegistry {
                 private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
 
                 public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
-                    Level level = p_123556_.getLevel();
-                    Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+                    Level level = p_123556_.level();
+                    Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
                     Position position = DispenserBlock.getDispensePosition(p_123556_);
                     double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
                     double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F);
@@ -157,7 +158,7 @@ public class DispenserRegistry {
                     return new ItemStack(Items.BUCKET);
                 }
                 protected void playSound(BlockSource p_123554_) {
-                    p_123554_.getLevel().playSound(null, p_123554_.getPos(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    p_123554_.level().playSound(null, p_123554_.pos(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 1.0F, 1.0F);
                 }
             };
 
@@ -165,12 +166,12 @@ public class DispenserRegistry {
             new DefaultDispenseItemBehavior() {
 
                 public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
-                        Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+                        Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
                         Position position = DispenserBlock.getDispensePosition(p_123556_);
                         double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
                         double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F);
                         double d2 = position.z() + (double) ((float) direction.getStepZ() * 0.3F);
-                        Level level = p_123556_.getLevel();
+                        Level level = p_123556_.level();
                         RandomSource randomsource = level.random;
                         double d3 = (randomsource.triangle((double) direction.getStepX(), 0.11485000000000001D) * 0.6);
                         double d4 = randomsource.triangle((double) direction.getStepY(), 0.11485000000000001D) * 0.6;
@@ -184,7 +185,7 @@ public class DispenserRegistry {
                 }
 
                 protected void playSound(BlockSource p_123554_) {
-                    p_123554_.getLevel().playSound(null, p_123554_.getPos(), ModSounds.GAS_CAN_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    p_123554_.level().playSound(null, p_123554_.pos(), ModSounds.GAS_CAN_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 }
             };
 
@@ -192,17 +193,17 @@ public class DispenserRegistry {
             new DefaultDispenseItemBehavior() {
 
                 public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
-                    Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+                    Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
                     Position position = DispenserBlock.getDispensePosition(p_123556_);
                     double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
                     double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F );
                     double d2 = position.z() + (double) ((float) direction.getStepZ()  * 0.3F);
-                    Level level = p_123556_.getLevel();
+                    Level level = p_123556_.level();
                     RandomSource randomsource = level.random;
                     double d3 = (randomsource.triangle((double) direction.getStepX(), 0.11485000000000001D))*1.6;
                     double d4 = randomsource.triangle((double) direction.getStepY(), 0.11485000000000001D)*1.6;
                     double d5 = randomsource.triangle((double) direction.getStepZ(), 0.11485000000000001D)*1.6;
-                    if (!p_123557_.hurt(1,level.getRandom(),null)){
+                    if (!ItemDamage.hurt(p_123557_, 1, level, null)){
                         HarpoonEntity harpoon = new HarpoonEntity(level, null, p_123557_, d0, d1, d2);
                         level.addFreshEntity(Util.make(harpoon, (p_123552_) -> {
                             p_123552_.setDeltaMovement(d3,d4,d5);
@@ -214,7 +215,7 @@ public class DispenserRegistry {
                 }
 
                 protected void playSound(BlockSource p_123554_) {
-                    p_123554_.getLevel().playSound(null, p_123554_.getPos(), ModSounds.HARPOON_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    p_123554_.level().playSound(null, p_123554_.pos(), ModSounds.HARPOON_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
                 }
             };
 
@@ -224,12 +225,12 @@ public class DispenserRegistry {
                 public ItemStack execute(BlockSource p_123556_, ItemStack p_123557_) {
 
                     if (!(p_123557_.getDamageValue() >= p_123557_.getMaxDamage())) {
-                        Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+                        Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
                         Position position = DispenserBlock.getDispensePosition(p_123556_);
                         double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
                         double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F );
                         double d2 = position.z() + (double) ((float) direction.getStepZ()  * 0.3F);
-                        Level level = p_123556_.getLevel();
+                        Level level = p_123556_.level();
                         RandomSource randomsource = level.random;
                         double d3 = (randomsource.triangle((double) direction.getStepX(), 0.11485000000000001D))*1.6;
                         double d4 = randomsource.triangle((double) direction.getStepY(), 0.11485000000000001D)*1.6;
@@ -239,14 +240,14 @@ public class DispenserRegistry {
                                 p_123552_.setDeltaMovement(d3,d4,d5);
                                 p_123552_.pickup = AbstractArrow.Pickup.ALLOWED;
                         }));
-                        p_123556_.getLevel().playSound(null, p_123556_.getPos(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F);
+                        p_123556_.level().playSound(null, p_123556_.pos(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F);
                         p_123557_.shrink(1);
                     } else {
-                        Direction $$2 = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+                        Direction $$2 = p_123556_.state().getValue(DispenserBlock.FACING);
                         Position $$3 = DispenserBlock.getDispensePosition(p_123556_);
                         ItemStack $$4 = p_123557_.split(1);
-                        p_123556_.getLevel().levelEvent(1000, p_123556_.getPos(), 0);
-                        spawnItem(p_123556_.getLevel(), $$4, 6, $$2, $$3);
+                        p_123556_.level().levelEvent(1000, p_123556_.pos(), 0);
+                        spawnItem(p_123556_.level(), $$4, 6, $$2, $$3);
                     }
                     return p_123557_;
                 }
@@ -260,8 +261,8 @@ public class DispenserRegistry {
                 private final DefaultDispenseItemBehavior defaultDispenseItemBehavior = new DefaultDispenseItemBehavior();
 
                 public ItemStack execute(BlockSource p_123556_, ItemStack stack) {
-                    Level level = p_123556_.getLevel();
-                    Direction direction = p_123556_.getBlockState().getValue(DispenserBlock.FACING);
+                    Level level = p_123556_.level();
+                    Direction direction = p_123556_.state().getValue(DispenserBlock.FACING);
                     Position position = DispenserBlock.getDispensePosition(p_123556_);
                     double d0 = position.x() + (double) ((float) direction.getStepX() * 0.3F);
                     double d1 = position.y() + (double) ((float) direction.getStepY() * 0.3F);
@@ -277,7 +278,7 @@ public class DispenserRegistry {
                     return new ItemStack(Items.BUCKET);
                 }
                 protected void playSound(BlockSource p_123554_) {
-                    p_123554_.getLevel().playSound(null, p_123554_.getPos(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 1.0F, 1.0F);
+                    p_123554_.level().playSound(null, p_123554_.pos(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 1.0F, 1.0F);
                 }
             };
 

@@ -14,10 +14,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownEnderpearl;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Vanishable;
 import net.minecraft.world.level.Level;
 
-public class LuckyLipstickItem extends Item implements Vanishable {
+public class LuckyLipstickItem extends Item {
     public LuckyLipstickItem(Item.Properties $$0) {
         super($$0.defaultDurability(6));
     }
@@ -41,9 +40,7 @@ public class LuckyLipstickItem extends Item implements Vanishable {
         if (!$$1.getAbilities().instabuild) {
             if (!$$0.isClientSide) {
                 if (!$$1.hasEffect(ModEffects.FACELESS)) {
-                    $$3.hurtAndBreak(1, $$1, ($$1x) -> {
-                        $$1x.broadcastBreakEvent($$2);
-                    });
+                    $$3.hurtAndBreak(1, $$1, LivingEntity.getSlotForHand($$2));
                 }
             }
         }

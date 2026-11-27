@@ -201,13 +201,12 @@ public class InvisiBlockEntityRenderer implements BlockEntityRenderer<InvisiBloc
         // Helper function to write a quad
         BiConsumer<Vector3f[], Vector3f> writeQuad = (corners, faceNormal) -> {
             for (Vector3f corner : corners) {
-                buffer.vertex(pose, corner.x(), corner.y(), corner.z())
-                        .color(r, g, b, a)
-                        .uv(0, 0)  // dummy UVs, not using a texture
-                        .overlayCoords(OverlayTexture.NO_OVERLAY)
-                        .uv2(light)
-                        .normal(normal, faceNormal.x(), faceNormal.y(), faceNormal.z())
-                        .endVertex();
+                buffer.addVertex(pose, corner.x(), corner.y(), corner.z())
+                        .setColor(r, g, b, a)
+                        .setUv(0, 0)  // dummy UVs, not using a texture
+                        .setOverlay(OverlayTexture.NO_OVERLAY)
+                        .setLight(light)
+                        .setNormal(poseStack.last(), faceNormal.x(), faceNormal.y(), faceNormal.z());
             }
         };
 

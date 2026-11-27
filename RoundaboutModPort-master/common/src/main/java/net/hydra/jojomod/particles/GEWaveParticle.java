@@ -81,13 +81,12 @@ public class GEWaveParticle extends Particle {
 
     private static void putVertex(VertexConsumer consumer, float x, float y, float z,
                                   float r, float g, float b, float a, int light) {
-        consumer.vertex(x, y, z)
-                .color(r, g, b, a)
-                .uv(0.0F, 0.0F)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(light)
-                .normal(0.0F, 1.0F, 0.0F)
-                .endVertex();
+        consumer.addVertex(x, y, z)
+                .setColor(r, g, b, a)
+                .setUv(0.0F, 0.0F)
+                .setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(light)
+                .setNormal(0.0F, 1.0F, 0.0F);
     }
 
     @Override

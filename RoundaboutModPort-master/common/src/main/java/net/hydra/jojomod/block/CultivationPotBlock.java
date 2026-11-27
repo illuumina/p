@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.world.level.LevelReader;
 import com.google.common.collect.Maps;
 import net.hydra.jojomod.item.ModItems;
 import net.hydra.jojomod.item.NewLocacacaItem;
@@ -172,7 +173,7 @@ public class CultivationPotBlock extends Block implements BonemealableBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter $$0, BlockPos $$1, BlockState $$2) {
+    public ItemStack getCloneItemStack(LevelReader $$0, BlockPos $$1, BlockState $$2) {
         return this.isEmpty() ? super.getCloneItemStack($$0, $$1, $$2) : new ItemStack(this.content);
     }
 
@@ -182,7 +183,7 @@ public class CultivationPotBlock extends Block implements BonemealableBlock {
     }
 
     @Override
-    public boolean isPathfindable(BlockState $$0, BlockGetter $$1, BlockPos $$2, PathComputationType $$3) {
+    public boolean isPathfindable(BlockState $$0, PathComputationType $$3) {
         return false;
     }
 }

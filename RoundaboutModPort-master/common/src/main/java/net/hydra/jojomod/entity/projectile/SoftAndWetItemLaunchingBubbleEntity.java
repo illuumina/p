@@ -134,7 +134,7 @@ public class SoftAndWetItemLaunchingBubbleEntity extends SoftAndWetBubbleEntity{
                             this.getY() + this.getEyeHeight(), this.getZ(),
                             getHeldItem());
                     $$4.setPickUpDelay(40);
-                    $$4.setThrower(this.standUser.getUUID());
+                    $$4.setThrower(this.standUser);
                     standUser.level().addFreshEntity($$4);
                 } else {
                     ItemEntity $$4 = new ItemEntity(this.level(), this.getX(),

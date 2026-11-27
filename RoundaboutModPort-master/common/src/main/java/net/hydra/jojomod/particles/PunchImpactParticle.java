@@ -56,29 +56,25 @@ public class PunchImpactParticle extends TextureSheetParticle {
         float $$16 = this.getV1();
         int $$17 = this.getLightColor($$2);
 
-        $$0.vertex((double)$$9[0].x(), (double)$$9[0].y(), (double)$$9[0].z())
-                .uv($$14, $$16)
-                .color(this.rCol, this.gCol, this.bCol, this.alpha)
-                .uv2($$17)
-                .endVertex();
+        $$0.addVertex((float)$$9[0].x(), (float)$$9[0].y(), (float)$$9[0].z())
+                .setUv($$14, $$16)
+                .setColor(this.rCol, this.gCol, this.bCol, this.alpha)
+                .setLight($$17);
 
-        $$0.vertex((double)$$9[1].x(), (double)$$9[1].y(), (double)$$9[1].z())
-                .uv($$14, $$15)
-                .color(this.rCol, this.gCol, this.bCol, this.alpha)
-                .uv2($$17)
-                .endVertex();
+        $$0.addVertex((float)$$9[1].x(), (float)$$9[1].y(), (float)$$9[1].z())
+                .setUv($$14, $$15)
+                .setColor(this.rCol, this.gCol, this.bCol, this.alpha)
+                .setLight($$17);
 
-        $$0.vertex((double)$$9[2].x(), (double)$$9[2].y(), (double)$$9[2].z())
-                .uv($$13, $$15)
-                .color(this.rCol, this.gCol, this.bCol, this.alpha)
-                .uv2($$17)
-                .endVertex();
+        $$0.addVertex((float)$$9[2].x(), (float)$$9[2].y(), (float)$$9[2].z())
+                .setUv($$13, $$15)
+                .setColor(this.rCol, this.gCol, this.bCol, this.alpha)
+                .setLight($$17);
 
-        $$0.vertex((double)$$9[3].x(), (double)$$9[3].y(), (double)$$9[3].z())
-                .uv($$13, $$16)
-                .color(this.rCol, this.gCol, this.bCol, this.alpha)
-                .uv2($$17)
-                .endVertex();
+        $$0.addVertex((float)$$9[3].x(), (float)$$9[3].y(), (float)$$9[3].z())
+                .setUv($$13, $$16)
+                .setColor(this.rCol, this.gCol, this.bCol, this.alpha)
+                .setLight($$17);
     }
 
     @Override

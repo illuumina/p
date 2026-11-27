@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.access.ISuperThrownAbstractArrow;
@@ -333,7 +334,7 @@ public class ThrownObjectEntity extends ThrowableItemProjectile {
                     thrower.level().playSound(null, $$11, ModSounds.BLOCK_THROW_EVENT, SoundSource.PLAYERS, 1.0F, 1.3F);
                 }
             } else if (item.is(Items.TRIDENT)) {
-                if (!item.hurt(1, thrower.level().getRandom(), null)) {
+                if (!ItemDamage.hurt(item, 1, thrower.level(), null)) {
                     ThrownTrident $$7 = new ThrownTrident(thrower.level(), thrower, item);
                     $$7.setPos(pos);
                     $$7.shootFromRotation(thrower, xRot, yRot, 0.0F, 3.0F * mult, getShotAccuracy);
@@ -346,7 +347,7 @@ public class ThrownObjectEntity extends ThrowableItemProjectile {
                     }
                 }
             } else if (item.getItem() instanceof HarpoonItem) {
-                if (!item.hurt(1, thrower.level().getRandom(), null)) {
+                if (!ItemDamage.hurt(item, 1, thrower.level(), null)) {
                     HarpoonEntity $$7 = new HarpoonEntity(thrower.level(), thrower, item);
                     $$7.setPos(pos);
                     $$7.shootFromRotation(thrower, xRot, yRot, 0.0F, 3.0F * mult, getShotAccuracy);
@@ -662,7 +663,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
                 pos.getY() + 0.25F, pos.getZ() + 0.5F,
                 this.getItem());
         $$4.setPickUpDelay(40);
-        $$4.setThrower(this.getUUID());
+        $$4.setThrower(this);
         $$4.setDeltaMovement(Math.random() * 0.1F - 0.05F, 0.2F, Math.random() * 0.18F - 0.05F);
         this.level().addFreshEntity($$4);
     }
@@ -979,7 +980,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
                             ){
                             this.dropItem($$1.getOnPos());
                         } else {
-                            if (!this.getItem().hurt(1, this.level().getRandom(), null)) {
+                            if (!ItemDamage.hurt(this.getItem(), 1, this.level(), null)) {
                                 this.dropItem($$1.getOnPos());
                             }
                         }

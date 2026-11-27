@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.access.IMob;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.entity.ModEntities;
@@ -82,7 +83,7 @@ public class StandArrowEntity extends AbstractArrow {
                     target.getY() + target.getEyeHeight(), target.getZ(),
                     stack);
             $$4.setPickUpDelay(20);
-            $$4.setThrower(target.getUUID());
+            $$4.setThrower(target);
             target.level().addFreshEntity($$4);
         }
     }
@@ -123,7 +124,7 @@ public class StandArrowEntity extends AbstractArrow {
                     X = 0.2F;
                     StandArrowItem.grantMobStand(this.getArrow(), this.level(), (LivingEntity) $$1);
                     if (this.pickup == Pickup.ALLOWED) {
-                        this.getArrow().hurt(1, this.level().getRandom(), null);
+                        ItemDamage.hurt(this.getArrow(), 1, this.level(), null);
                     }
                     this.discard();
                 }
@@ -200,7 +201,7 @@ public class StandArrowEntity extends AbstractArrow {
                 this.playSound(this.getDefaultHitGroundSoundEvent(), 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
                 if (this.getPierceLevel() <= 0) {
                     if (this.getArrow().getItem() instanceof StandArrowItem && this.pickup == Pickup.ALLOWED) {
-                        this.getArrow().hurt(1, this.level().getRandom(), null);
+                        ItemDamage.hurt(this.getArrow(), 1, this.level(), null);
                     }
                     this.discard();
                 }

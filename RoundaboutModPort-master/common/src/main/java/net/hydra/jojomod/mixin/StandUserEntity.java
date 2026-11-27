@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
 import net.hydra.jojomod.event.powers.whitesnake.HallucinationEffect;
 import net.minecraft.core.Holder;
@@ -1784,7 +1785,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
             if (PowerTypes.hasStandActive(rdbt$this()) && this.roundabout$getStandPowers().canSummonStand()
                     && this.roundabout$getStandPowers().canSummonStandAsEntity()
                     && (this.roundabout$getStand() == null ||
-                            (this.roundabout$getStand().level().dimensionTypeId() != this.level().dimensionTypeId() &&
+                            (this.roundabout$getStand().level().dimensionTypeRegistration().unwrapKey().orElseThrow() != this.level().dimensionTypeRegistration().unwrapKey().orElseThrow() &&
                                     this.roundabout$getStand() instanceof FollowingStandEntity FE
                                     && OffsetIndex.OffsetStyle(FE.getOffsetType()) == OffsetIndex.FOLLOW_STYLE))) {
                 this.roundabout$summonStand(this.level(), true, false);
@@ -5226,7 +5227,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                         if (MainUtil.getMobBleed(this)) {
                             MainUtil.makeBleed(this, 0, 400, LE);
                         }
-                        stack.hurtAndBreak(1, LE, $$0x -> $$0x.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+                        stack.hurtAndBreak(1, LE, EquipmentSlot.MAINHAND);
                     }
 
                     if (stack.is(ModItems.SACRIFICIAL_DAGGER)
@@ -5234,7 +5235,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                         if (MainUtil.getMobBleed(this)) {
                             MainUtil.makeBleed(this, 0, 400, LE);
                         }
-                        stack.hurtAndBreak(1, LE, $$0x -> $$0x.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+                        stack.hurtAndBreak(1, LE, EquipmentSlot.MAINHAND);
                     }
 
                     if (stack.getItem() instanceof SignBlockItem

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.corpses;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.hydra.jojomod.entity.goals.CorpseMeleeAttackGoal;
 import net.hydra.jojomod.entity.goals.SwellGoalFallen;
 import net.hydra.jojomod.event.powers.StandUser;
@@ -114,7 +115,7 @@ public class FallenCreeper extends FallenMob implements PowerableMob {
                 if (!$$2.isDamageableItem()) {
                     $$2.shrink(1);
                 } else {
-                    $$2.hurtAndBreak(1, $$0, $$1x -> $$1x.broadcastBreakEvent($$1));
+                    $$2.hurtAndBreak(1, $$0, LivingEntity.getSlotForHand($$1));
                 }
             }
 

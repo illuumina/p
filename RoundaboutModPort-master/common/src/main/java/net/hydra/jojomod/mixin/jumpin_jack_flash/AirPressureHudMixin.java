@@ -131,6 +131,6 @@ public class AirPressureHudMixin {
                                    float red, float green, float blue) {
         float u = (FRAME_OFFSET + x) / (float) TEXTURE_WIDTH;
         float v = y / FRAME_SIZE;
-        buffer.vertex(matrix, x, y, 0.0F).uv(u, v).color(red, green, blue, 1.0F).endVertex();
+        buffer.addVertex(matrix, x, y, 0.0F).setUv(u, v).setColor(red, green, blue, 1.0F);
     }
 }

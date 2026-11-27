@@ -91,7 +91,7 @@ public class StandHeldItemLayer <T extends StandEntity, M extends StandModel<T>>
             } else if (livingEntity instanceof StarPlatinumEntity SP){
                 shiftZ = -1F;
             } else if (livingEntity instanceof GoldExperienceRequiemEntity GER) {
-                float time = livingEntity.tickCount + Minecraft.getInstance().getFrameTime();
+                float time = livingEntity.tickCount + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
                 // bobbing the item up and down while idle
                 float bobOffset = Mth.sin(time * 0.1F) * 0.5F;
 

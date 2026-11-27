@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import net.hydra.jojomod.item.component.StandProgress;
 import net.minecraft.core.Holder;
@@ -216,7 +217,7 @@ public class StandArrowItem extends RoundaboutArrowItem {
                         if (!((StandUser) $$2).roundabout$getStandDisc().isEmpty()) {
                             if (((StandUser) $$2).roundabout$getStandPowers().canUseStandArrow()) {
                                  if (((StandUser) $$2).roundabout$getStandPowers().onStandArrowUse()) {
-                                     $$0.hurt(1,PE.level().getRandom(),(ServerPlayer) PE);
+                                     ItemDamage.hurt($$0, 1, PE.level(), (ServerPlayer) PE);
                                  }
                             }else {
                                 PE.displayClientMessage(Component.translatable("item.roundabout.stand_arrow.haveStand").withStyle(ChatFormatting.RED), true);
@@ -242,7 +243,7 @@ public class StandArrowItem extends RoundaboutArrowItem {
                                                 PE.giveExperienceLevels(-get);
                                             }
                                             $$0.remove(ModDataComponents.ROLLED_STAND_DISC);
-                                            $$0.hurt(1,PE.level().getRandom(),(ServerPlayer) PE);
+                                            ItemDamage.hurt($$0, 1, PE.level(), (ServerPlayer) PE);
                                         }
 
                                     } else {

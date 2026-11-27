@@ -1,5 +1,6 @@
 package net.hydra.jojomod.networking;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.hydra.jojomod.access.IFatePlayer;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.access.IPowersPlayer;
@@ -302,8 +303,7 @@ public class ClientToServerPackets {
                         ItemStack stack = sender.getMainHandItem();
                         if (stack != null && stack.getItem() instanceof WarhammerItem wi){
                             if (!sender.isCreative()) {
-                                stack.hurtAndBreak(1, sender, ($$1x) ->
-                                        $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                                stack.hurtAndBreak(1, sender, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
                             }
                             sender.level().playSound(null, b, ModSounds.HAMMER_CLINK_EVENT, SoundSource.PLAYERS,
                                     1F, (float) (0.99F+Math.random()*0.02F));

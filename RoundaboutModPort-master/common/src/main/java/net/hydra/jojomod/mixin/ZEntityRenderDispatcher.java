@@ -273,13 +273,12 @@ public abstract class ZEntityRenderDispatcher {
     @Shadow public abstract <E extends Entity> void render(E $$0, double $$1, double $$2, double $$3, float $$4, float $$5, PoseStack $$6, MultiBufferSource $$7, int $$8);
 
     private static void fireVertex(VertexConsumer vertexConsumer, PoseStack.Pose matrices, float x, float y, float z, float u, float v) {
-        vertexConsumer.vertex(matrices.pose(), x, y, z)
-                .color(255, 255, 255, 255)
-                .uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(15728880)
-                .normal(matrices.normal(), 0.0F, 1.0F, 0.0F)
-                .endVertex();
+        vertexConsumer.addVertex(matrices.pose(), x, y, z)
+                .setColor(255, 255, 255, 255)
+                .setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(15728880)
+                .setNormal(matrices, 0.0F, 1.0F, 0.0F);
     }
 
     @Inject(method = "renderShadow", at = @At("HEAD"), cancellable = true)
@@ -321,7 +320,7 @@ public abstract class ZEntityRenderDispatcher {
                 ci.cancel();
                 return;
             }
-            $$4 = Minecraft.getInstance().getFrameTime();
+            $$4 = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
             float $$7 = shadowRadius;
             if ($$2 instanceof Mob $$8 && $$8.isBaby()) {
                 $$7 = shadowRadius * 0.5F;

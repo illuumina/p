@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.substand;
 
+import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.block.RoundaboutDoor;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -425,10 +426,10 @@ public class SeperatedArmEntity extends StandEntity {
                                     this.setDeltaMovement(0, 0, 0);
 
                                     if (user instanceof ServerPlayer SP) {
-                                        this.getMainHandItem().hurt(1, this.level().getRandom(), SP);
+                                        ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), SP);
                                     }
                                     else {
-                                        this.getMainHandItem().hurt(1, this.level().getRandom(), null);
+                                        ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), null);
                                     }
 
                                     Can_activate = false;
@@ -444,10 +445,10 @@ public class SeperatedArmEntity extends StandEntity {
                                     level.destroyBlock(targetpos, false);
 
                                         if (user instanceof ServerPlayer SP) {
-                                        this.getMainHandItem().hurt(1, this.level().getRandom(), SP);
+                                        ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), SP);
                                     }
                                     else {
-                                        this.getMainHandItem().hurt(1, this.level().getRandom(), null);
+                                        ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), null);
                                     }
 
                                     Can_activate = false;
@@ -463,10 +464,10 @@ public class SeperatedArmEntity extends StandEntity {
                                     this.setDeltaMovement(0, 0, 0);
 
                                         if (user instanceof ServerPlayer SP) {
-                                        this.getMainHandItem().hurt(1, this.level().getRandom(), SP);
+                                        ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), SP);
                                     }
                                     else {
-                                        this.getMainHandItem().hurt(1, this.level().getRandom(), null);
+                                        ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), null);
                                     }
 
                                     Can_activate = false;
@@ -729,10 +730,10 @@ public class SeperatedArmEntity extends StandEntity {
                 if(SpinTicks == 0) {
                     if (this.getMainHandItem().isDamageableItem()) {
                         if (user instanceof ServerPlayer SP) {
-                            this.getMainHandItem().hurt(1, this.level().getRandom(), SP);
+                            ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), SP);
                         }
                         else {
-                            this.getMainHandItem().hurt(1, this.level().getRandom(), null);
+                            ItemDamage.hurt(this.getMainHandItem(), 1, this.level(), null);
                         }
                     }
                 }

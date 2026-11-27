@@ -32,7 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(CrossbowItem.class)
-public abstract class GravityCrossbowItemMixin extends ProjectileWeaponItem implements Vanishable {
+public abstract class GravityCrossbowItemMixin extends ProjectileWeaponItem {
     @Shadow
     private static AbstractArrow getArrow(Level level, LivingEntity livingEntity, ItemStack itemStack, ItemStack itemStack2) {
         return null;
@@ -115,7 +115,7 @@ public abstract class GravityCrossbowItemMixin extends ProjectileWeaponItem impl
                 $$11.shoot((double)$$17.x(), (double)$$17.y(), (double)$$17.z(), $$7, $$8);
             }
 
-            $$3.hurtAndBreak($$10 ? 3 : 1, $$1, $$1x -> $$1x.broadcastBreakEvent($$2));
+            $$3.hurtAndBreak($$10 ? 3 : 1, $$1, LivingEntity.getSlotForHand($$2));
             $$0.addFreshEntity($$11);
             $$0.playSound(null, $$1.getX(), $$1.getY(), $$1.getZ(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.0F, $$5);
         }

@@ -980,6 +980,12 @@ public class MainUtil {
         return stack;
     }
 
+    /** Crouching speed as a fraction of walking speed; only some entities have the attribute. */
+    public static float getSneakingSpeed(LivingEntity entity) {
+        return entity.getAttributes().hasAttribute(Attributes.PLAYER_SNEAKING_SPEED)
+                ? (float) entity.getAttributeValue(Attributes.PLAYER_SNEAKING_SPEED) : 0.3F;
+    }
+
     public static void saveStandProgress(IPlayerEntity player, ItemStack disc) {
         disc.set(ModDataComponents.STAND_PROGRESS, new StandProgress(
                 (byte) Math.max(player.roundabout$getStandLevel() - 1, 0),
@@ -2294,7 +2300,7 @@ public class MainUtil {
             stand.ejectPassengers();
             LivingEntity user = stand.getUser();
             if (user != null && !user.isRemoved()) {
-                if (entity.level().dimensionTypeId() == user.level().dimensionTypeId()) {
+                if (entity.level().dimensionTypeRegistration().unwrapKey().orElseThrow() == user.level().dimensionTypeRegistration().unwrapKey().orElseThrow()) {
                     if (user.position().distanceTo(entity.position()) < 50) {
                         if (entity instanceof Player ent) {
                             ((IEntityAndData) ent)
@@ -4459,7 +4465,7 @@ public class MainUtil {
                 player.getEyePosition().y, player.getEyePosition().z,
                 stack);
         $$4.setPickUpDelay(0);
-        $$4.setThrower(player.getUUID());
+        $$4.setThrower(player);
         player.level().addFreshEntity($$4);
     }
 

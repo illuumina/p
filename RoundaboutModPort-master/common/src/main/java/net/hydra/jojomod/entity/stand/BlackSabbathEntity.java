@@ -1,5 +1,7 @@
 package net.hydra.jojomod.entity.stand;
 
+import net.hydra.jojomod.util.ItemDamage;
+import net.minecraft.world.entity.LivingEntity;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.TypeRewriteRule;
@@ -1965,7 +1967,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                     bs.level().addFreshEntity($$7);
                     bs.level().playSound(null, bs.getX(), bs.getY(), bs.getZ(), SoundEvents.EGG_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (bs.getRandom().nextFloat() * 0.4F + 0.8F));
                 } else if (item.getItem() instanceof TridentItem || item.getItem() instanceof HarpoonItem) {
-                    item.hurtAndBreak(1, bs, $$1x -> $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                    item.hurtAndBreak(1, bs, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
                         if (item.getItem() instanceof TridentItem) {
                             ThrownTrident $$7 = new ThrownTrident(bs.getUser().level(), bs.getUser(), item);
                             $$7.setPos(bs.position().x, bs.getEyeY() - 0.1, bs.position().z);
@@ -2294,9 +2296,9 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                         swordHit(itemDamage, e, this.getUser(), i);
                                     }
                                     if (i.getItem() instanceof WarhammerItem) {
-                                        i.hurtAndBreak(2, this, $$1x -> $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                                        i.hurtAndBreak(2, this, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
                                     } else {
-                                        i.hurtAndBreak(1, this, $$1x -> $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                                        i.hurtAndBreak(1, this, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
                                     }
                                 }
                             }
@@ -2452,7 +2454,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                         sheep.shear(SoundSource.HOSTILE);
                                         sheep.gameEvent(GameEvent.SHEAR, p);
                                         this.pickUpTheItemsAroundTheCadaver(sheep);
-                                        i.hurtAndBreak(1, this, $$1x -> $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                                        i.hurtAndBreak(1, this, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
                                     }
                                 }
                            } else if (e instanceof Sheep sheep && sheep.isSheared()) {
@@ -2690,7 +2692,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                 }
             }
         }
-        i.hurt(1, this.level().getRandom(), null);
+        ItemDamage.hurt(i, 1, this.level(), null);
         hasStabbed = true;
     }
 

@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
-public class BowlerHatItem extends TieredItem implements Vanishable {
+public class BowlerHatItem extends TieredItem {
 
     private final float attackDamage;
     private final Multimap<Attribute, AttributeModifier> defaultModifiers;
@@ -79,7 +79,7 @@ public class BowlerHatItem extends TieredItem implements Vanishable {
     @Override
     public boolean mineBlock(ItemStack $$0, Level $$1, BlockState $$2, BlockPos $$3, LivingEntity $$4) {
         if (!$$1.isClientSide && !$$2.is(BlockTags.FIRE)) {
-            $$0.hurtAndBreak(1, $$4, $$0x -> $$0x.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+            $$0.hurtAndBreak(1, $$4, EquipmentSlot.MAINHAND);
         }
         return super.mineBlock($$0, $$1, $$2, $$3, $$4);
     }

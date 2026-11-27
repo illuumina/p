@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.ISuperThrownAbstractArrow;
 import net.hydra.jojomod.client.ClientUtil;
@@ -206,9 +207,7 @@ public class BladedBowlerHatEntity extends AbstractArrow {
         ItemStack stack = this.bowlerHatItem.copy();
 
         if (owner instanceof LivingEntity livingEntity) {
-            stack.hurtAndBreak(1, livingEntity, e -> {
-
-            });
+            stack.hurtAndBreak(1, livingEntity, EquipmentSlot.MAINHAND);
         }
         return stack;
     }

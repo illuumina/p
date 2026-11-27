@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.util.ItemDamage;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IGravityEntity;
@@ -198,7 +199,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
                         this.getSelf().getY() + this.getSelf().getEyeHeight(), this.getSelf().getZ(),
                         toGive);
                 drop.setPickUpDelay(40);
-                drop.setThrower(this.getSelf().getUUID());
+                drop.setThrower(this.getSelf());
                 PowerTypes.copyPlaneOfExisting(self, drop);
                 this.getSelf().level().addFreshEntity(drop);
             }
@@ -1247,7 +1248,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
             level.addFreshEntity(arrow);
             return;
         } else if (sourceStack.is(Items.TRIDENT)) {
-            if (!sourceStack.hurt(1, level.getRandom(), null)) {
+            if (!ItemDamage.hurt(sourceStack, 1, level, null)) {
                 ThrownTrident trident = new ThrownTrident(level, owner, sourceStack.copy());
                 trident.setPos(pos);
                 trident.setDeltaMovement(getRevertBoost(level, pos, entity, owner, 0.75));
@@ -1255,7 +1256,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
             }
             return;
         } else if (sourceStack.getItem() instanceof HarpoonItem) {
-            if (!sourceStack.hurt(1, level.getRandom(), null)) {
+            if (!ItemDamage.hurt(sourceStack, 1, level, null)) {
                 HarpoonEntity harpoon = new HarpoonEntity(level, owner, sourceStack.copy());
                 harpoon.setPos(pos);
                 harpoon.setDeltaMovement(getRevertBoost(level, pos, entity, owner, 0.75));
@@ -1384,7 +1385,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
             //for hits
             if (hitAny) {
                 level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 0.85F, 1.0F);
-                sourceStack.hurt(1, level.getRandom(), null);
+                ItemDamage.hurt(sourceStack, 1, level, null);
             }
             // mining stuff if it's a mining tool
             else if (sourceStack.getItem() instanceof DiggerItem) {
@@ -1406,7 +1407,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
                             if (!isCreative) {
                                 Block.dropResources(state, level, checkPos, blockEntity, owner, sourceStack);
                             }
-                            sourceStack.hurt(1, level.getRandom(), null);
+                            ItemDamage.hurt(sourceStack, 1, level, null);
                             break;
                         }
                     }
@@ -1672,7 +1673,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
             }
 
             if (holder.hurt(dmgSource, weaponDamage) && !isCreative) {
-                stack.hurt(1, level.getRandom(), null);
+                ItemDamage.hurt(stack, 1, level, null);
             }
             return;
         }

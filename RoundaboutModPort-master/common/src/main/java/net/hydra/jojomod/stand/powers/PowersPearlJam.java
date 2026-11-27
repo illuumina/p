@@ -215,33 +215,29 @@ public class PowersPearlJam extends NewDashPreset {
                         Matrix4f matrix = matrixStack.last().pose();
                         Matrix3f normal = matrixStack.last().normal();
 
-                        consumer.vertex(matrix, x, y, 0)
-                                .color(255, 255, 255, 255)
-                                .uv(sprite.getU0(), sprite.getV1())
-                                .uv2(15728880)
-                                .normal(normal, 0, 0, -1)
-                                .endVertex();
+                        consumer.addVertex(matrix, x, y, 0)
+                                .setColor(255, 255, 255, 255)
+                                .setUv(sprite.getU0(), sprite.getV1())
+                                .setLight(15728880)
+                                .setNormal(matrixStack.last(), 0, 0, -1);
 
-                        consumer.vertex(matrix, x + 18F, y, 0)
-                                .color(255, 255, 255, 255)
-                                .uv(sprite.getU1(), sprite.getV1())
-                                .uv2(15728880)
-                                .normal(normal, 0, 0, -1)
-                                .endVertex();
+                        consumer.addVertex(matrix, x + 18F, y, 0)
+                                .setColor(255, 255, 255, 255)
+                                .setUv(sprite.getU1(), sprite.getV1())
+                                .setLight(15728880)
+                                .setNormal(matrixStack.last(), 0, 0, -1);
 
-                        consumer.vertex(matrix, x + 18F, y - 18F, 0)
-                                .color(255, 255, 255, 255)
-                                .uv(sprite.getU1(), sprite.getV0())
-                                .uv2(15728880)
-                                .normal(normal, 0, 0, -1)
-                                .endVertex();
+                        consumer.addVertex(matrix, x + 18F, y - 18F, 0)
+                                .setColor(255, 255, 255, 255)
+                                .setUv(sprite.getU1(), sprite.getV0())
+                                .setLight(15728880)
+                                .setNormal(matrixStack.last(), 0, 0, -1);
 
-                        consumer.vertex(matrix, x, y - 18F, 0)
-                                .color(255, 255, 255, 255)
-                                .uv(sprite.getU0(), sprite.getV0())
-                                .uv2(15728880)
-                                .normal(normal, 0, 0, -1)
-                                .endVertex();
+                        consumer.addVertex(matrix, x, y - 18F, 0)
+                                .setColor(255, 255, 255, 255)
+                                .setUv(sprite.getU0(), sprite.getV0())
+                                .setLight(15728880)
+                                .setNormal(matrixStack.last(), 0, 0, -1);
                     }
                 } else {
                     Roundabout.LOGGER.info("For some bizarre reason this list instance effect is null");

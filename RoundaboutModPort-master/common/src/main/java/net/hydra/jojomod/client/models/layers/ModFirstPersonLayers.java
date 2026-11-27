@@ -25,15 +25,14 @@ public class ModFirstPersonLayers {
     public static final ResourceLocation BEAM_LOCATION = ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "textures/entity/locacaca_layers/locacaca_beam.png");
     public static final RenderType BEAM_RENDER_TYPE = RenderType.entityCutoutNoCull(BEAM_LOCATION);
     private static void vertex(
-            VertexConsumer $$0, Matrix4f $$1, Matrix3f $$2, float $$3, float $$4, float $$5, int $$6, int $$7, int $$8, float $$9, float $$10
+            VertexConsumer $$0, Matrix4f $$1, PoseStack.Pose $$2, float $$3, float $$4, float $$5, int $$6, int $$7, int $$8, float $$9, float $$10
     ) {
-        $$0.vertex($$1, $$3, $$4, $$5)
-                .color($$6, $$7, $$8, 255)
-                .uv($$9, $$10)
-                .overlayCoords(OverlayTexture.NO_OVERLAY)
-                .uv2(15728880)
-                .normal($$2, 0.0F, 1.0F, 0.0F)
-                .endVertex();
+        $$0.addVertex($$1, $$3, $$4, $$5)
+                .setColor($$6, $$7, $$8, 255)
+                .setUv($$9, $$10)
+                .setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(15728880)
+                .setNormal($$2, 0.0F, 1.0F, 0.0F);
     }
 
 
@@ -101,26 +100,25 @@ public class ModFirstPersonLayers {
                 VertexConsumer vertexconsumer = mb.getBuffer(BEAM_RENDER_TYPE);
                 PoseStack.Pose posestack$pose = ps.last();
                 Matrix4f matrix4f = posestack$pose.pose();
-                Matrix3f matrix3f = posestack$pose.normal();
 
 
-                vertex(vertexconsumer, matrix4f, matrix3f, f19, f4, f20, j, k, l, 0.4999F, f30);
-                vertex(vertexconsumer, matrix4f, matrix3f, f19, 0.0F, f20, j, k, l, 0.4999F, f29);
-                vertex(vertexconsumer, matrix4f, matrix3f, f21, 0.0F, f22, j, k, l, 0.0F, f29);
-                vertex(vertexconsumer, matrix4f, matrix3f, f21, f4, f22, j, k, l, 0.0F, f30);
-                vertex(vertexconsumer, matrix4f, matrix3f, f23, f4, f24, j, k, l, 0.4999F, f30);
-                vertex(vertexconsumer, matrix4f, matrix3f, f23, 0.0F, f24, j, k, l, 0.4999F, f29);
-                vertex(vertexconsumer, matrix4f, matrix3f, f25, 0.0F, f26, j, k, l, 0.0F, f29);
-                vertex(vertexconsumer, matrix4f, matrix3f, f25, f4, f26, j, k, l, 0.0F, f30);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f19, f4, f20, j, k, l, 0.4999F, f30);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f19, 0.0F, f20, j, k, l, 0.4999F, f29);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f21, 0.0F, f22, j, k, l, 0.0F, f29);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f21, f4, f22, j, k, l, 0.0F, f30);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f23, f4, f24, j, k, l, 0.4999F, f30);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f23, 0.0F, f24, j, k, l, 0.4999F, f29);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f25, 0.0F, f26, j, k, l, 0.0F, f29);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f25, f4, f26, j, k, l, 0.0F, f30);
                 float f31 = 0.0F;
                 if (player.tickCount % 2 == 0) {
                     f31 = 0.5F;
                 }
 
-                vertex(vertexconsumer, matrix4f, matrix3f, f11, f4, f12, j, k, l, 0.5F, f31 + 0.5F);
-                vertex(vertexconsumer, matrix4f, matrix3f, f13, f4, f14, j, k, l, 1.0F, f31 + 0.5F);
-                vertex(vertexconsumer, matrix4f, matrix3f, f17, f4, f18, j, k, l, 1.0F, f31);
-                vertex(vertexconsumer, matrix4f, matrix3f, f15, f4, f16, j, k, l, 0.5F, f31);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f11, f4, f12, j, k, l, 0.5F, f31 + 0.5F);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f13, f4, f14, j, k, l, 1.0F, f31 + 0.5F);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f17, f4, f18, j, k, l, 1.0F, f31);
+                vertex(vertexconsumer, matrix4f, posestack$pose, f15, f4, f16, j, k, l, 0.5F, f31);
                 ps.popPose();
             }
         }

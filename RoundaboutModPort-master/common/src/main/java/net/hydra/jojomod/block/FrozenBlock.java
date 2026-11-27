@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.world.entity.LivingEntity;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -77,8 +78,7 @@ public class FrozenBlock extends Block {
                     stack.hurtAndBreak(
                             1,
                             player,
-                            p -> p.broadcastBreakEvent(hand)
-                    );
+                            LivingEntity.getSlotForHand(hand));
                 }
 
                 level.playSound(

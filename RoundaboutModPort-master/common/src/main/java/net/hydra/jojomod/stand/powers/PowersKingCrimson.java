@@ -4008,7 +4008,7 @@ public class PowersKingCrimson extends BlockGrabPreset {
     public float inputSpeedModifiers(float basis){
         if (this.activePower == PowerIndex.SNEAK_ATTACK_CHARGE) {
             if (this.getSelf().isCrouching()) {
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1 / f;
                 basis *= g;
             }
@@ -4017,7 +4017,7 @@ public class PowersKingCrimson extends BlockGrabPreset {
             basis *= 0.3f;
         } else if (this.getActivePower()==PowerIndex.POWER_1_SNEAK){
             if (this.getSelf().isCrouching()){
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1/f;
                 basis *= g;
             }

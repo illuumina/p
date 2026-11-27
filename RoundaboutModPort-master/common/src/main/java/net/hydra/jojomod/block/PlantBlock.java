@@ -46,7 +46,7 @@ public class PlantBlock
     public Item getDrop() {return Items.WHEAT;}
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState) {
+    public ItemStack getCloneItemStack(LevelReader blockGetter, BlockPos blockPos, BlockState blockState) {
         return new ItemStack(getPlant());
     }
 

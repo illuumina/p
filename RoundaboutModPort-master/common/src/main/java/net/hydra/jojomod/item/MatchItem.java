@@ -16,11 +16,10 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
-import net.minecraft.world.item.Vanishable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class MatchItem extends Item implements Vanishable {
+public class MatchItem extends Item {
 
 
     public static final int THROW_THRESHOLD_TIME = 10;
@@ -50,7 +49,7 @@ public class MatchItem extends Item implements Vanishable {
             if ($$0.is(ModItems.MATCH)){itemTime=5;}
             if ($$5 >= itemTime) {
                 if (!$$1.isClientSide) {
-                    $$0.hurtAndBreak(1, $$4, $$1x -> $$1x.broadcastBreakEvent($$2.getUsedItemHand()));
+                    $$0.hurtAndBreak(1, $$4, LivingEntity.getSlotForHand($$2.getUsedItemHand()));
                     int knifeCount = 1;
                     boolean bundle = $$0.is(ModItems.MATCH_BUNDLE);
                     if (bundle){knifeCount=4;}

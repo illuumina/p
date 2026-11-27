@@ -85,7 +85,7 @@ public class FancyLighterBlock extends BaseEntityBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         if (level.getBlockEntity(pos) instanceof FancyLighterBlockEntity $$5) {
             ItemStack stack = $$5.getStoredStack();
             if (stack != null){

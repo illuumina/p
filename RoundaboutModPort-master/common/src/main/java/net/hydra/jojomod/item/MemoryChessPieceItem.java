@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public class MemoryChessPieceItem extends BlockItem implements Vanishable {
+public class MemoryChessPieceItem extends BlockItem {
     public MemoryChessPieceItem(Block $$0, Properties $$1) {
         super($$0,$$1.defaultDurability(3));
     }
@@ -375,7 +375,7 @@ public class MemoryChessPieceItem extends BlockItem implements Vanishable {
                     dmg = multiplyPowerByStandConfigMobs(3);
                 }
                 if (living.hurt(ModDamageTypes.of(living.level(), ModDamageTypes.CHESS_STRIKE, player), dmg) && !living.isAlive()) {
-                    player.getMainHandItem().hurtAndBreak(4, player, $$1x -> $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                    player.getMainHandItem().hurtAndBreak(4, player, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
                     if (!player.getMainHandItem().isEmpty() && player.getMainHandItem().getItem() instanceof MemoryChessPieceItem){
                         player.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
                     }
@@ -385,7 +385,7 @@ public class MemoryChessPieceItem extends BlockItem implements Vanishable {
                         destroy++;
                     }
                     MainUtil.makeBleed(living,0,300,player);
-                    player.getMainHandItem().hurtAndBreak(1, player, $$1x -> $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                    player.getMainHandItem().hurtAndBreak(1, player, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
 
                     if (destroy >= 3 && !player.getMainHandItem().isEmpty() && player.getMainHandItem().getItem() instanceof MemoryChessPieceItem){
                         player.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);

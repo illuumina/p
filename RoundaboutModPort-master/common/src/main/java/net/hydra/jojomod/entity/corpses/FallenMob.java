@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.corpses;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IMob;
 import net.hydra.jojomod.access.IPermaCasting;
@@ -388,7 +389,7 @@ public class FallenMob extends PathfinderMob implements NeutralMob {
             }
 
             if (!level().isClientSide() && !getMainHandItem().isEmpty() && getMainHandItem().getCount() > 0) {
-                getMainHandItem().hurtAndBreak(2, this, $$1x -> $$1x.broadcastBreakEvent(InteractionHand.MAIN_HAND));
+                getMainHandItem().hurtAndBreak(2, this, LivingEntity.getSlotForHand(InteractionHand.MAIN_HAND));
             }
             return $$4;
         } else {
@@ -744,7 +745,7 @@ public class FallenMob extends PathfinderMob implements NeutralMob {
             double $$3 = this.getEyeY() - 0.3F;
             ItemEntity $$4 = new ItemEntity(this.level(), this.getX(), $$3, this.getZ(), this.getMainHandItem().copyAndClear());
             $$4.setPickUpDelay(40);
-            $$4.setThrower(this.getUUID());
+            $$4.setThrower(this);
             this.level().addFreshEntity($$4);
             this.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
         }

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block.handBlock;
 
+import net.minecraft.world.level.LevelReader;
 import net.hydra.jojomod.access.CancelDataDrivenDropLimits;
 import net.hydra.jojomod.block.ChessPieceBlockEntity;
 import net.hydra.jojomod.block.FancyLighterBlock;
@@ -104,13 +105,13 @@ public class AbstractHandBlock extends BaseEntityBlock {
         return this.type;
     }
 
-    public boolean isPathfindable(BlockState p_48750_, BlockGetter p_48751_, BlockPos p_48752_, PathComputationType p_48753_) {
+    public boolean isPathfindable(BlockState p_48750_, PathComputationType p_48753_) {
         return false;
     }
 
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         if (level.getBlockEntity(pos) instanceof HandBlockEntity $$5) {
             ItemStack stack = $$5.getStoredStack();
             if (stack != null){

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.core.Holder;
 import net.hydra.jojomod.entity.JJFGunpowderCloudEntity;
 
@@ -864,7 +865,7 @@ public class JJFProjectileEntity extends ThrowableItemProjectile {
                         ItemStack armor = living.getItemBySlot(slot);
                         if (armor.isDamageableItem()) armor.hurtAndBreak(
                                 ammo.is(Items.DIRT) ? 1 : 2, living,
-                                entity -> entity.broadcastBreakEvent(slot));
+                                slot);
                     }
                 }
             }

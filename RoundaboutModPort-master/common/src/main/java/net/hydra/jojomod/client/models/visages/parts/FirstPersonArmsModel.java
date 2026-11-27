@@ -110,7 +110,7 @@ public class FirstPersonArmsModel<T extends Entity> extends PsuedoHierarchicalMo
 
     public static ResourceLocation getTextureLocation(Entity entity) {
         if (entity instanceof Player player) {
-            return ((AbstractClientPlayer) player).getSkinTextureLocation();
+            return ((AbstractClientPlayer) player).getSkin().texture();
         }
         return DefaultPlayerSkin.getDefaultSkin();
     }

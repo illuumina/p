@@ -1338,14 +1338,14 @@ public class PowersKillerQueen extends NewPunchingStand {
             basis*=0.5f;
         }else if (this.activePower == PowerIndex.POWER_2) {
             if (this.getSelf().isCrouching()){
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1/f;
                 basis *= g;
             }
             basis*=0.5f;
         } else if (this.getActivePower()==PowerIndex.POWER_1_SNEAK){
             if (this.getSelf().isCrouching()){
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1/f;
                 basis *= g;
             }
@@ -1353,14 +1353,14 @@ public class PowersKillerQueen extends NewPunchingStand {
             basis*=0.5f;
         } else if (this.activePower == PowerIndex.SNEAK_ATTACK_CHARGE){
             if (this.getSelf().isCrouching()) {
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1 / f;
                 basis *= g;
             }
             basis *= 0.6f;
         } else if (this.activePower == PowerIndex.POWER_2_BLOCK) {
             if (this.getSelf().isCrouching()) {
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1 / f;
                 basis *= g;
             }
@@ -1395,7 +1395,7 @@ public class PowersKillerQueen extends NewPunchingStand {
                     this.getSelf().getY() + this.getSelf().getEyeHeight(), this.getSelf().getZ(),
                     standEntity.getHeldItem());
             $$4.setPickUpDelay(40);
-            $$4.setThrower(this.getSelf().getUUID());
+            $$4.setThrower(this.getSelf());
             PowerTypes.copyPlaneOfExisting(self,$$4);
             this.getSelf().level().addFreshEntity($$4);
         }

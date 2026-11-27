@@ -17,7 +17,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class GasolineCanItem extends Item implements Vanishable {
+public class GasolineCanItem extends Item {
     /**The Can that Diego throws*/
 
     public static final int THROW_THRESHOLD_TIME = 10;
@@ -43,7 +43,7 @@ public class GasolineCanItem extends Item implements Vanishable {
     public InteractionResultHolder<ItemStack> use(Level $$1, Player $$2, InteractionHand $$3) {
         ItemStack hand = $$2.getItemInHand($$3);
                 if (!$$1.isClientSide) {
-                    hand.hurtAndBreak(1, $$2, $$1x -> $$1x.broadcastBreakEvent($$2.getUsedItemHand()));
+                    hand.hurtAndBreak(1, $$2, LivingEntity.getSlotForHand($$2.getUsedItemHand()));
                     GasolineCanEntity $$7 = new GasolineCanEntity($$2, $$1);
                     $$7.shootFromRotation($$2, $$2.getXRot(), $$2.getYRot(), -25F, SHOOT_POWER, 1.0F);
 

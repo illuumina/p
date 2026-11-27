@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.util.ItemDamage;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.hydra.jojomod.Roundabout;
@@ -1707,7 +1708,7 @@ public class PowersKingNothing extends NewDashPreset {
 
     private void damageHeld(ItemStack held, StandEntity stand, LivingEntity self) {
         if (held.isDamageableItem()) {
-            if (held.hurt(1, stand.level().getRandom(), ((ServerPlayer) getSelf()))) {
+            if (ItemDamage.hurt(held, 1, stand.level(), ((ServerPlayer) getSelf()))) {
                 stand.setHeldItem(ItemStack.EMPTY);
                 playSoundIfPossible(self.level(), null, self.blockPosition(), SoundEvents.ITEM_BREAK,
                         SoundSource.PLAYERS, 1.7f, 1.3f);
@@ -1790,7 +1791,7 @@ public class PowersKingNothing extends NewDashPreset {
                     this.getSelf().getY() + this.getSelf().getEyeHeight(), this.getSelf().getZ(),
                     standEntity.getHeldItem());
             $$4.setPickUpDelay(40);
-            $$4.setThrower(this.getSelf().getUUID());
+            $$4.setThrower(this.getSelf());
             PowerTypes.copyPlaneOfExisting(self, $$4);
             this.getSelf().level().addFreshEntity($$4);
         }
@@ -1960,7 +1961,7 @@ public class PowersKingNothing extends NewDashPreset {
                                 standPos.y(),
                                 standPos.z(), stand.getHeldItem(), 0, 0.2, 0);
                 $$4.setPickUpDelay(40);
-                $$4.setThrower(this.getSelf().getUUID());
+                $$4.setThrower(this.getSelf());
                 PowerTypes.copyPlaneOfExisting(self, $$4);
                 this.getSelf().level().addFreshEntity($$4);
             }

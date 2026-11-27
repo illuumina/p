@@ -1380,7 +1380,7 @@ public class PowersPurpleHaze extends NewPunchingStand {
 
             if (this.getSelf().isCrouching()) {
                 float f = Mth.clamp(
-                        0.75F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()),
+                        0.75F + (MainUtil.getSneakingSpeed(this.getSelf()) - 0.3F),
                         0.0F, 1.0F
                 );
                 basis *= 1 / f;
@@ -1390,7 +1390,7 @@ public class PowersPurpleHaze extends NewPunchingStand {
 
         } else if (this.activePower == PowerIndex.SNEAK_ATTACK_CHARGE){
             if (this.getSelf().isCrouching()) {
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1 / f;
                 basis *= g;
             }

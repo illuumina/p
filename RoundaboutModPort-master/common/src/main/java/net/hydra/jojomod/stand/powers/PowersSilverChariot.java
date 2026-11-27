@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.util.MainUtil;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.access.*;
 import net.hydra.jojomod.block.*;
@@ -557,7 +558,7 @@ public class PowersSilverChariot extends NewPunchingStand {
         */
         if (activePower == PowerIndex.SNEAK_ATTACK_CHARGE) {
             if (this.getSelf().isCrouching()) {
-                float f = Mth.clamp(0.3F + EnchantmentHelper.getSneakingSpeedBonus(this.getSelf()), 0.0F, 1.0F);
+                float f = Mth.clamp(MainUtil.getSneakingSpeed(this.getSelf()), 0.0F, 1.0F);
                 float g = 1 / f;
                 basis *= g;
             }

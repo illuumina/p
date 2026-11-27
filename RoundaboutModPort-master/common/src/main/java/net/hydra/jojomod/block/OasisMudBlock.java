@@ -1,5 +1,6 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
@@ -98,7 +99,7 @@ public class OasisMudBlock extends BaseEntityBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockGetter level, BlockPos blockPos, BlockState blockState) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos blockPos, BlockState blockState) {
         BlockState copiedBlockState = getCopiedBlockState(blockState, level, blockPos);
 
         if (copiedBlockState != null) {
@@ -110,7 +111,7 @@ public class OasisMudBlock extends BaseEntityBlock {
 
 /*
     @Override
-    public boolean isPathfindable(BlockState state, BlockGetter level, BlockPos pos, PathComputationType type) {
+    public boolean isPathfindable(BlockState state, PathComputationType type) {
         return true;
     }
 

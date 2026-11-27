@@ -149,7 +149,7 @@ public class CloneRenderer<T extends CloneEntity> extends LivingEntityRenderer<T
 
         Player player = entity.getPlayer();
         if (player instanceof AbstractClientPlayer clientPlayer) {
-            return clientPlayer.getSkinTextureLocation();
+            return clientPlayer.getSkin().texture();
         }
 
         Optional<UUID> uuid = entity.getPlayerUUID();

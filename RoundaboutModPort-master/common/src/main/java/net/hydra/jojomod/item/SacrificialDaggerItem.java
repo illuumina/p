@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.util.ItemDamage;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.hydra.jojomod.entity.projectile.BloodSplatterEntity;
@@ -25,7 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class SacrificialDaggerItem extends TieredItem implements Vanishable {
+public class SacrificialDaggerItem extends TieredItem {
     /**It is basically a hybrid speedy weapon + shears that also inflicts bleed on strike*/
 
     private final float attackDamage;
@@ -69,10 +70,10 @@ public class SacrificialDaggerItem extends TieredItem implements Vanishable {
                 if ($$5 >= itemTime) {
                     if ($$2 instanceof ServerPlayer SP){
                         if (!SP.getAbilities().instabuild) {
-                            $$0.hurt(1, $$2.level().getRandom(), SP);
+                            ItemDamage.hurt($$0, 1, $$2.level(), SP);
                         }
                     } else {
-                        $$0.hurt(1,$$2.level().getRandom(),null);
+                        ItemDamage.hurt($$0, 1, $$2.level(), null);
                     }
 
                     if (FateTypes.isDaggerUpgraded($$2)){
@@ -123,7 +124,7 @@ public class SacrificialDaggerItem extends TieredItem implements Vanishable {
     @Override
     public boolean mineBlock(ItemStack $$0, Level $$1, BlockState $$2, BlockPos $$3, LivingEntity $$4) {
         if (!$$1.isClientSide && !$$2.is(BlockTags.FIRE)) {
-            $$0.hurtAndBreak(1, $$4, $$0x -> $$0x.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+            $$0.hurtAndBreak(1, $$4, EquipmentSlot.MAINHAND);
         }
 
         return !$$2.is(BlockTags.LEAVES)

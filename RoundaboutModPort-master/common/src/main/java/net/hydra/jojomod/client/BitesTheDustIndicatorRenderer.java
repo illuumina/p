@@ -46,10 +46,10 @@ public final class BitesTheDustIndicatorRenderer {
         Matrix4f matrix = matrixStack.last().pose();
         Matrix3f normal = matrixStack.last().normal();
 
-        vertexConsumer.vertex(matrix, -0.25f, -0.25f, 0.0f).color(255, 255, 255, 255).uv(0.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
-        vertexConsumer.vertex(matrix, 0.25f, -0.25f, 0.0f).color(255, 255, 255, 255).uv(1.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
-        vertexConsumer.vertex(matrix, 0.25f, 0.25f, 0.0f).color(255, 255, 255, 255).uv(1.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
-        vertexConsumer.vertex(matrix, -0.25f, 0.25f, 0.0f).color(255, 255, 255, 255).uv(0.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
+        vertexConsumer.addVertex(matrix, -0.25f, -0.25f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
+        vertexConsumer.addVertex(matrix, 0.25f, -0.25f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
+        vertexConsumer.addVertex(matrix, 0.25f, 0.25f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
+        vertexConsumer.addVertex(matrix, -0.25f, 0.25f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
 
 
         RenderSystem.enableDepthTest();
@@ -71,10 +71,10 @@ public final class BitesTheDustIndicatorRenderer {
         Matrix4f matrix = matrixStack.last().pose();
         Matrix3f normal = matrixStack.last().normal();
 
-        vertexConsumer.vertex(matrix, -0.3f, -0.3f, 0.0f).color(255, 255, 255, 255).uv(0.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
-        vertexConsumer.vertex(matrix, 0.3f, -0.3f, 0.0f).color(255, 255, 255, 255).uv(1.0f, 1.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
-        vertexConsumer.vertex(matrix, 0.3f, 0.3f, 0.0f).color(255, 255, 255, 255).uv(1.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
-        vertexConsumer.vertex(matrix, -0.3f, 0.3f, 0.0f).color(255, 255, 255, 255).uv(0.0f, 0.0f).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(15728880).normal(normal, 0, 0, -1).endVertex();
+        vertexConsumer.addVertex(matrix, -0.3f, -0.3f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
+        vertexConsumer.addVertex(matrix, 0.3f, -0.3f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, 1.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
+        vertexConsumer.addVertex(matrix, 0.3f, 0.3f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
+        vertexConsumer.addVertex(matrix, -0.3f, 0.3f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, 0.0f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(15728880).setNormal(matrixStack.last(), 0, 0, -1);
 
 
         RenderSystem.enableDepthTest();
