@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "building",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": {
+    "item": "roundabout:frozen_cobbled_deepslate"
+  },
+  "result": {
+    "id": "minecraft:cobbled_deepslate"
+  }
+}

@@ -1,0 +1,52 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "https://modrinth.com/mod/roundabout_the_jojo_mod",
+        "sources": "https://github.com/Hydraheads/RoundaboutMod",
+        "issues": "https://github.com/Hydraheads/RoundaboutMod/issues"
+    },
+    "license": "${license}",
+    "icon": "${mod_id}.png",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-datagen": [
+            "net.hydra.jojomod.JojoModDataGenerator"
+        ],
+        "main": [
+            "net.hydra.jojomod.RoundaboutFabric"
+        ],
+        "client": [
+            "net.hydra.jojomod.client.RoundaboutFabricClient"
+        ]
+    },
+    "mixins": [
+        "${mod_id}.mixins.json",
+        "${mod_id}.fabric.mixins.json"
+    ],
+    "custom": {
+        "fabric-loom:injected_interfaces": [],
+        "fabric-loader:mixins": {
+            "sodium": [
+                "${mod_id}.sodium.mixins.json"
+            ]
+        },
+      "badoptimizations:cache_hooks": {
+        "common": "net.hydra.jojomod.util.BadOptimizationsFixer"
+      }
+    },
+    "depends": {
+        "fabricloader": ">=0.16.5",
+        "fabric": "*",
+        "minecraft": "${minecraft_version}",
+        "java": ">=21"
+    },
+    "accessWidener" : "${mod_id}.accesswidener"
+}
+  

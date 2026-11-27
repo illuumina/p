@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.hydra.jojomod.mixin.fabric",
+  "refmap": "${mod_id}.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FabricFireBlock",
+    "FabricServerPlayer",
+    "LootTableMixin",
+    "FabricEnergizedFoodHungerMixin",
+    "MilkBucketMixin"
+  ],
+  "client": [
+    "ExperimentalFixD4CFabric",
+    "FabricTerrainRenderContext",
+    "SaddleLayerManhattan"
+  ],
+  "server": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+  

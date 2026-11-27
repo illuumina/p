@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.hydra.jojomod.mixin.forge",
+  "refmap": "${mod_id}.refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ExperimentalFixD4CForge",
+    "FixForgeBreakingWardenShieldBreak",
+    "ForgeCoffinSleepAtDayMixin",
+    "ForgeEatingMixin",
+    "ForgeLootTableMixin",
+    "ForgeMilkBucketMixin",
+    "ForgePlayer",
+    "ForgeServerPlayer"
+  ],
+  "client": [
+    "AnubisForgeToggleKeyMapping",
+    "ForgeClientPacketListener",
+    "ForgeFireBlock",
+    "ForgeForgeGui",
+    "ForgeGameRendererMixin",
+    "ForgeHumanoidArmorLayer",
+    "ForgeKillsScreenInputsFix",
+    "ForgeScreenEffectRenderer",
+    "ForgeSilverChariotParticleEngineMixin",
+    "SaddleLayerManhattan"
+  ],
+  "server": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

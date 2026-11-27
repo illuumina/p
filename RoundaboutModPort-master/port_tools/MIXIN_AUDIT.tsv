@@ -1,0 +1,525 @@
+mixin_file	target_class(es)	injected_methods	annotation_counts
+mixin/AbsurdBrainFix.java	Brain		
+mixin/AbsurdPiglinAiFix.java	PiglinAi	setAngerTarget	Inject:1
+mixin/AbsurdPiglinBruteAiFix.java	PiglinBruteAi	setAngerTarget	Inject:1
+mixin/ContainerOpenersPilotMixin.java	ContainerOpenersCounter	getOpenCount	Inject:1
+mixin/ContainerPilotMixin.java	ChestMenu	stillValid	Inject:1
+mixin/DisguiseVillager.java	Villager	getPlayerReputation	Inject:1,Shadow:1
+mixin/EntityAndData.java	Entity	canCollideWith;canRide;changeDimension;checkFallDamage;clearFire;doWaterSplashEffect;getNameTagOffsetY;getTeamColor()I;isControlledByLocalInstance;isIgnoringBlockTriggers;isInvisible;isInvisibleTo;isSteppingCarefully;lavaHurt;load(Lnet/minecraft/nbt/CompoundTag;)V;moveRelative;playSound(Lnet/minecra	Inject:33,Shadow:40
+mixin/HudRendering.java	Gui	renderCrosshair;renderEffects;renderExperienceBar;renderHearts;renderHotbar;renderJumpMeter;renderPlayerHealth;renderTextureOverlay;renderVehicleHealth	Inject:16,Shadow:18
+mixin/InputEvents.java	Minecraft	<init>(Lnet/minecraft/client/main/GameConfig;)V;continueAttack;getDeltaFrameTime;getFrameTime;handleKeybinds;pickBlock;runTick;shouldEntityAppearGlowing;startAttack;startUseItem;tick	Inject:18,Shadow:22
+mixin/MixinEntityVisibility.java	Entity	isInvisible	Inject:1
+mixin/MixinLocalPlayer.java	LocalPlayer	tick	Inject:1
+mixin/PlayerEntity.java	Player	actuallyHurt(Lnet/minecraft/world/damagesource/DamageSource;F)V;addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V;attack;blockUsingShield;canBeSeenAsEnemy;canSprint;causeFoodExhaustion;checkMovementStatistics;defineSynchedData;die;drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/worl	Inject:37,ModifyVariable:2,Shadow:14
+mixin/PlayerEntityAbstractClient.java	AbstractClientPlayer	getSkinTextureLocation	Inject:1,Shadow:2
+mixin/PlayerEntityClient.java	LocalPlayer	aiStep;canStartSprinting;onSyncedDataUpdated;playSound(Lnet/minecraft/sounds/SoundEvent;FF)V;sendPosition;sendRidingJump;tick	Inject:7,Shadow:6
+mixin/PlayerEntityServer.java	ServerPlayer	die;disconnect;isChangingDimension()Z;onEffectRemoved;restoreFrom(Lnet/minecraft/server/level/ServerPlayer;Z)V;teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDFF)V;tick	Inject:7,Shadow:5
+mixin/SittingCameraMixin.java	Camera	setup	Inject:1,Shadow:1
+mixin/StandUserClientOnly.java	LivingEntity	tick	Inject:1,Shadow:1
+mixin/StandUserEntity.java	LivingEntity	actuallyHurt;addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V;addEatEffect;aiStep;attackable;baseTick;calculateFallDamage;canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z;canAttack(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/ai/targeting/TargetingConditions;)Z;ca	Inject:75,ModifyVariable:6,Shadow:80
+mixin/WorldTickClient.java	ClientLevel	addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V;doAnimateTick(IIIILnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos$MutableBlockPos;)V;getSkyColor;playLocalSound;playSeededSound(Lnet/minecraft/world/entity/player/Player;Lnet/minec	Inject:17,Shadow:9
+mixin/WorldTickServer.java	ServerLevel	<init>(Lnet/minecraft/server/MinecraftServer;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/world/level/storage/ServerLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/dimension/LevelStem;Lnet/minecraft/s	Inject:16,Shadow:4
+mixin/ZAbstractFish.java	AbstractFish	loadFromBucketTag(Lnet/minecraft/nbt/CompoundTag;)V;saveToBucketTag(Lnet/minecraft/world/item/ItemStack;)V	Inject:2
+mixin/ZAbstractSkeleton.java	AbstractSkeleton	performRangedAttack;registerGoals()V	Inject:2
+mixin/ZAbstractVillager.java	AbstractVillager	addAdditionalSaveData;defineSynchedData;readAdditionalSaveData	Inject:3
+mixin/ZAxolotl.java	Axolotl	loadFromBucketTag(Lnet/minecraft/nbt/CompoundTag;)V;saveToBucketTag(Lnet/minecraft/world/item/ItemStack;)V	Inject:2
+mixin/ZBlaze.java	Blaze	aiStep	Inject:1
+mixin/ZBreedGoal.java	BreedGoal	getFreePartner	Inject:1,Shadow:1
+mixin/ZDragonEggBlock.java	DragonEggBlock	attack	Inject:1
+mixin/ZEnchantmentTableBlockEntity.java	EnchantmentTableBlockEntity	bookAnimationTick	ModifyVariable:1
+mixin/ZEntityRenderDispatcher.java	EntityRenderDispatcher	render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V;renderHitbox(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/entity/Entity;F)V;renderShadow	Inject:5,Shadow:5
+mixin/ZEntityRenderer.java	EntityRenderer	renderNameTag(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/chat/Component;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V;shouldRender(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z	Inject:2
+mixin/ZFarmBlock.java	FarmBlock	fallOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/Entity;F)V	Inject:1
+mixin/ZFlyingMob.java	FlyingMob	checkFallDamage;travel	Inject:2
+mixin/ZGossipContainer.java	GossipContainer		Shadow:1
+mixin/ZItemCooldowns.java	ItemCooldowns		Shadow:1
+mixin/ZItemInHandLayer.java	ItemInHandLayer	render	Inject:1,ModifyVariable:2,Shadow:2
+mixin/ZItemInHandRenderer.java	ItemInHandRenderer	isChargedCrossbow;renderArmWithItem;renderHandsWithItems;tick	Inject:5,Shadow:11
+mixin/ZLevel.java	Level	playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V;playSound(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;	Inject:2,Shadow:2
+mixin/ZLevelRenderer.java	LevelRenderer	addParticleInternal(Lnet/minecraft/core/particles/ParticleOptions;ZZDDDDDD)Lnet/minecraft/client/particle/Particle;;renderChunkLayer;renderClouds;renderEndSky;renderEntity(Lnet/minecraft/world/entity/Entity;DDDFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;)V;	Inject:13,Shadow:16
+mixin/ZLivingEntityRenderer.java	LivingEntityRenderer	<init>(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/EntityModel;F)V;getOverlayCoords;getRenderType;isBodyVisible;isShaking;render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBu	Inject:13,Redirect:1,Shadow:5
+mixin/ZMerchantContainerMixin.java	MerchantContainer	updateSellItem	Inject:2,Shadow:1
+mixin/ZMerchantOfferMixin.java	MerchantOffer	satisfiedBy;take	Inject:2,Shadow:2
+mixin/ZMerchantResultSlotMixin.java	MerchantResultSlot	onTake	Inject:1,Shadow:2
+mixin/ZMinecraftClient.java	Minecraft	startAttack	Inject:1,Shadow:2
+mixin/ZMob.java	Mob	<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V;addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V;convertTo(Lnet/minecraft/world/entity/EntityType;Z)Lnet/minecraft/world/entity/Mob;;defineSynchedData;doHurtTarget;dropCustomDeathLoot;finalizeSpawn;mobInteract;p	Inject:14,ModifyVariable:2,Shadow:15
+mixin/ZPlayerModel.java	PlayerModel	setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V	Inject:4,Shadow:8
+mixin/ZPlayerRender.java	PlayerRenderer	<init>(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Z)V;getArmPose;getTextureLocation(Lnet/minecraft/client/player/AbstractClientPlayer;)Lnet/minecraft/resources/ResourceLocation;;render(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;	Inject:21,ModifyVariable:1,Shadow:3
+mixin/ZSculkSensorBlock.java	SculkSensorBlock	stepOn	Inject:1
+mixin/ZSculkShriekerBlock.java	SculkShriekerBlock	stepOn	Inject:1
+mixin/ZShulkerBullet.java	ShulkerBullet	tick	Inject:1,Shadow:2
+mixin/ZSkeletonMixin.java	Skeleton		
+mixin/ZStrayMixin.java	Stray		
+mixin/ZSwellGoal.java	SwellGoal		Shadow:2
+mixin/ZTameAnimalTriggerMixin.java	TameAnimalTrigger	trigger	Inject:1
+mixin/ZTargetingConditions.java	TargetingConditions		
+mixin/ZWorldRenderer.java	LevelRenderer	doesMobEffectBlockSky;renderClouds;renderClouds(Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Matrix4f;FDDD)V;renderEntity(Lnet/minecraft/world/entity/Entity;DDDFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;)V;renderLevel;renderSnowAndRain(Lnet/minecraft/cli	Inject:7,ModifyVariable:2,Shadow:9
+mixin/access/AccessAbstractArrow.java	AbstractArrow	onHitEntity	Inject:2,Shadow:13
+mixin/access/AccessAbstractFurnaceMenu.java	AbstractFurnaceMenu		Shadow:1
+mixin/access/AccessAreaOfEffectCloud.java	AreaEffectCloud		Shadow:2
+mixin/access/AccessAxeItem.java	AxeItem		Accessor:1
+mixin/access/AccessBlockEntityType.java	BlockEntityType		Accessor:2
+mixin/access/AccessBoatItem.java	BoatItem		Shadow:2
+mixin/access/AccessBoatRenderer.java	BoatRenderer		Accessor:2
+mixin/access/AccessCreeper.java	Creeper		Shadow:1
+mixin/access/AccessEgg.java	ThrownEgg	onHit	Inject:1
+mixin/access/AccessEnderMan.java	EnderMan		Shadow:1
+mixin/access/AccessFire.java	FireBlock		Shadow:4
+mixin/access/AccessFireworkRocket.java	FireworkRocketEntity	onHitEntity	Inject:2,Shadow:1
+mixin/access/AccessInstrumentItem.java	InstrumentItem		Shadow:1
+mixin/access/AccessInventory.java	Inventory		Accessor:1
+mixin/access/AccessLivingEntity.java	LivingEntity		Shadow:15
+mixin/access/AccessMinecartItem.java	MinecartItem		Shadow:1
+mixin/access/AccessMinecartTNT.java	MinecartTNT		Shadow:1
+mixin/access/AccessParticle.java	Particle		Accessor:6
+mixin/access/AccessRenderSystem.java	RenderSystem		Shadow:1
+mixin/access/AccessSmithingTemplateItem.java	SmithingTemplateItem		Shadow:3
+mixin/access/AccessTargetGoal.java	TargetGoal		Shadow:1
+mixin/access/AccessThrownEnderpearl.java	ThrownEnderpearl	onHit	Inject:1
+mixin/access/AccessViewArea.java	ViewArea		Shadow:1
+mixin/access/AccessWalkAnimationState.java	WalkAnimationState		Shadow:3
+mixin/access/AccessWoodType.java	WoodType		Invoker:1
+mixin/access/AnvilMenuAccessor.java	AnvilMenu		Accessor:1
+mixin/access/MinecraftAccessor.java	Minecraft		Invoker:1
+mixin/access/models/AccessCreeperModel.java	CreeperModel		Accessor:6
+mixin/access/models/AccessFoxModel.java	FoxModel		Accessor:1
+mixin/access/models/AccessHorseModel.java	HorseModel		Accessor:1
+mixin/access/models/AccessIllagerModel.java	IllagerModel		Accessor:1
+mixin/access/models/AccessQuadrupedModel.java	QuadrupedModel		Accessor:1
+mixin/access/models/AccessVillagerModel.java	VillagerModel		Accessor:1
+mixin/access/models/AccessWolfModel.java	WolfModel		Accessor:1
+mixin/achtung/AchtungArrowLayer.java	ArrowLayer	renderStuckItem	Inject:1
+mixin/achtung/AchtungArrowRenderer.java	ArrowRenderer	render(Lnet/minecraft/world/entity/projectile/AbstractArrow;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:1,Shadow:1
+mixin/achtung/AchtungBambooSaplingBlock.java	BambooSaplingBlock	canSurvive	Inject:1
+mixin/achtung/AchtungBambooStalkBlock.java	BambooStalkBlock	canSurvive	Inject:1
+mixin/achtung/AchtungBannerRendererMixin.java	BannerRenderer	render(Lnet/minecraft/world/level/block/entity/BannerBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V;renderPatterns(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/model/geom/ModelPa	Inject:2,Shadow:4
+mixin/achtung/AchtungBushBlock.java	BushBlock	canSurvive	Inject:1
+mixin/achtung/AchtungCactus.java	CactusBlock	canSurvive(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z	Inject:1
+mixin/achtung/AchtungCapeLayer.java	CapeLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V	Inject:2
+mixin/achtung/AchtungChorusFlowerBlock.java	ChorusFlowerBlock	canSurvive(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z	Inject:1
+mixin/achtung/AchtungChorusPlantBlock.java	ChorusPlantBlock	canSurvive(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z	Inject:1
+mixin/achtung/AchtungCropBlock.java	CropBlock	canSurvive	Inject:1
+mixin/achtung/AchtungCustomHeadLayer.java	CustomHeadLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V	Inject:1
+mixin/achtung/AchtungElytraLayer.java	ElytraLayer	render	Inject:1
+mixin/achtung/AchtungEntityRenderDispatcher.java	EntityRenderDispatcher	render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:2
+mixin/achtung/AchtungEyesLayer.java	EyesLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V	Inject:1
+mixin/achtung/AchtungGameRenderer.java	GameRenderer	pick;renderItemInHand	Inject:2,Shadow:1
+mixin/achtung/AchtungHorseArmorLayer.java	HorseArmorLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/animal/horse/Horse;FFFFFF)V	Inject:1
+mixin/achtung/AchtungHumanoidArmorLayer.java	HumanoidArmorLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V;renderModel(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/item/ArmorItem;Lnet/minecraft/client	Inject:2,Shadow:1
+mixin/achtung/AchtungItemBlockRenderTypes.java	ItemBlockRenderTypes	getRenderType(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/client/renderer/RenderType;	Inject:1
+mixin/achtung/AchtungItemEntity.java	ItemEntity	<init>(Lnet/minecraft/world/entity/item/ItemEntity;)V;setThrower	Inject:2
+mixin/achtung/AchtungItemInHandRenderer.java	ItemInHandRenderer	renderHandsWithItems	Inject:1,Shadow:2
+mixin/achtung/AchtungItemPickupParticle.java	ItemPickupParticle	<init>(Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;Lnet/minecraft/client/renderer/RenderBuffers;Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)V;getRenderType()Lnet/minecraft/client/particle/ParticleRenderType;;re	Inject:4,Shadow:2
+mixin/achtung/AchtungItemRenderer.java	ItemRenderer	render(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V;renderModelLists;renderQuadList	Inject:3,Shadow:12
+mixin/achtung/AchtungLevelRenderer.java	LevelRenderer	renderEntity(Lnet/minecraft/world/entity/Entity;DDDFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;)V	Inject:2
+mixin/achtung/AchtungMinecart.java	AbstractMinecart	tick	Inject:1
+mixin/achtung/AchtungModel.java	Model	renderType	Inject:1
+mixin/achtung/AchtungModelPart.java	ModelPart	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V	Inject:1,Shadow:6
+mixin/achtung/AchtungPortalShapeMixin.java	PortalShape		
+mixin/achtung/AchtungProjectile.java	Projectile	setOwner	Inject:1
+mixin/achtung/AchtungSugarCaneBlock.java	SugarCaneBlock	canSurvive	Inject:1
+mixin/animations/AnimationsElytraModel.java	ElytraModel	setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V	Inject:2,Shadow:2
+mixin/animations/AnimationsHumanoidModel.java	HumanoidModel	poseLeftArm;poseRightArm;setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V	Inject:4,Shadow:17
+mixin/anubis/AnubisCowMixin.java	Cow	registerGoals	Inject:1
+mixin/anubis/AnubisCowRendererMixin.java	CowRenderer	<init>	Inject:1
+mixin/anubis/AnubisCrossbowCancelMixin.java	RangedCrossbowAttackGoal	canContinueToUse;canUse	Inject:2,Shadow:1
+mixin/anubis/AnubisDropsMixin.java	LivingEntity	dropCustomDeathLoot	Inject:1
+mixin/anubis/AnubisFoxItemMixin.java	FoxHeldItemLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/animal/Fox;FFFFFF)V	Inject:1
+mixin/anubis/AnubisFoxRendererMixin.java	FoxRenderer	<init>	Inject:1
+mixin/anubis/AnubisHorseRendererMixin.java	AbstractHorseRenderer	<init>	Inject:1
+mixin/anubis/AnubisIllagerModelMixin.java	IllagerModel	setupAnim(Lnet/minecraft/world/entity/monster/AbstractIllager;FFFFF)V	Inject:1,Shadow:6
+mixin/anubis/AnubisIllagerRendererMixin.java	IllagerRenderer	<init>	Inject:1
+mixin/anubis/AnubisMountMessageMixin.java	ClientPacketListener	handleSetEntityPassengersPacket	Inject:1,Shadow:1
+mixin/anubis/AnubisRaidMixin.java	Raid	spawnGroup	Inject:1,Shadow:12
+mixin/anubis/AnubisSpellcasterMixin.java	SpellcasterIllager	getArmPose	Inject:1
+mixin/anubis/AnubisVillagerRendererMixin.java	VillagerRenderer	<init>	Inject:1
+mixin/anubis/AnubisWolfRendererMixin.java	WolfRenderer	<init>	Inject:1
+mixin/anubis/BonusExperienceMixin.java	ExperienceOrb	playerTouch	ModifyVariable:1
+mixin/barrage/BarrageBossBar.java	BossHealthOverlay	render	Inject:1,Shadow:1
+mixin/barrage/DazeBlazeAttackGoal.java	net/minecraft/world/entity/monster/Blaze$BlazeAttackGoal	tick	Inject:1,Shadow:1
+mixin/barrage/DazeCreeper.java	Creeper	tick	Inject:1,Shadow:2
+mixin/barrage/DazeCreeperIgnite.java	SwellGoal	tick	Inject:1,Shadow:1
+mixin/barrage/DazeCrossbowAtk.java	RangedCrossbowAttackGoal	tick	Inject:1,Shadow:1
+mixin/barrage/DazeGameRenderer.java	GameRenderer	bobHurt	Inject:1,Shadow:1
+mixin/barrage/DazeIronGolem.java	IronGolem	doHurtTarget	Inject:1
+mixin/barrage/DazeLeapAtTargetGoal.java	LeapAtTargetGoal	start()V	Inject:1,Shadow:1
+mixin/barrage/DazeMob.java	Mob	doHurtTarget	Inject:1
+mixin/barrage/DazeProjectileAtk.java	RangedAttackGoal	tick	Inject:1,Shadow:1
+mixin/barrage/DazeWitch.java	Witch	isDrinkingPotion;setUsingItem	Inject:2,Shadow:1
+mixin/block_throw/ThrowBlockFaceContext.java	BlockPlaceContext	getNearestLookingVerticalDirection	Inject:1
+mixin/block_throw/ThrowBoat.java	Boat	canBeCollidedWith;canCollideWith;canVehicleCollide	Inject:3
+mixin/blocks/CoffinInBedChatScreenMixin.java	InBedChatScreen	render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V	Inject:1,Shadow:1
+mixin/blocks/CoffinPreventWakeupMixin.java	ServerPlayer	doTick;stopSleepInBed	Inject:3
+mixin/blocks/CoffinSetTimeToNightMixin.java	ServerLevel	tick	Inject:1,Shadow:3
+mixin/blocks/CoffinSleepAtDayMixin.java	ServerPlayer	setRespawnPosition;startSleepInBed	Inject:2
+mixin/century_boy/CenturyBoyElytraCancel.java	LivingEntity	updateFallFlying	Inject:1
+mixin/century_boy/CenturyBoyHeal.java	FoodData	tick	Inject:1
+mixin/century_boy/CenturyBoyPotion.java	MobEffect	applyEffectTick	Inject:1
+mixin/century_boy/CenturyBoyPotionDuration.java	MobEffectInstance	tick	Inject:1,Shadow:2
+mixin/century_boy/CenturyBoyRangedAttack.java	RangedAttackGoal	tick	Inject:1,Shadow:1
+mixin/cinderella/CinderellaVillager.java	Villager	updateSpecialPrices(Lnet/minecraft/world/entity/player/Player;)V	Inject:1,Shadow:1
+mixin/cinderella/ZCreeper.java	Creeper	explodeCreeper;registerGoals()V;spawnLingeringCloud()V	Inject:2,ModifyVariable:1
+mixin/cream/CreamCancelHealthRegenMixin.java	FoodData	tick	Inject:1
+mixin/cream/CreamCancelPlayerHurtMixin.java	Player	hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z	Inject:1
+mixin/cream/CreamCancelPlayerRendererMixin.java	EntityRenderDispatcher	render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V;renderHitbox(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/entity/Entity;F)V	Inject:2
+mixin/data_and_structures/BrushableBlockMixin.java	BrushableBlockEntity	unpackLootTable	Inject:2,Shadow:4
+mixin/data_and_structures/DataRandomSpreadStructurePlacement.java	RandomSpreadStructurePlacement	getPotentialStructureChunk;separation;spacing	Inject:3,Shadow:1
+mixin/data_and_structures/DataStructureTemplatePool.java	StructureTemplatePool	<init>(Lnet/minecraft/core/Holder;Ljava/util/List;)V	Inject:1,Shadow:1
+mixin/data_and_structures/DatalessBlock.java	Block	getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;)Ljava/util/List;;getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lne	Inject:2
+mixin/data_and_structures/FishingLootMixin.java	FishingHook	retrieve	Inject:2,Shadow:1
+mixin/data_and_structures/LootPoolMixin.java	LootPool	addRandomItem	Inject:2,Shadow:1
+mixin/effects/bleed/BleedFoodData.java	FoodData	tick	Inject:1,Shadow:6
+mixin/effects/bleed/BleedPotionItem.java	PotionItem	finishUsingItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;	Inject:1
+mixin/effects/hex/HexItem.java	Item	use(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;	Inject:1,Shadow:1
+mixin/effects/warding/WardingArrowMixin.java	Arrow	doPostHurtEffects(Lnet/minecraft/world/entity/LivingEntity;)V	Inject:1
+mixin/effects/warding/WardingEntityMixin.java	Entity	playStepSound;setSecondsOnFire(I)V;spawnSprintParticle	Inject:3,Shadow:1
+mixin/emperor/SquintGameRenderer.java	GameRenderer	getFov	Inject:1
+mixin/fates/FateAbstractHorseMixin.java	AbstractHorse	calculateFallDamage(FF)I;getCustomJump()D	Inject:2
+mixin/fates/FateCakeBlockMixin.java	CakeBlock	eat(Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/InteractionResult;	Inject:1,Shadow:1
+mixin/fates/FateDeathScreenMixin.java	DeathScreen	init()V	Inject:1,Shadow:8
+mixin/fates/FateEntityMixin.java	Entity	isInvulnerableTo(Lnet/minecraft/world/damagesource/DamageSource;)Z	Inject:1
+mixin/fates/FateFoodDataMixin.java	FoodData	addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V;eat(IF)V;eat(Lnet/minecraft/world/item/Item;Lnet/minecraft/world/item/ItemStack;)V;getSaturationLevel()F;readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V;setSaturation(F)V;tick	Inject:7,Shadow:8
+mixin/fates/FateLivingEntity.java	LivingEntity	addEatEffect(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)V;getFluidFallingAdjustedMovement(DZLnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;	Inject:2
+mixin/fates/FateMusicManager.java	MusicManager	tick()V	Inject:1,Shadow:5
+mixin/fates/FatePlayerMixin.java	Player	playStepSound;tick	Inject:2,Shadow:3
+mixin/fates/FateServerPlayerMixin.java	ServerPlayer	die	Inject:1
+mixin/fates/FateVillagerHostilesSensor.java	VillagerHostilesSensor	isHostile	Inject:1,Shadow:1
+mixin/fates/FateVillagerMixin.java	Villager	onReputationEventFrom;setLastHurtByMob(Lnet/minecraft/world/entity/LivingEntity;)V	Inject:2
+mixin/fates/FatesLocalPlayerMixin.java	LocalPlayer	canSpawnSprintParticle;hasEnoughFoodToStartSprinting	Inject:2,Shadow:1
+mixin/fates/FatesMobEffectMixin.java	MobEffect	applyEffectTick	Inject:1
+mixin/freezing/FrozenAbstractZombieModel.java	AbstractZombieModel	setupAnim(Lnet/minecraft/world/entity/monster/Monster;FFFFF)V	Inject:1,Shadow:1
+mixin/freezing/FrozenHumanoidModel.java	HumanoidModel	setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V	Inject:2,Shadow:2
+mixin/freezing/FrozenLookControl.java	LookControl	tick()V	Inject:1,Shadow:1
+mixin/freezing/FrozenSkeletonModel.java	SkeletonModel		
+mixin/gold_experience/GEArrowItemMixin.java	ArrowItem	createArrow	Inject:1
+mixin/gold_experience/GEBowItemMixin.java	BowItem	releaseUsing	Redirect:1
+mixin/gold_experience/GECrossbowItemMixin.java	CrossbowItem	loadProjectile;shootProjectile	Inject:2
+mixin/gold_experience/GEEggItemMixin.java	EggItem	use	Inject:1
+mixin/gold_experience/GEProjectileMixin.java	Projectile	addAdditionalSaveData;onHitBlock;onHitEntity;readAdditionalSaveData	Inject:4
+mixin/gold_experience/GERNetherDisguise.java	RenderChunkRegion	getBlockState	Inject:1
+mixin/gold_experience/GESnowballItemMixin.java	SnowballItem	use	Inject:1
+mixin/gravity/GravityAbstractArrowMixin.java	AbstractArrow	<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;)V;tick()V	Inject:1,ModifyVariable:1
+mixin/gravity/GravityAbstractHorseMixin.java	AbstractHorse	calculateFallDamage(FF)I;positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V	Inject:1,ModifyVariable:1,Shadow:3
+mixin/gravity/GravityAbstractMinecart.java	AbstractMinecart		Shadow:2
+mixin/gravity/GravityAbstractSkeletonMixin.java	AbstractSkeleton	performRangedAttack(Lnet/minecraft/world/entity/LivingEntity;F)V	Inject:1,Shadow:1
+mixin/gravity/GravityAreaEffectCloudMixin.java	AreaEffectCloud		
+mixin/gravity/GravityBegGoalMixin.java	BegGoal	tick()V	Inject:1,Shadow:3
+mixin/gravity/GravityBoatMixin.java	Boat	positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V	Inject:1,Shadow:4
+mixin/gravity/GravityCamelMixin.java	Camel	positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V	Inject:1,Shadow:2
+mixin/gravity/GravityChickenMixin.java	Chicken	positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V	Inject:1
+mixin/gravity/GravityCrossbowItemMixin.java	CrossbowItem	getArrow;getChargeDuration;onCrossbowShot;shootProjectile(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;FZFFF)V	Inject:4,Shadow:1
+mixin/gravity/GravityDirectionMixin.java	Direction	getFacingAxis;orderedByNearest	Inject:1,ModifyVariable:2
+mixin/gravity/GravityDrownedMixin.java	Drowned	performRangedAttack(Lnet/minecraft/world/entity/LivingEntity;F)V	Inject:1
+mixin/gravity/GravityEnderManMixin.java	EnderMan	isLookingAtMe(Lnet/minecraft/world/entity/player/Player;)Z;teleportTowards(Lnet/minecraft/world/entity/Entity;)Z	Inject:2,Shadow:2
+mixin/gravity/GravityEndermanFreezeWhenLookedAtMixin.java	net.minecraft.world.entity.monster.EnderMan$EndermanFreezeWhenLookedAt	tick()V	Inject:1,Shadow:2
+mixin/gravity/GravityEntityCollisionContextMixin.java	EntityCollisionContext	isAbove(Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/core/BlockPos;Z)Z	Inject:1,Shadow:2
+mixin/gravity/GravityEntityMixin.java	Entity	calculateViewVector(FF)Lnet/minecraft/world/phys/Vec3;;collide;collideBoundingBox(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Lnet/minecraft/world/level/Level;Ljava/util/List;)Lnet/minecraft/world/phys/Vec3;;defineSynchedData;getBlockPosBelowThatA	Inject:29,ModifyVariable:6,Shadow:72
+mixin/gravity/GravityExperienceBottleItemMixin.java	ExperienceBottleItem		
+mixin/gravity/GravityExperienceOrbMixin.java	ExperienceOrb		
+mixin/gravity/GravityExplosionMixin.java	Explosion	explode	Inject:1,Shadow:11
+mixin/gravity/GravityFallingBlockEntityMixin.java	FallingBlockEntity	addAdditionalSaveData;defineSynchedData;readAdditionalSaveData;tick	Inject:5
+mixin/gravity/GravityFireworkRocketEntity.java	FireworkRocketEntity	tick()V	ModifyVariable:1,Shadow:1
+mixin/gravity/GravityFishingHookMixin.java	FishingHook		
+mixin/gravity/GravityFoxMixin.java	Fox	calculateFallDamage(FF)I	ModifyVariable:1
+mixin/gravity/GravityGroundPathNavigationMixin.java	GroundPathNavigation	createPath(Lnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/level/pathfinder/Path;;getTempMobPos()Lnet/minecraft/world/phys/Vec3;	Inject:2
+mixin/gravity/GravityIllusionerMixin.java	Illusioner	performRangedAttack(Lnet/minecraft/world/entity/LivingEntity;F)V	Inject:1
+mixin/gravity/GravityItemEntityMixin.java	ItemEntity		
+mixin/gravity/GravityItemMixin.java	Item	getPlayerPOVHitResult(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/ClipContext$Fluid;)Lnet/minecraft/world/phys/BlockHitResult;	Inject:1
+mixin/gravity/GravityLivingEntityMixin.java	LivingEntity	blockedByShield(Lnet/minecraft/world/entity/LivingEntity;)V;calculateEntityAnimation(Z)V;calculateFallDamage(FF)I;getLocalBoundsForPose(Lnet/minecraft/world/entity/Pose;)Lnet/minecraft/world/phys/AABB;;hasLineOfSight(Lnet/minecraft/world/entity/Entity;)Z;hurt(Lnet/minecraft/world/damagesource/Damage	Inject:12,ModifyVariable:3,Shadow:29
+mixin/gravity/GravityLlamaMixin.java	Llama	positionRider(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity$MoveFunction;)V	Inject:1
+mixin/gravity/GravityLlamaSpitMixin.java	LlamaSpit		
+mixin/gravity/GravityLookAtPlayerGoalMixin.java	LookAtPlayerGoal	tick()V	Inject:1,Shadow:4
+mixin/gravity/GravityLookControlMixin.java	LookControl	getWantedY(Lnet/minecraft/world/entity/Entity;)D;setLookAt(Lnet/minecraft/world/entity/Entity;)V;setLookAt(Lnet/minecraft/world/entity/Entity;FF)V	Inject:3,Shadow:11
+mixin/gravity/GravityMeleeAttackGoalMixin.java	MeleeAttackGoal	checkAndPerformAttack(Lnet/minecraft/world/entity/LivingEntity;D)V	Inject:1,Shadow:4
+mixin/gravity/GravityMobMixin.java	Mob	doHurtTarget;lookAt(Lnet/minecraft/world/entity/Entity;FF)V	Inject:2,Shadow:1
+mixin/gravity/GravityMoveControlMixin.java	MoveControl	isWalkable(FF)Z;setWantedPosition(DDDD)V;strafe;tick	Inject:4,Shadow:9
+mixin/gravity/GravityPathMixin.java	Path	getEntityPosAtNode(Lnet/minecraft/world/entity/Entity;I)Lnet/minecraft/world/phys/Vec3;	Inject:1,Shadow:1
+mixin/gravity/GravityPathNavigationMixin.java	PathNavigation	createPath(Ljava/util/Set;IZIF)Lnet/minecraft/world/level/pathfinder/Path;;followThePath()V;isClearForMovementBetween(Lnet/minecraft/world/entity/Mob;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Z)Z;isStableDestination(Lnet/minecraft/core/BlockPos;)Z;tick	Inject:5,Shadow:31
+mixin/gravity/GravityPiglinMixin.java	Piglin	shootCrossbowProjectile(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/projectile/Projectile;F)V	Inject:1,Shadow:1
+mixin/gravity/GravityPillagerMixin.java	Pillager	shootCrossbowProjectile(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/projectile/Projectile;F)V	Inject:1,Shadow:1
+mixin/gravity/GravityPistonMovingBlockEntityMixin.java	PistonMovingBlockEntity	moveEntityByPiston(Lnet/minecraft/core/Direction;Lnet/minecraft/world/entity/Entity;DLnet/minecraft/core/Direction;)V	Inject:1,Shadow:1
+mixin/gravity/GravityPlayerListMixin.java	PlayerList		
+mixin/gravity/GravityPlayerMixin.java	Player	addParticlesAroundSelf;attack;checkMovementStatistics(DDD)V;drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity;;isAboveGround;maybeBackOffFromEdge(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/MoverType;)Lnet/minecraft/world/phys/Vec3;;travel	Inject:10,Shadow:9
+mixin/gravity/GravityPointedDripstoneBlockMixin.java	PointedDripstoneBlock	fallOn	Inject:1,Shadow:2
+mixin/gravity/GravityPrimedTNTMixin.java	PrimedTnt		
+mixin/gravity/GravityProjectileMixin.java	Projectile	shootFromRotation(Lnet/minecraft/world/entity/Entity;FFFFF)V	ModifyVariable:2
+mixin/gravity/GravityRamTargetMixin.java	RamTarget	tick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/animal/goat/Goat;J)V	Inject:1,Shadow:7
+mixin/gravity/GravityServerGamePacketListenerImplMixin.java	ServerGamePacketListenerImpl	handleMovePlayer;handleMoveVehicle;noBlocksAround	Inject:3,ModifyConstant:5,Shadow:24
+mixin/gravity/GravityShulkerBoxBlockEntityMixin.java	ShulkerBoxBlockEntity	moveCollidedEntities	Inject:1,Shadow:2
+mixin/gravity/GravityShulkerMixin.java	Shulker	onPeekAmountChange	Inject:1,Shadow:5
+mixin/gravity/GravitySnowGolemMixin.java	SnowGolem	performRangedAttack(Lnet/minecraft/world/entity/LivingEntity;F)V	Inject:1
+mixin/gravity/GravityThrowablePotionItemMixin.java	ThrowablePotionItem		
+mixin/gravity/GravityThrowableProjectileMixin.java	ThrowableProjectile	<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;)V;tick()V	Inject:1,ModifyVariable:1,Shadow:1
+mixin/gravity/GravityThrownExperienceBottleMixin.java	ThrownExperienceBottle	getGravity	Inject:1
+mixin/gravity/GravityThrownPotionMixin.java	ThrownPotion	getGravity	Inject:1
+mixin/gravity/GravityUseOnContextMixin.java	UseOnContext	getRotation	Inject:1,Shadow:1
+mixin/gravity/GravityWalkNodeEvaluatorMixin.java	WalkNodeEvaluator	findAcceptedNode(IIIIDLnet/minecraft/core/Direction;Lnet/minecraft/world/level/pathfinder/BlockPathTypes;)Lnet/minecraft/world/level/pathfinder/Node;;getBlockPathType(Lnet/minecraft/world/level/BlockGetter;III)Lnet/minecraft/world/level/pathfinder/BlockPathTypes;;getFloorLevel(Lnet/minecraft/core/Bl	Inject:6,Shadow:17
+mixin/gravity/GravityWitchMixin.java	Witch	performRangedAttack(Lnet/minecraft/world/entity/LivingEntity;F)V	Inject:1,Shadow:1
+mixin/gravity/GravityWitherBossMixin.java	WitherBoss	performRangedAttack(ILnet/minecraft/world/entity/LivingEntity;)V	Inject:1,Shadow:1
+mixin/gravity/client/GravityBiomeAmbientSoundsHandlerMixin.java	BiomeAmbientSoundsHandler	tick	Inject:1,Shadow:9
+mixin/gravity/client/GravityCameraMixin.java	Camera	setRotation(FF)V;setup	Inject:2,Shadow:13
+mixin/gravity/client/GravityClientEntityMixin.java	Entity		
+mixin/gravity/client/GravityClientPacketListener.java	ClientPacketListener	handleExplosion;handleGameEvent(Lnet/minecraft/network/protocol/game/ClientboundGameEventPacket;)V;handleTakeItemEntity(Lnet/minecraft/network/protocol/game/ClientboundTakeItemEntityPacket;)V	Inject:3,Shadow:3
+mixin/gravity/client/GravityClientPlayNetworkHandlerMixin.java	ClientPacketListener	handleExplosion;handleGameEvent(Lnet/minecraft/network/protocol/game/ClientboundGameEventPacket;)V	Inject:2,Shadow:3
+mixin/gravity/client/GravityEntityRenderDispatcherMixin.java	EntityRenderDispatcher	render(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V;renderHitbox(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/entity/Entity;F)V;renderShadow(Lcom/mojang/blaze3d	Inject:4,ModifyVariable:2,Shadow:3
+mixin/gravity/client/GravityEntityRendererMixin.java	EntityRenderer	renderNameTag	Inject:1,Shadow:2
+mixin/gravity/client/GravityFishingHookRendererMixin.java	FishingHookRenderer	Lnet/minecraft/client/renderer/entity/FishingHookRenderer;render(Lnet/minecraft/world/entity/projectile/FishingHook;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:1,Shadow:4
+mixin/gravity/client/GravityGameRendererMixin.java	GameRenderer	renderLevel(FJLcom/mojang/blaze3d/vertex/PoseStack;)V	Inject:2,Shadow:1
+mixin/gravity/client/GravityItemParticlePickupMixin.java	ItemPickupParticle	render(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/client/Camera;F)V	ModifyVariable:3,Overwrite:1,Shadow:5
+mixin/gravity/client/GravityLocalPlayerMixin.java	LocalPlayer	move;moveTowardsClosestSpace(DD)V;suffocatesAt(Lnet/minecraft/core/BlockPos;)Z;updateAutoJump(FF)V	Inject:4,Shadow:5
+mixin/gravity/client/GravityPlayerRendererMixin.java	PlayerRenderer	setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V	ModifyVariable:1
+mixin/gravity/client/GravityScreenEffectRenderer.java	ScreenEffectRenderer	getViewBlockingState(Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/level/block/state/BlockState;	Inject:1
+mixin/gravity/fall_distance/GravityServerPlayerFall.java	ServerPlayer	doCheckFallDamage	Inject:1,Shadow:1
+mixin/gravity/item/GravityBehaviorUtilsMixin.java	BehaviorUtils	throwItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;F)V	Inject:1
+mixin/green_day/GreenDayArmourLayer.java	HumanoidArmorLayer	renderArmorPiece	Inject:1
+mixin/green_day/ZProjectile.java	Projectile	canHitEntity;tick	Inject:2
+mixin/gui/ConfigOptionsScreen.java	OptionsScreen	init	Inject:1,Shadow:1
+mixin/gui/DiverDownLoomScreenMixin.java	LoomScreen	renderBg	Redirect:1
+mixin/gui/DiverDownStonecutterScreenMixin.java	StonecutterScreen	renderBg;renderButtons	Redirect:2
+mixin/items/AbilityCancelsEnderPearlItem.java	EnderpearlItem	use(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;	Inject:1
+mixin/items/AnubisItemSinking.java	ItemEntity	setUnderwaterMovement	Inject:1,Shadow:1
+mixin/items/ArmorStandNitpickMixin.java	ArmorStandRenderer	<init>(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V	Inject:1
+mixin/items/BowlerHatItemInHandLayerMixin.java	ItemInHandLayer	renderArmWithItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:1
+mixin/items/BowlerHatItemRendererMixin.java	ItemRenderer	render(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V	Inject:1
+mixin/items/BowlerHatPlayerRendererMixin.java	PlayerRenderer	getArmPose(Lnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;	Inject:1,Shadow:1
+mixin/items/BowlerHatUnRenderHelmetMixin.java	HumanoidArmorLayer	renderArmorPiece(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;ILnet/minecraft/client/model/HumanoidModel;)V	Inject:1
+mixin/items/BucketItemMixin.java	BucketItem	use	Inject:1,Shadow:1
+mixin/items/ChairCameraMixin.java	Camera	setup;tick	Inject:2,Shadow:5
+mixin/items/ExecutionerAxeRaid.java	Raid	tick	Inject:2,Shadow:2
+mixin/items/FancyLighterItemEntity.java	ItemEntity	tick	Inject:1,Shadow:3
+mixin/items/FirearmHideArmsMixin.java	ItemInHandRenderer	renderArmWithItem;renderPlayerArm	Inject:2
+mixin/items/FirearmHideItemInHandLayerMixin.java	ItemInHandRenderer	renderArmWithItem	Inject:1
+mixin/items/FirearmItemInHandMixin.java	ItemInHandLayer	renderArmWithItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:1
+mixin/items/FirearmItemRendererMixin.java	ItemRenderer	render(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V	Inject:1
+mixin/items/FirearmMinecraftStartAttackMixin.java	Minecraft	handleKeybinds()V	Inject:1,Shadow:3
+mixin/items/GEItemDisguiseMixin.java	ItemRenderer	getModel;render	ModifyVariable:2
+mixin/items/MaskItemEntity.java	ItemEntity	tick	Inject:1,Shadow:3
+mixin/items/RaidItemEntity.java	ItemEntity	tick	Inject:1,Shadow:4
+mixin/items/RoadRollerItemInHandMixin.java	ItemInHandLayer	renderArmWithItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:1
+mixin/items/RoadRollerItemRendererMixin.java	ItemRenderer		
+mixin/items/RoadRollerPlayerRendererMixin.java	PlayerRenderer	getArmPose(Lnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;	Inject:1,Shadow:1
+mixin/items/StandArrowBowItem.java	BowItem	releaseUsing	Inject:1,Shadow:2
+mixin/items/StandCancelsShieldItem.java	ShieldItem	use	Inject:1
+mixin/items/StereoRecordItem.java	RecordItem	useOn	Inject:1
+mixin/items/StoneMaskCustomHeadLayerMixin.java	CustomHeadLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V	Inject:1
+mixin/items/UnenchantAnvilMenu.java	AnvilMenu	createResult()V	Inject:1
+mixin/items/VampireSuspiciousStewCancel.java	SuspiciousStewItem	finishUsingItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;	Inject:1
+mixin/items/WarHammerCanEnchant.java	DamageEnchantment	canEnchant	Inject:1
+mixin/items/scissors/ScissorsBeehiveBlock.java	BeehiveBlock	use	Inject:1,Shadow:5
+mixin/items/scissors/ScissorsMushroomCow.java	MushroomCow	mobInteract	Inject:1,Shadow:1
+mixin/items/scissors/ScissorsPumpkinBlock.java	PumpkinBlock	use	Inject:1
+mixin/items/scissors/ScissorsSheep.java	Sheep	mobInteract	Inject:1,Shadow:2
+mixin/items/scissors/ScissorsSnowGolem.java	SnowGolem	mobInteract	Inject:1
+mixin/items/scissors/ScissorsTripWireBlock.java	TripWireBlock	playerWillDestroy	Inject:1,Shadow:1
+mixin/items/visages/VisageHumanoidArmorLayer.java	HumanoidArmorLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V;renderArmorPiece	Inject:2
+mixin/jojo_npcs/NPCVillagerZombieHostilesSensor.java	VillagerHostilesSensor	isClose;isHostile	Inject:2
+mixin/jojo_npcs/NPCZombie.java	Zombie	addBehaviourGoals;killedEntity	Inject:2
+mixin/jojo_npcs/NPCZombieVillager.java	ZombieVillager	finalizeSpawn;finishConversion;getAmbientSound	Inject:3,Shadow:1
+mixin/jumpin_jack_flash/AirPressureHudMixin.java	Gui	renderHotbar	Inject:1,Shadow:2
+mixin/jumpin_jack_flash/BowItemMixin.java	BowItem	releaseUsing	Inject:1
+mixin/jumpin_jack_flash/CrossbowItemMixin.java	CrossbowItem	performShooting	Inject:1
+mixin/jumpin_jack_flash/KeyboardInputMixin.java	KeyboardInput	tick	Inject:1
+mixin/jumpin_jack_flash/LivingEntityMixin.java	LivingEntity	addAdditionalSaveData;knockback;readAdditionalSaveData;swing(Lnet/minecraft/world/InteractionHand;Z)V;tick	Inject:5
+mixin/jumpin_jack_flash/LocalPlayerMixin.java	LocalPlayer	aiStep	Inject:1
+mixin/jumpin_jack_flash/PlayerMixin.java	Player	addAdditionalSaveData;readAdditionalSaveData	Inject:2
+mixin/jumpin_jack_flash/PlayerModelMixin.java	PlayerModel	setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V	Inject:1,Shadow:5
+mixin/jumpin_jack_flash/PlayerRendererMixin.java	PlayerRenderer	setupRotations(Lnet/minecraft/client/player/AbstractClientPlayer;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V	Inject:1
+mixin/jumpin_jack_flash/ServerGamePacketListenerMixin.java	ServerGamePacketListenerImpl	handleMovePlayer;handleMoveVehicle;tick	Inject:4,Shadow:5
+mixin/jumpin_jack_flash/ServerPlayerZeroGravitySyncMixin.java	ServerPlayer	tick	Inject:1
+mixin/justice/FogCloneHumanoidArmorLayer.java	HumanoidArmorLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V	Inject:1
+mixin/justice/JusticeAbstractZombieRenderer.java	AbstractZombieRenderer	getTextureLocation(Lnet/minecraft/world/entity/monster/Zombie;)Lnet/minecraft/resources/ResourceLocation;	Inject:1
+mixin/justice/JusticeCreeper.java	Creeper	defineSynchedData	Inject:1
+mixin/justice/JusticeDamageSourceMixin.java	DamageSource	scalesWithDifficulty()Z	Inject:1,Shadow:2
+mixin/justice/JusticeDefendVillageTargetGoal.java	DefendVillageTargetGoal	canUse()Z;start	Inject:2,Shadow:3
+mixin/justice/JusticeFixScreenBugInventoryScreenMixin.java	InventoryScreen		
+mixin/justice/JusticeFogRenderer.java	FogRenderer	setupColor;setupFog;setupFog(Lnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/FogRenderer$FogMode;FZF)V	Inject:6,Shadow:3
+mixin/justice/JusticeHumanoidArmorLayer.java	HumanoidArmorLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V	Inject:1
+mixin/justice/JusticeIronGolem.java	IronGolem	addAdditionalSaveData;aiStep()V;canAttackType(Lnet/minecraft/world/entity/EntityType;)Z;defineSynchedData;doPush(Lnet/minecraft/world/entity/Entity;)V;readAdditionalSaveData	Inject:6,Shadow:1
+mixin/justice/JusticeItemEntity.java	ItemEntity	tick	Inject:1,Shadow:3
+mixin/justice/JusticeItemRenderer.java	ItemRenderer	render(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V	Inject:1,Shadow:3
+mixin/justice/JusticeMobRenderer.java	MobRenderer	render(Lnet/minecraft/world/entity/Mob;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:1
+mixin/justice/JusticeNearestAttackableTargetGoal.java	NearestAttackableTargetGoal	findTarget;start	Inject:3,Shadow:4
+mixin/justice/JusticeRaider.java	Raider	defineSynchedData	Inject:1
+mixin/justice/JusticeSkeletonRenderer.java	SkeletonRenderer	getTextureLocation(Lnet/minecraft/world/entity/monster/AbstractSkeleton;)Lnet/minecraft/resources/ResourceLocation;	Inject:1
+mixin/justice/JusticeTargetGoal.java	TargetGoal	canContinueToUse	Inject:1,Shadow:2
+mixin/justice/JusticeVillager.java	Villager	getPlayerReputation;mobInteract(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;;onReputationEventFrom;setLastHurtByMob(Lnet/minecraft/world/entity/LivingEntity;)V	Inject:4
+mixin/justice/JusticeVillagerHostilesSensor.java	VillagerHostilesSensor	isClose;isHostile	Inject:2
+mixin/justice/JusticeZombie.java	Zombie	tick	Inject:1
+mixin/keyboard/KeysKeyMapping.java	KeyMapping	isDown;releaseAll()V	Inject:2,Shadow:5
+mixin/keyboard/KeysKeyboardHandler.java	KeyboardHandler	keyPress(JIIII)V	Inject:2,Shadow:1
+mixin/keyboard/KeysKeyboardInput.java	KeyboardInput	tick(ZF)V	Inject:1,Shadow:1
+mixin/killer_queen/blockContactInteraction.java	BlockBehaviour	use	Inject:1
+mixin/locacaca/StoneMultiplayerGamemode.java	MultiPlayerGameMode	attack;useItem	Inject:2
+mixin/magicians_red/GeckolibCompatMixin.java	TextureManager	getTexture(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/texture/AbstractTexture;	Inject:1,Shadow:2
+mixin/magicians_red/MagiciansRedAbstractFurnaceBlockEntityMixin.java	AbstractFurnaceBlockEntity		Shadow:3
+mixin/magicians_red/MagiciansRedAbstractFurnaceScreenMixin.java	AbstractFurnaceScreen	mouseClicked(DDI)Z;render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V	Inject:2
+mixin/magicians_red/StandFirePortalShapeMixin.java	PortalShape	isEmpty(Lnet/minecraft/world/level/block/state/BlockState;)Z	Inject:1
+mixin/magicians_red/StandFireScreenEffectRendererMixin.java	ScreenEffectRenderer	renderScreenEffect(Lnet/minecraft/client/Minecraft;Lcom/mojang/blaze3d/vertex/PoseStack;)V	Inject:1
+mixin/manhattan/ChannelingTridentFix.java	ThrownTrident	defineSynchedData;onHitEntity;tick;tryPickup	Inject:4,Shadow:2
+mixin/manhattan/ManhattanCapeLayer.java	CapeLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;FFFFFF)V	Inject:2
+mixin/metallica/DamageTrackingMixin.java	LivingEntity	hurt	Inject:1
+mixin/metallica/MetallicaEntityTickMixin.java	Entity	spawnSprintParticle	Inject:1
+mixin/metallica/MetallicaGameRenderer.java	GameRenderer	renderItemInHand	Inject:1
+mixin/metallica/MetallicaIronDoorMixin.java	DoorBlock	use	Inject:1
+mixin/metallica/MetallicaIronTrapdoorMixin.java	TrapDoorBlock	use	Inject:1
+mixin/metallica/MetallicaItemInHandMixin.java	ItemInHandRenderer	renderHandsWithItems	Inject:2
+mixin/metallica/MetallicaMobLootMixin.java	LivingEntity	dropCustomDeathLoot	Inject:1
+mixin/metallica/MetallicaStuckLayerMixin.java	StuckInBodyLayer	render	Inject:1
+mixin/model_layers/LayerHumanoidMobRendererMixin.java	HumanoidMobRenderer	<init>(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Lnet/minecraft/client/model/HumanoidModel;FFFF)V	Inject:1
+mixin/model_layers/LayerPlayerRendererMixin.java	PlayerRenderer	<init>(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;Z)V	Inject:1
+mixin/model_registry/CustomItemRendererMixin.java	ItemRenderer	render(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V	Inject:1
+mixin/model_registry/RegisterBlockEntityWithoutLevelRenderer.java	BlockEntityWithoutLevelRenderer	renderByItem	Inject:1
+mixin/model_registry/RegisterItemRenderer.java	ItemRenderer	getModel;render	ModifyVariable:2,Shadow:4
+mixin/model_registry/RegisterModelBakery.java	ModelBakery	<init>;getModel	Inject:1,ModifyVariable:1,Shadow:3
+mixin/model_registry/ZBlockModelShaper.java	BlockModelShaper	stateToModelLocation(Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/resources/model/ModelResourceLocation;	Inject:1
+mixin/networking/ZClientGamePacketListener.java	ClientPacketListener	handleCustomPayload	Inject:1,Shadow:1
+mixin/networking/ZServerGamePacketListenerImpl.java	ServerGamePacketListenerImpl	handleCustomPayload;handlePlayerAction	Inject:2,Shadow:2
+mixin/parallel_mobs/ZIronGolemRenderer.java	IronGolemRenderer	getTextureLocation(Lnet/minecraft/world/entity/animal/IronGolem;)Lnet/minecraft/resources/ResourceLocation;	Inject:1
+mixin/parallel_mobs/ZPig.java	Pig	addAdditionalSaveData;defineSynchedData;readAdditionalSaveData	Inject:3
+mixin/parallel_mobs/ZPigRenderer.java	PigRenderer	getTextureLocation(Lnet/minecraft/world/entity/animal/Pig;)Lnet/minecraft/resources/ResourceLocation;	Inject:1
+mixin/parallel_mobs/ZSheep.java	Sheep	addAdditionalSaveData;defineSynchedData;readAdditionalSaveData	Inject:3
+mixin/parallel_mobs/ZSheepRenderer.java	SheepRenderer	getTextureLocation(Lnet/minecraft/world/entity/animal/Sheep;)Lnet/minecraft/resources/ResourceLocation;	Inject:1
+mixin/parallel_mobs/ZWolf.java	Wolf	addAdditionalSaveData;defineSynchedData;readAdditionalSaveData	Inject:3
+mixin/parallel_mobs/ZWolfRenderer.java	WolfRenderer	getTextureLocation(Lnet/minecraft/world/entity/animal/Wolf;)Lnet/minecraft/resources/ResourceLocation;	Inject:1
+mixin/pearl_jam/EnergizedFoodEffectMixin.java	LivingEntity	addEatEffect	Inject:1,Shadow:1
+mixin/pearl_jam/EnergizedFoodLoreTextMixin.java	Item	appendHoverText	Inject:1
+mixin/pearl_jam/EnergizedWaterMixin.java	PotionItem	appendHoverText;finishUsingItem	Inject:2
+mixin/piloting/PilotingCamera.java	Camera	isDetached;setup;tick	Inject:3,Shadow:14
+mixin/piloting/PilotingGameRenderer.java	GameRenderer	shouldRenderBlockOutline()Z	Inject:1
+mixin/piloting/PilotingMultiPlayerGameMode.java	MultiPlayerGameMode	performUseItemOn;useItem;useItemOn	Inject:3,Shadow:5
+mixin/piloting/PilotingScreenEffectRenderer.java	ScreenEffectRenderer	renderScreenEffect(Lnet/minecraft/client/Minecraft;Lcom/mojang/blaze3d/vertex/PoseStack;)V	Inject:1,Shadow:3
+mixin/piloting/PilotingServerGamePacketListenerImpl.java	ServerGamePacketListenerImpl	handleUseItemOn(Lnet/minecraft/network/protocol/game/ServerboundUseItemOnPacket;)V	Inject:1,Shadow:3
+mixin/piloting/PilotingServerPlayerGameMode.java	ServerPlayerGameMode	handleBlockBreakAction(Lnet/minecraft/core/BlockPos;Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;Lnet/minecraft/core/Direction;II)V;useItemOn(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/worl	Inject:2,Shadow:13
+mixin/powers/PowersPlayer.java	Player		
+mixin/shaders/PostChainMixin.java	PostChain	getRenderTarget	Inject:1,Shadow:4
+mixin/shaders/ShaderGameRenderer.java	GameRenderer	checkEntityPostEffect(Lnet/minecraft/world/entity/Entity;)V;reloadShaders;render;renderLevel;resize;tick	Inject:6,Shadow:7
+mixin/shaders/ShaderLevelRenderer.java	LevelRenderer	renderLevel	Inject:1,Shadow:1
+mixin/silver_chariot/SilverChariotControlCameraMixin.java	Camera	setRotation(FF)V	ModifyVariable:2
+mixin/silver_chariot/SilverChariotControlMinecraftMixin.java	Minecraft	clearLevel()V;clearLevel(Lnet/minecraft/client/gui/screens/Screen;)V;handleKeybinds;startAttack;tick	Inject:6
+mixin/silver_chariot/SilverChariotControlMiningTargetMixin.java	MultiPlayerGameMode	startDestroyBlock	Inject:1
+mixin/silver_chariot/SilverChariotEntityRenderDispatcherMixin.java	EntityRenderDispatcher	render	Inject:1
+mixin/silver_chariot/SilverChariotMouseHandlerMixin.java	MouseHandler	turnPlayer()V	Inject:1,Shadow:7
+mixin/soft_and_wet/EncasementAbstractHorse.java	AbstractHorse	calculateFallDamage	Inject:1
+mixin/soft_and_wet/SoftAndWetAllaySounds.java	net/minecraft/world/entity/animal/allay/Allay$VibrationUser	canReceiveVibration(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/gameevent/GameEvent;Lnet/minecraft/world/level/gameevent/GameEvent$Context;)Z	Inject:1
+mixin/soft_and_wet/SoftAndWetBowItem.java	BowItem	releaseUsing	Inject:1,Shadow:2
+mixin/soft_and_wet/SoftAndWetCalibratedSculkSensorBlockEntity.java	net/minecraft/world/level/block/entity/CalibratedSculkSensorBlockEntity$VibrationUser	canReceiveVibration(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/gameevent/GameEvent;Lnet/minecraft/world/level/gameevent/GameEvent$Context;)Z	Inject:1
+mixin/soft_and_wet/SoftAndWetCreeper.java	Creeper	tick	Inject:1,Shadow:7
+mixin/soft_and_wet/SoftAndWetNearestAttackableTargetGoal.java	NearestAttackableTargetGoal	findTarget	Inject:1,Shadow:4
+mixin/soft_and_wet/SoftAndWetPiglinAiMixin.java	PiglinAi	findNearestValidAttackTarget(Lnet/minecraft/world/entity/monster/piglin/Piglin;)Ljava/util/Optional;	Inject:1
+mixin/soft_and_wet/SoftAndWetPowderSnowBlock.java	PowderSnowBlock	canEntityWalkOnPowderSnow(Lnet/minecraft/world/entity/Entity;)Z	Inject:1
+mixin/soft_and_wet/SoftAndWetSculkSensorBlockEntity.java	net/minecraft/world/level/block/entity/SculkSensorBlockEntity$VibrationUser	canReceiveVibration(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/gameevent/GameEvent;Lnet/minecraft/world/level/gameevent/GameEvent$Context;)Z	Inject:1,Shadow:1
+mixin/soft_and_wet/SoftAndWetSculkShriekerBlockEntity.java	net/minecraft/world/level/block/entity/SculkShriekerBlockEntity$VibrationUser	canReceiveVibration(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/gameevent/GameEvent;Lnet/minecraft/world/level/gameevent/GameEvent$Context;)Z	Inject:1
+mixin/soft_and_wet/SoftAndWetSonicBoom.java	SonicBoom	start(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/monster/warden/Warden;J)V	Inject:1
+mixin/soft_and_wet/SoftAndWetSoundManager.java	SoundManager	play	Inject:1
+mixin/soft_and_wet/SoftAndWetTargetGoal.java	TargetGoal	getFollowDistance	Inject:1,Shadow:1
+mixin/soft_and_wet/SoftAndWetWardenSounds.java	net/minecraft/world/entity/monster/warden/Warden$VibrationUser	canReceiveVibration(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/gameevent/GameEvent;Lnet/minecraft/world/level/gameevent/GameEvent$Context;)Z	Inject:1
+mixin/stand_entities/StandNearestAttackableTargetGoal.java	NearestAttackableTargetGoal	findTarget	Inject:1,Shadow:1
+mixin/stand_entities/StandWarden.java	Warden	canTargetEntity	Inject:1
+mixin/stand_entities/StandWitherBoss.java	WitherBoss	setAlternativeTarget	Inject:1,Shadow:1
+mixin/stand_entities/TeleportStandPassengers.java	Entity	teleportPassengers;teleportTo(DDD)V	Inject:2,Shadow:3
+mixin/stand_users/LoweringItemInHandRenderer.java	ItemInHandRenderer	tick	Inject:2,Shadow:7
+mixin/stand_users/PermaCastWorld.java	Level		Shadow:1
+mixin/stand_users/PowersBlock.java	Block	playerDestroy	Inject:1
+mixin/stand_users/PowersEnchantmentHelper.java	EnchantmentHelper	getKnockbackBonus	Inject:1
+mixin/stand_users/PowersItemStack.java	ItemStack	getHoverName;getTooltipLines;hurt;hurtAndBreak;interactLivingEntity;isBarVisible;mineBlock(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)V;use;useOn	Inject:9
+mixin/stand_users/PowersItemUsedOnLocationTrigger.java	ItemUsedOnLocationTrigger	trigger	Inject:1,Shadow:1
+mixin/stand_users/PowersMultiPlayerGameMode.java	MultiPlayerGameMode	continueDestroyBlock;releaseUsingItem;startDestroyBlock;stopDestroyBlock()V	Inject:4,Shadow:6
+mixin/stand_users/UserAIAbstractSchoolingFish.java	AbstractSchoolingFish	pathToLeader	Inject:1
+mixin/stand_users/UserAIPanicGoal.java	PanicGoal	canContinueToUse;canUse;start;stop	Inject:4,Shadow:1
+mixin/stand_users/WanderingTraderMixin.java	WanderingTrader	<init>;aiStep;mobInteract;updateTrades	Inject:5,Shadow:1
+mixin/stand_users/WorthyAnimal.java	Animal	spawnChildFromBreeding	Inject:1,Shadow:1
+mixin/stand_users/WorthyVillagerMakeLove.java	VillagerMakeLove	breed	Inject:1
+mixin/stand_users/ZVillager.java	Villager	addAdditionalSaveData;customServerAiStep;defineSynchedData;mobInteract;readAdditionalSaveData;refreshBrain;tick;updateSpecialPrices(Lnet/minecraft/world/entity/player/Player;)V	Inject:10,Shadow:5
+mixin/star_platinum/MouseHandlerMixin.java	MouseHandler	onMove;onScroll;turnPlayer()V	Inject:3,Shadow:19
+mixin/star_platinum/ScopeGameRenderer.java	GameRenderer	bobView;tickFov()V	Inject:2,Shadow:3
+mixin/star_platinum/StarPlatinumAbstractArrow.java	AbstractArrow	defineSynchedData;tick	Inject:3,Shadow:2
+mixin/star_platinum/StarPlatinumExperienceOrb.java	ExperienceOrb	<init>(Lnet/minecraft/world/level/Level;DDDI)V;scanForEntities;tick	Inject:3,Shadow:1
+mixin/star_platinum/StarPlatinumItemEntity.java	ItemEntity	playerTouch;tick	Inject:2
+mixin/star_platinum/StarPlatinumLightTexture.java	LightTexture	updateLightTexture(F)V	ModifyVariable:1,Shadow:1
+mixin/star_platinum/StarPlatinumTridentEntity.java	ThrownTrident	onHitEntity	Inject:2
+mixin/survivor/SurvivorBrain.java	Brain	tick	Inject:1
+mixin/survivor/SurvivorThrownPotion.java	ThrownPotion	onHit	Inject:1
+mixin/time_stop/DayInterpolationClientLevelData.java	ClientLevel.ClientLevelData	getDayTime	Inject:1,Shadow:1
+mixin/time_stop/TimeSlopGuardian.java	Guardian	getActiveAttackTarget	Inject:1,Shadow:1
+mixin/time_stop/TimeStopAbstractArrow.java	AbstractArrow	playerTouch;tick	Inject:2,Shadow:3
+mixin/time_stop/TimeStopBannerRenderer.java	BannerRenderer	render(Lnet/minecraft/world/level/block/entity/BannerBlockEntity;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V	Inject:1,Shadow:4
+mixin/time_stop/TimeStopBlockEntity.java	BlockEntity		
+mixin/time_stop/TimeStopBlockEntityClient.java	BlockEntity		
+mixin/time_stop/TimeStopBlockEntityRenderDispatcher.java	BlockEntityRenderDispatcher	render	Inject:1,Shadow:4
+mixin/time_stop/TimeStopBoatAccess.java	Boat		Shadow:5
+mixin/time_stop/TimeStopBubbleColumn.java	BubbleColumnBlock	animateTick;entityInside	Inject:2
+mixin/time_stop/TimeStopChestBlock.java	ChestBlock	tick;use	Inject:2
+mixin/time_stop/TimeStopEndCrystal.java	EndCrystal	tick	Inject:1
+mixin/time_stop/TimeStopFishingHook.java	FishingHook	tick	Inject:1,Shadow:3
+mixin/time_stop/TimeStopGameRenderer.java	GameRenderer	bobHurt;bobView;renderItemInHand	Inject:3,Shadow:4
+mixin/time_stop/TimeStopHangingEntityMixin.java	HangingEntity	tick	Inject:1
+mixin/time_stop/TimeStopHumanoidArmorLayer.java	HumanoidArmorLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V;renderArmorPiece	Inject:1,ModifyVariable:1,Shadow:2
+mixin/time_stop/TimeStopItemEntity.java	ItemEntity		Shadow:4
+mixin/time_stop/TimeStopItemInHandRenderer.java	ItemInHandRenderer	tick	Inject:1,Shadow:5
+mixin/time_stop/TimeStopParticle.java	Particle		
+mixin/time_stop/TimeStopParticleEngine.java	ParticleEngine	add(Lnet/minecraft/client/particle/Particle;)V;render;tickParticle	Inject:2,ModifyVariable:1,Shadow:4
+mixin/time_stop/TimeStopPrimedTnt.java	PrimedTnt	tick	Inject:1
+mixin/time_stop/TimeStopProjectile.java	Projectile	onHitEntity;setOwner;shootFromRotation	Inject:3,Shadow:5
+mixin/time_stop/TimeStopRaid.java	Raid	tick	Inject:1,Shadow:2
+mixin/time_stop/TimeStopSlime.java	Slime	playerTouch	Inject:1
+mixin/time_stop/TimeStopTextureManager.java	TextureManager	tick	Inject:1
+mixin/time_stop/TimeStopThrowableProjectile.java	ThrowableProjectile	tick	Inject:1
+mixin/time_stop/TimeStopWarden.java	Warden	tick	Inject:1
+mixin/time_stop/TimeStopWorld.java	Level	shouldTickBlocksAt(Lnet/minecraft/core/BlockPos;)Z	Inject:1,Shadow:1
+mixin/tusk/OffBalanceMixin.java	Projectile	shoot	ModifyVariable:1
+mixin/tusk/TuskFlattenMixin.java	Camera	setup	Inject:1,Shadow:1
+mixin/tusk/TuskRefreshedMixin.java	MobEffectInstance	tick	Inject:1,Shadow:2
+mixin/vanilla_tweaks/ErrorFixUtil.java	Util	doFetchChoiceType(Lcom/mojang/datafixers/DSL$TypeReference;Ljava/lang/String;)Lcom/mojang/datafixers/types/Type;	Inject:1
+mixin/vanilla_tweaks/SBRHorseMarkingLayer.java	HorseMarkingLayer	render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/animal/horse/Horse;FFFFFF)V	Inject:1
+mixin/vanilla_tweaks/SBRHorseRenderer.java	HorseRenderer	<init>(Lnet/minecraft/client/renderer/entity/EntityRendererProvider$Context;)V;getTextureLocation(Lnet/minecraft/world/entity/animal/horse/Horse;)Lnet/minecraft/resources/ResourceLocation;	Inject:2
+mixin/vanilla_tweaks/TameAbstractHorse.java	AbstractHorse	doPlayerRide	Inject:1,Shadow:2
+mixin/vanilla_tweaks/VanillaGhostMobRenderer.java	MobRenderer	render(Lnet/minecraft/world/entity/Mob;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V	Inject:1
+mixin/white_album/SkatingMagmaBlock.java	MagmaBlock	stepOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V	Inject:1
+mixin/whitesnake/OldLocalPlayerSprintMixin.java	LocalPlayer	canStartSprinting	Inject:1
+mixin/whitesnake/OldSprintMixin.java	Entity	setSprinting	Inject:1
+mixin/whitesnake/acid/HallucinatoryAcidFallingBlockMixin.java	FallingBlockEntity	tick	Inject:1
+mixin/whitesnake/acid/HallucinatoryAcidFluidMixin.java	FlowingFluid	canHoldFluid;canSpreadTo	Inject:2
+mixin/whitesnake/acid/WhitesnakeMeltingCollisionMixin.java	BlockBehaviour.BlockStateBase	getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;	Inject:1
+mixin/whitesnake/control/MemoryMouseHandler.java	MouseHandler	turnPlayer()V	Inject:1,Shadow:7
+mixin/whitesnake/control/WhitesnakeControlCameraMixin.java	Camera	setRotation(FF)V	ModifyVariable:2
+mixin/whitesnake/control/WhitesnakeControlChatMixin.java	ServerGamePacketListenerImpl	broadcastChatMessage	ModifyArg:1,Shadow:1
+mixin/whitesnake/control/WhitesnakeControlGravityCameraMixin.java	GameRenderer	renderLevel(FJLcom/mojang/blaze3d/vertex/PoseStack;)V	Inject:2,Shadow:1
+mixin/whitesnake/control/WhitesnakeControlMinecraftMixin.java	Minecraft	clearLevel()V;clearLevel(Lnet/minecraft/client/gui/screens/Screen;)V;handleKeybinds;startAttack;tick	Inject:6
+mixin/whitesnake/control/WhitesnakeControlMiningTargetMixin.java	MultiPlayerGameMode	startDestroyBlock	Inject:1
+mixin/whitesnake/control/WhitesnakeControlMobTargetingMixin.java	Mob	<init>;tick	Inject:2,Shadow:1
+mixin/whitesnake/control/WhitesnakeControlMovementMixin.java	ServerEntity	sendChanges	Inject:1,Shadow:2
+mixin/whitesnake/control/WhitesnakePilotMiningMixin.java	ServerPlayerGameMode	handleBlockBreakAction(Lnet/minecraft/core/BlockPos;Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket$Action;Lnet/minecraft/core/Direction;II)V	Inject:1,Shadow:13
+mixin/whitesnake/control/WhitesnakeSoundBroadcastMixin.java	ServerLevel	playSeededSound(Lnet/minecraft/world/entity/player/Player;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V;playSeededSound(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V	Inject:2
+mixin/whitesnake/control/WhitesnakeSoundListenerMixin.java	SoundEngine	play;updateSource	Inject:2,Shadow:3
+mixin/whitesnake/hallucination/HallucinationAcidModelRenderMixin.java	ModelBlockRenderer	tesselateBlock	Inject:1
+mixin/whitesnake/hallucination/HallucinationAcidRenderMixin.java	BlockRenderDispatcher	renderBatched;renderSingleBlock	Inject:2
+mixin/whitesnake/hallucination/HallucinationBlockOutlineMixin.java	GameRenderer	shouldRenderBlockOutline()Z	Inject:1
+mixin/whitesnake/hallucination/HallucinationClientTickMixin.java	Minecraft	tick;updateLevelInEngines	Inject:2
+mixin/whitesnake/hallucination/HallucinationDamageMixin.java	LivingEntity,Player	actuallyHurt	Inject:1
+mixin/whitesnake/hallucination/HallucinationEffectParticleMixin.java	LivingEntity		
+mixin/whitesnake/hallucination/HallucinationEntityDisplacementMixin.java	EntityRenderDispatcher	render	Inject:2
+mixin/whitesnake/hallucination/HallucinationInventoryMixin.java	EffectRenderingInventoryScreen	renderEffects	Inject:1
+mixin/whitesnake/inventory/InventorySelectedItemMixin.java	Inventory	add(ILnet/minecraft/world/item/ItemStack;)Z;getSelected	Inject:2,Shadow:1
+mixin/whitesnake/inventory/ItemEntityWhitesnakeInventoryMixin.java	ItemEntity	playerTouch	Inject:1
+mixin/whitesnake/inventory/PlayerWhitesnakeInventoryMixin.java	Player	addAdditionalSaveData;defineSynchedData;readAdditionalSaveData;tick	Inject:4
+mixin/whitesnake/inventory/ServerPlayerWhitesnakeInventoryMixin.java	ServerPlayer	restoreFrom	Inject:1
+mixin/whitesnake/inventory/WhitesnakeDropItemMixin.java	ServerGamePacketListenerImpl	handlePlayerAction	Inject:1,Shadow:1
+mixin/whitesnake/inventory/WhitesnakeHotbarMixin.java	Gui	renderHotbar	Inject:1,Shadow:2
+mixin/whitesnake/inventory/WhitesnakePickupAnimationMixin.java	LivingEntity	take(Lnet/minecraft/world/entity/Entity;I)V	Inject:1
+mixin/whitesnake/inventory/WhitesnakePlayerArmPoseMixin.java	PlayerRenderer	getArmPose(Lnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;	Inject:1
+mixin/whitesnake/inventory/WhitesnakePlayerHeldItemMixin.java	ItemInHandLayer	render	Inject:1
+mixin/whitesnake/memory/DiscMeleeImplantMixin.java	Player	attack	Inject:1
+mixin/whitesnake/memory/DiscSealHudMixin.java	Gui	renderExperienceBar;renderJumpMeter	Inject:2,Shadow:3
+mixin/whitesnake/memory/LivingEntityDiscData.java	LivingEntity	addAdditionalSaveData;defineSynchedData;die;hurt;readAdditionalSaveData;tick	Inject:6
+mixin/whitesnake/memory/MemoryLocalPlayerInput.java	LocalPlayer	aiStep	Inject:3,Shadow:1
+mixin/whitesnake/memory/MemoryServerPlayerGameMode.java	ServerPlayerGameMode	destroyBlock;handleBlockBreakAction;useItem;useItemOn	Inject:6
+mixin/whitesnake/memory/MinecraftMemoryControlMixin.java	Minecraft	continueAttack;pickBlock;startAttack;startUseItem	Inject:4,Shadow:1
+mixin/whitesnake/memory/MobMemoryMixin.java	Mob	interact;serverAiStep;setTarget	Inject:3
+mixin/whitesnake/memory/MusicDiscTrackingMixin.java	ServerEntity	addPairing	Inject:1,Shadow:1
+mixin/whitesnake/memory/PlayerMemoryControlMixin.java	Player	attack;interactOn(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;	Inject:2
+mixin/whitesnake/memory/ServerPlayerGameModeAccessor.java	ServerPlayerGameMode		Accessor:1
+mixin/whitesnake/memory/WhitesnakeSightTargetGoalMixin.java	TargetGoal	getFollowDistance	Inject:1,Shadow:1
+mixin/whitesnake/memory/horse/HorseMemoryRavagerMixin.java	Ravager	getControllingPassenger	Inject:1
+mixin/whitesnake/memory/horse/HorseMemoryRavagerRidingMixin.java	LivingEntity	getRiddenInput;getRiddenSpeed;tickRidden	Inject:3
+mixin/whitesnake/memory/horse/HorseMemorySaddledControlMixin.java	Pig,Strider	getControllingPassenger;getRiddenInput	Inject:2
+mixin/whitesnake/memory/horse/LobotomizedHorseMovementMixin.java	AbstractHorse	executeRidersJump;getRiddenInput;getRiddenSpeed	Inject:3

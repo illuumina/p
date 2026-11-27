@@ -1,0 +1,326 @@
+package net.hydra.jojomod.entity.stand;
+
+import net.hydra.jojomod.access.IGravityEntity;
+import net.hydra.jojomod.access.IPlayerEntity;
+import net.hydra.jojomod.client.ClientUtil;
+import net.hydra.jojomod.event.ModParticles;
+import net.hydra.jojomod.event.index.PacketDataIndex;
+import net.hydra.jojomod.event.powers.StandUser;
+import net.hydra.jojomod.util.C2SPacketUtil;
+import net.hydra.jojomod.util.S2CPacketUtil;
+import net.hydra.jojomod.util.config.ConfigManager;
+import net.hydra.jojomod.util.gravity.RotationUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+public class JusticeEntity extends FollowingStandEntity {
+    public JusticeEntity(EntityType<? extends Mob> entityType, Level world) {
+        super(entityType, world);
+    }
+
+
+    protected static final EntityDataAccessor<Integer> JUSTICE_SZ = SynchedEntityData.defineId(JusticeEntity.class,
+            EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<Byte> JUSTICE_TEAM = SynchedEntityData.defineId(JusticeEntity.class,
+            EntityDataSerializers.BYTE);
+    public final void setJusticeTeam(Byte team) {
+        this.entityData.set(JUSTICE_TEAM, team);
+    } //sets leaning direction
+    public byte getJusticeTeam() {
+        return this.entityData.get(JUSTICE_TEAM);
+    }
+    public final void setJusticeSize(Integer size) {
+        this.entityData.set(JUSTICE_SZ, size);
+    } //sets leaning direction
+    public int getJusticeSize() {
+        return this.entityData.get(JUSTICE_SZ);
+    }
+
+    @Override
+    protected boolean isAffectedByFluids() {
+        return false;
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        if (!this.entityData.hasItem(JUSTICE_SZ)) {
+            super.defineSynchedData();
+            this.entityData.define(JUSTICE_SZ, 100);
+            this.entityData.define(JUSTICE_TEAM, (byte) 0);
+        }
+    }
+    @Override
+    public boolean isNoGravity() {
+        return true;
+    }
+    @Override
+    public boolean lockPos(){
+        return false;
+    }
+    public static final byte
+            PART_3_SKIN = 1,
+            MANGA_SKIN = 2,
+            SKELETON_SKIN = 3,
+            OVA_SKIN = 4,
+            BOGGED = 5,
+            STRAY_SKIN = 6,
+            FLAMED = 7,
+            TAROT = 8,
+            WITHER = 9,
+            TWILIGHT = 10,
+            PIRATE = 11,
+            BLUE_FLAMED = 12,
+            DARK_MIRAGE = 13,
+            JOJONIUM = 14,
+            PUMPKIN = 15,
+            JACK = 16;
+
+    public final AnimationState idleAnimation = new AnimationState();
+    public final AnimationState idleAnimation2 = new AnimationState();
+    public final AnimationState cackleAnimation = new AnimationState();
+    public final AnimationState grabbedStandByBlackSabbath = new AnimationState();
+    @Override
+    public void setupAnimationStates() {
+        if (this.getUser() != null) {
+            if (this.getAnimation() == 0 && this.getIdleAnimation() == 1) {
+                this.idleAnimation2.startIfStopped(this.tickCount);
+            } else {
+                this.idleAnimation2.stop();
+            }
+            if (this.getAnimation() == 0 && this.getIdleAnimation() == 0) {
+                this.idleAnimation.startIfStopped(this.tickCount);
+            } else {
+                this.idleAnimation.stop();
+            }
+            if (this.getAnimation() == 2) {
+                this.cackleAnimation.startIfStopped(this.tickCount);
+            } else {
+                this.cackleAnimation.stop();
+            }
+        } else {
+            if(this.getBsGrabbed() != 0){
+                grabbedStandByBlackSabbath.startIfStopped(this.tickCount);
+            }
+        }
+    }
+    public boolean isInvulnerable() {
+        return true;
+    }
+
+    @Override
+    public void makeStuckInBlock(BlockState $$0, Vec3 $$1) {
+
+    }
+
+    public void inhaleTick() {
+            int perc = getJusticeSize() - 2;
+            if (perc < 0) {
+                if (this.getUser() != null) {
+                    StandUser user = ((StandUser) this.getUser());
+                    user.roundabout$setSealedTicks(400,400);
+                    user.roundabout$setDrowning(true);
+                    user.roundabout$setActive(false);
+                }
+                this.discard();
+                return;
+            }
+            this.setJusticeSize(perc);
+    }
+    @Override
+    public void playerSetProperties(Player PE) {
+        this.setJusticeTeam(((IPlayerEntity)PE).roundabout$getTeamColor());
+        super.playerSetProperties(PE);
+    }
+    public int tsReleaseTime = 0;
+    public int cackleTime = 0;
+    @Override
+    public void tick(){
+
+        if (!this.level().isClientSide){
+            if (cackleTime > 0){
+                cackleTime--;
+                if (cackleTime <= 0){
+                    this.setAnimation((byte) 0);
+                }
+            }
+
+            int perc = getJusticeSize()+1;
+            if (perc <= 100){
+                this.setJusticeSize(perc);
+            }
+            if (this.getAnimation() == 31) {
+                tsReleaseTime++;
+                if (tsReleaseTime > 24){
+                    this.setAnimation((byte) 0);
+                    tsReleaseTime = 0;
+                }
+            }
+
+        } else {
+
+
+            if (!(!ConfigManager.getClientConfig().particleSettings.renderJusticeParticlesInFirstPerson &&
+                    ClientUtil.checkIfStandIsYoursAndFirstPerson(this)) &&
+                    !(!ConfigManager.getClientConfig().particleSettings.renderJusticeParticlesWhilePilotingInFirstPerson &&
+                    ClientUtil.checkIfStandIsYoursAndFirstPersonandPiloting(this))) {
+                if (this.getSkin() != DARK_MIRAGE) {
+                    if (this.getSkin() == FLAMED) {
+                        for (int i = 0; i < ConfigManager.getClientConfig().particleSettings.justiceSkinFlameParticlesPerTick; i++) {
+                            this.level()
+                                    .addParticle(
+                                            ParticleTypes.FLAME,
+                                            this.getRandomX(1.1),
+                                            this.getRandomY(),
+                                            this.getRandomZ(1.1),
+                                            0,
+                                            0.1,
+                                            0
+                                    );
+                        }
+                    }
+
+                    if (this.getSkin() == BLUE_FLAMED) {
+                        for (int i = 0; i < ConfigManager.getClientConfig().particleSettings.justiceSkinFlameParticlesPerTick; i++) {
+                            this.level()
+                                    .addParticle(
+                                            ParticleTypes.SOUL_FIRE_FLAME,
+                                            this.getRandomX(1.1),
+                                            this.getRandomY(),
+                                            this.getRandomZ(1.1),
+                                            0,
+                                            0.1,
+                                            0
+                                    );
+                        }
+                    }
+
+                    for (int i = 0; i < ConfigManager.getClientConfig().particleSettings.justiceFogParticlesPerTick; i++) {
+                        this.level()
+                                .addParticle(
+                                        ModParticles.FOG_CHAIN,
+                                        this.getRandomX(1.1),
+                                        this.getRandomY(),
+                                        this.getRandomZ(1.1),
+                                        0,
+                                        0.1,
+                                        0
+                                );
+                    }
+                }
+            }
+        }
+        super.tick();
+    }
+    @Override
+    public boolean isControlledByLocalInstance() {
+        LivingEntity user =  this.getUser();
+        if (user != null){
+            Entity ent =  this.getUserData(user).roundabout$getStandPowers().getPilotingStand();
+            if (ent != null && ent.is(this)){
+                return (user instanceof Player $$0 ? $$0.isLocalPlayer() : this.isEffectiveAi());
+            }
+        }
+        return super.isControlledByLocalInstance();
+    }
+
+
+    @Override
+
+    protected float getFlyingSpeed() {
+        return 0.10F;
+    }
+
+    public boolean stuck = false;
+
+
+    @SuppressWarnings("deprecation")
+    public boolean getFullBlock(BlockState bs, BlockPos bp){
+        Block blk = bs.getBlock();
+        return (bs.isSolid() && (blk.isCollisionShapeFullBlock(bs,this.level(),bp) ||
+                (blk instanceof SlabBlock ||
+                        blk instanceof StairBlock)));
+
+    }
+
+    @Override
+    public void travel(Vec3 vec3) {
+        super.travel(vec3);
+        if (this.isControlledByLocalInstance()) {
+            if (this.getUser() instanceof Player PE && this.level().isClientSide()) {
+                C2SPacketUtil.updatePilot(this);
+            }
+        }
+    }
+
+
+    @Override
+    public Vec3 getIdleOffset(LivingEntity standUser) {
+        if (this.getSkin() != DARK_MIRAGE) {
+            int vis = this.getFadeOut();
+            double r = (((double) vis / MaxFade) * ((standUser.getBbWidth() / 2) + 2*(this.getDistanceOut())));
+            if (r < 0.5) {
+                r = 0.5;
+            }
+            double yawfix = standUser.getYRot();
+            yawfix += this.getAnchorPlace() + 125;
+            if (yawfix > 360) {
+                yawfix -= 360;
+            } else if (yawfix < 0) {
+                yawfix += 360;
+            }
+            double ang = (yawfix - 180) * Math.PI;
+
+            double mcap = 0.3;
+            Vec3 xyz = standUser.getDeltaMovement();
+            double yy = xyz.y() * 0.3;
+            if (yy > mcap) {
+                yy = mcap;
+            } else if (yy < -mcap) {
+                yy = -mcap;
+            }
+            if (isSwimming() || isVisuallyCrawling() || isFallFlying()) {
+                yy += 1;
+            }
+
+            Direction dir = ((IGravityEntity)standUser).roundabout$getGravityDirection();
+            Vec3 offset = new Vec3(
+                    (- (-1 * (r * (Math.sin(ang / 180))))),
+                    (getIdleYOffset() - yy+2.1),
+                    (-(r * (Math.cos(ang / 180))))
+            );
+            if (dir != Direction.DOWN){
+                offset = RotationUtil.vecPlayerToWorld(offset,dir);
+            }
+
+            double x1 = standUser.getX() + offset.x;
+            double y1 = standUser.getY() + offset.y;
+            double z1 = standUser.getZ() + offset.z;
+
+            return new Vec3(x1, y1, z1);
+        } else {
+            return super.getIdleOffset(standUser);
+        }
+    }
+
+    @Override
+    public float blackSabbathGrabOffset(){
+        if(this instanceof DarkMirageEntity) {
+            return 1.5f;
+        }
+        return 0.75f;
+    }
+}
+

@@ -1,0 +1,8 @@
+-proc:none
+-Xmaxerrs
+1000000
+-Xmaxwarns
+0
+-d
+/home/claude/.tmp/jout_fabric
+@/home/claude/.tmp/srcs_fabric.txt

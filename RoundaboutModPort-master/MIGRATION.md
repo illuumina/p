@@ -1,0 +1,74 @@
+# Roundabout 1.20.1 → 1.21.1 port
+
+**Status: Phase 0 complete (build + mechanical codemods). Not yet compiled.**
+The port was done in an environment with no network and no Minecraft/Gradle jars, so nothing here has
+been through `javac` against 1.21.1. Everything below was verified only by a JDK 21 *syntax* check
+(`0` parse errors across common/fabric/forge) and by reading diffs. Expect a large first batch of
+compile errors; Phase 1 is working through them.
+
+## Strategy
+
+Get **common + Fabric** compiling and booting first. Forge is excluded in `settings.gradle` until then
+(see "Forge vs NeoForge" below). Fabric is the lower-risk first target: Fabric API is stable, Loom handles
+Mojang mappings, and common is compiled into each loader as source.
+
+## What was changed
+
+All code changes are scripted so they can be re-run on top of newer upstream commits:
+
+```
+port_tools/run_all.sh <repo-root>      # replays 00, 01, 03, 04 on a pristine 1.20.1 tree
+python3 port_tools/02_data_migration.py <repo-root>   # data pack migration (run once; moves folders)
+```
+
+| Script | What it does | Scale |
+|---|---|---|
+| `00_misc_fixes.py` | `import x;;` (rejected by JDK 21); moves Gravity's data definition out of `Entity.<init>` into `defineSynchedData` | 1 + 1 files |
+| `01_resource_location.py` | `new ResourceLocation(a,b)` → `fromNamespaceAndPath`, `(s)` → `parse` (constructors are private in 1.21) | 3,478 calls / 419 files |
+| `02_data_migration.py` | Folder singularisation (`recipes`→`recipe`, `loot_tables`→`loot_table`, `advancements`, `structures`, `tags/blocks→block`, …); recipe/advancement result `item`→`id`; cooking/stonecutting string results → objects; `match_tool` enchantment predicate; `random_chance_with_looting` → `random_chance_with_enchanted_bonus`; `looting_enchant` → `enchanted_count_increase` | 168 JSON files |
+| `03_synched_data.py` | `defineSynchedData()` → `(SynchedEntityData.Builder)`; `entityData.define` → `builder.define`; mixin injectors get the builder param; dead `hasItem` guards removed (see note) | 105 overrides + 17 injectors |
+| `04_render_color.py` | `renderToBuffer`/`ModelPart.render` 4 float colours → 1 ARGB int; adds `util/ColorUtil` | 197 decls + 484 calls |
+
+**Note on `hasItem` guards:** in 1.21 `entityData` is still `null` while `defineSynchedData` runs, so the old
+`if (!entityData.hasItem(X)) define(X)` guards would NPE during entity construction. They were unwrapped. If you
+ever see `Duplicate id value for N` at runtime, two mixins are defining the same accessor.
+
+Build/metadata: Java 21 toolchain/release, Gradle 8.10.2, Loom 1.7, `minecraft_version=1.21.1`, Fabric loader
+0.16.5 / API 0.102.0+1.21.1, `pack_format` 8→34, mixin configs `JAVA_21`, `fabric.mod.json` deps.
+
+### Versions to verify (set from memory, could not be checked offline)
+- `fabric_version=0.102.0+1.21.1`, `fabric_loader_version=0.16.5`: bump to the latest `+1.21.1` if you like.
+- `forge_version=52.0.2` is a **placeholder**; confirm against files.minecraftforge.net before enabling Forge.
+- `fabric-loom 1.7-SNAPSHOT` / Gradle 8.10.2: if Gradle complains, use the pair from the current Fabric 1.21.1 example mod.
+
+## Known remaining work (measured on `common/`)
+
+| Area | Size | Notes |
+|---|---|---|
+| Mixins | 524 classes, 292 vanilla targets, 1,036 `@Inject` | `port_tools/MIXIN_AUDIT.tsv` lists target + injected method names per mixin. `injectors.defaultRequire` is `1`: a missing target is a hard crash. For triage, set it to `0` in the `*.mixins.json` files to boot and read the warnings, then restore it |
+| `ItemStack` NBT | 248 uses / 69 files | Removed in 1.20.5 (data components). Stand discs are stored as items, so this is a **design decision** (`CUSTOM_DATA` vs. dedicated components), not a rename. `getOrCreateTag()` is write-through; `CustomData` is not |
+| `MobEffect` | 617 uses / 142 files | Effects are `Holder<MobEffect>` now (`addEffect`, `hasEffect`, `removeEffect` signatures) |
+| Networking | ~209 uses / 48 files + loader packet code | `CustomPacketPayload` + `StreamCodec` (1.20.5); both loaders' packet classes and the `net.zetalasis.networking` abstraction need reworking |
+| `AttributeModifier` | 70 uses | UUID → `ResourceLocation` id |
+| `BlockEntity` | 50 uses | `saveAdditional/load` gain `HolderLookup.Provider` (`load` → `loadAdditional`) |
+| Items / armor / tiers | ~100 uses | `appendHoverText` takes `Item.TooltipContext`; `ArmorMaterial` and `Tier` reworked |
+| Rendering | `RenderSystem` 304 uses, `Tesselator`/`BufferBuilder` 49, `renderBackground` 19 | `BufferBuilder` is begin/`addVertex`/`setColor`-style now; `Screen.renderBackground` signature changed |
+| Access widener | 7 lines | `RenderType`/`CompositeState` targets must be re-checked against 1.21.1 names |
+| Sodium stub | 1 file | `SodiumChunkBuilderMixin` is an empty `@Pseudo` stub; safe to delete |
+| Forge/NeoForge | 67 files | Excluded for now |
+
+## Suggested order
+
+1. `./gradlew :fabric:compileJava` → send/collect the errors, group by category, fix a category at a time (the
+   table above is the likely order: effects/holders, NBT, networking, rendering, then the long tail).
+2. Boot a dev client with mixin `defaultRequire` temporarily `0`; work down the "failed to apply" warnings.
+3. Data/resources load check (`/reload`, advancements, loot, structures).
+4. Re-enable a loader for Forge: **decide Forge 52.x vs NeoForge 21.1.x** (NeoForge is where most 1.21.1 mods
+   and libraries live; it is a larger rewrite of `forge/`: events, registries, networking, `neoforge.mods.toml`).
+
+## Tooling notes
+
+- `port_tools/javautil.py` is a string/comment/paren-aware helper; the codemods never regex inside literals.
+- The syntax gate used here: compile `common+fabric` and `common+forge` with `javac -proc:none` and filter out
+  symbol errors, so only parse errors remain. It cannot find type errors; that needs the real build.
+- CRLF line endings are preserved in all rewritten files (131 Java files use CRLF).

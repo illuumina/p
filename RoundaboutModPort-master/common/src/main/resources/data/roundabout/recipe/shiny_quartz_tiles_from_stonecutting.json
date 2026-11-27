@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "roundabout:shiny_quartz"
+  },
+  "result": {
+    "id": "roundabout:shiny_quartz_tiles",
+    "count": 1
+  }
+}

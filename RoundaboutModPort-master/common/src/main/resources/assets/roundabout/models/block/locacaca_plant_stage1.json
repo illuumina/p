@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross":"roundabout:block/locacaca_stage1"
+  },
+  "render_type": "cutout"
+}

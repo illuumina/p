@@ -1,0 +1,8 @@
+-proc:none
+-Xmaxerrs
+1000000
+-Xmaxwarns
+0
+-d
+/home/claude/.tmp/jout_forge
+@/home/claude/.tmp/srcs_forge.txt
