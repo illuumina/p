@@ -276,7 +276,7 @@ public class StandArrowItem extends RoundaboutArrowItem {
         }
         ItemStack previous = getRolledDisc($$0);
         if (!previous.isEmpty() && previous.is(item)) {
-            List<Item> pool = primary ? ModItems.STAND_ARROW_POOL : ModItems.STAND_ARROW_SECONDARY_STAND_POOL;
+            List<? extends Item> pool = primary ? ModItems.STAND_ARROW_POOL : ModItems.STAND_ARROW_SECONDARY_STAND_POOL;
             item = pool.get((index + 1) % pool.size());
         }
         ItemStack itemStack = item.getDefaultInstance();

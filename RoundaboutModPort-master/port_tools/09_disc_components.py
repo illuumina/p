@@ -423,7 +423,7 @@ rx(A, r'CompoundTag tag = \$\$0\.getOrCreateTagElement\("StandDisc"\);\n[ \t]*(i
 rx(A, r'if \(tag\.get\("DiscItem"\) != null\) \{.*?(?=        ItemStack itemStack = item\.getDefaultInstance\(\);)',
 '''ItemStack previous = getRolledDisc($$0);
         if (!previous.isEmpty() && previous.is(item)) {
-            List<Item> pool = primary ? ModItems.STAND_ARROW_POOL : ModItems.STAND_ARROW_SECONDARY_STAND_POOL;
+            List<? extends Item> pool = primary ? ModItems.STAND_ARROW_POOL : ModItems.STAND_ARROW_SECONDARY_STAND_POOL;
             item = pool.get((index + 1) % pool.size());
         }
 ''')
