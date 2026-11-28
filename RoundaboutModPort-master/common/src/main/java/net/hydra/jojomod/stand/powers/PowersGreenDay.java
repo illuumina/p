@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.client.resources.PlayerSkin;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IGravityEntity;
@@ -1109,7 +1110,7 @@ public class PowersGreenDay extends NewPunchingStand {
     }
 
     public boolean isWideSkin() {
-        boolean isWide = ((AbstractClientPlayer) this.self).getModelName().equals("default");
+        boolean isWide = ((AbstractClientPlayer) this.self).getSkin().model() == PlayerSkin.Model.WIDE;
 
         IPlayerEntity pl = ((IPlayerEntity) self);
         ItemStack visage = pl.roundabout$getMaskSlot();

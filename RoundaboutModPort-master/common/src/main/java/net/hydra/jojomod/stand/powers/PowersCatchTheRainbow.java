@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.client.resources.PlayerSkin;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -875,7 +876,7 @@ public class PowersCatchTheRainbow extends NewDashPreset {
                 if (isClient()) {
                     if (HasOffHand) {
                         AbstractClientPlayer abstractClientPlayer = (AbstractClientPlayer) this.self;
-                        if ((abstractClientPlayer).getModelName().equals("default")) {
+                        if ((abstractClientPlayer).getSkin().model() == PlayerSkin.Model.WIDE) {
                             tryPowerPacket(POWER_2);
                         } else {
                             tryPowerPacket(OFF_HAND_THROW_SLIM);

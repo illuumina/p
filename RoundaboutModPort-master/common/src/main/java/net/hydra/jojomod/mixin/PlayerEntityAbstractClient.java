@@ -219,7 +219,7 @@ public abstract class PlayerEntityAbstractClient extends Player implements IPlay
             }
         }
         PlayerInfo $$0 = this.getPlayerInfo();
-        return $$0 == null ? DefaultPlayerSkin.getDefaultSkin(this.getUUID()) : $$0.getSkinLocation();
+        return $$0 == null ? DefaultPlayerSkin.get(this.getUUID()).texture() : $$0.getSkin().texture();
     }
 
     public PlayerEntityAbstractClient(Level $$0, BlockPos $$1, float $$2, GameProfile $$3) {

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.util;
 
+import net.minecraft.client.resources.PlayerSkin;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import net.hydra.jojomod.client.models.HandRenderer;
@@ -23,19 +24,19 @@ public class SkinUtil {
 
     static public SkinData getSkin(GameProfile profile) {
 
-        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultSkin(), false);
+        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultTexture(), false);
         UUID id = profile.getId();
         SkinData current = skins.computeIfAbsent(id, ignored -> new SkinData(
-                DefaultPlayerSkin.getDefaultSkin(id), "slim".equals(DefaultPlayerSkin.getSkinModelName(id))));
+                DefaultPlayerSkin.get(id).texture(), DefaultPlayerSkin.get(id).model() == PlayerSkin.Model.SLIM));
         if (requestedSkins.add(id)) {
-            Minecraft.getInstance().getSkinManager().registerSkins(profile, (type, location, texture) -> {
-                if (type == MinecraftProfileTexture.Type.SKIN) {
-                    skins.put(id, new SkinData(location, "slim".equals(texture.getMetadata("model"))));
-                }
-            }, false);
+            Minecraft.getInstance().getSkinManager().getOrLoad(profile).thenAccept(loaded ->
+                    loaded.ifPresent(skin -> skins.put(id, new SkinData(skin.texture(), skin.model() == PlayerSkin.Model.SLIM))));
         }
         return current;
     }
 
-
+    /** GameProfile#isComplete was removed from authlib. */
+    public static boolean isComplete(GameProfile profile) {
+        return profile != null && profile.getId() != null && profile.getName() != null && !profile.getName().isBlank();
+    }
 }

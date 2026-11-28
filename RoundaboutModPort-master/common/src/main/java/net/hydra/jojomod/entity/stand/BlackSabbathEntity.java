@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.stand;
 
+import net.minecraft.client.resources.PlayerSkin;
 import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.util.ItemDamage;
@@ -1839,7 +1840,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
     }
 
     public boolean isWideSkin(Player p) {
-        return ((AbstractClientPlayer) p).getModelName().equals("default");
+        return ((AbstractClientPlayer) p).getSkin().model() == PlayerSkin.Model.WIDE;
     }
 
     public boolean isStuck = false;

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.models.substand.renderers;
 
+import net.minecraft.client.resources.PlayerSkin;
 import net.hydra.jojomod.item.component.VisageModifications;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import com.mojang.authlib.GameProfile;
@@ -156,7 +157,7 @@ public class CloneRenderer<T extends CloneEntity> extends LivingEntityRenderer<T
 
         Optional<UUID> uuid = entity.getPlayerUUID();
         if (uuid.isEmpty()) {
-            return DefaultPlayerSkin.getDefaultSkin();
+            return DefaultPlayerSkin.getDefaultTexture();
         }
 
         Minecraft mc = Minecraft.getInstance();
@@ -172,7 +173,7 @@ public class CloneRenderer<T extends CloneEntity> extends LivingEntityRenderer<T
             return loc;
         }
 
-        return DefaultPlayerSkin.getDefaultSkin(uuid.get());
+        return DefaultPlayerSkin.get(uuid.get()).texture();
     }
 
 
@@ -185,7 +186,7 @@ public class CloneRenderer<T extends CloneEntity> extends LivingEntityRenderer<T
         if (uuid == null){
             return slim;
         }
-        if (DefaultPlayerSkin.getDefaultSkin(uuid).getPath().contains("wide")){
+        if (DefaultPlayerSkin.get(uuid).model() == PlayerSkin.Model.WIDE){
             return bulk;
         } else {
             return slim;
@@ -499,16 +500,13 @@ public class CloneRenderer<T extends CloneEntity> extends LivingEntityRenderer<T
     }
     private SkinData getSkin(CloneEntity entity) {
         GameProfile profile = entity.getDisguiseProfile();
-        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultSkin(), false);
+        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultTexture(), false);
         UUID id = profile.getId();
         SkinData current = skins.computeIfAbsent(id, ignored -> new SkinData(
-                DefaultPlayerSkin.getDefaultSkin(id), "slim".equals(DefaultPlayerSkin.getSkinModelName(id))));
+                DefaultPlayerSkin.get(id).texture(), DefaultPlayerSkin.get(id).model() == PlayerSkin.Model.SLIM));
         if (requestedSkins.add(id)) {
-            Minecraft.getInstance().getSkinManager().registerSkins(profile, (type, location, texture) -> {
-                if (type == MinecraftProfileTexture.Type.SKIN) {
-                    skins.put(id, new SkinData(location, "slim".equals(texture.getMetadata("model"))));
-                }
-            }, false);
+            Minecraft.getInstance().getSkinManager().getOrLoad(profile).thenAccept(loaded ->
+                    loaded.ifPresent(skin -> skins.put(id, new SkinData(skin.texture(), skin.model() == PlayerSkin.Model.SLIM))));
         }
         return current;
     }
