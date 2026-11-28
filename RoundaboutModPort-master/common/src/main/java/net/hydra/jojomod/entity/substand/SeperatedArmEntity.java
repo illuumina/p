@@ -1,5 +1,7 @@
 package net.hydra.jojomod.entity.substand;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.Fireworks;
 import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.block.RoundaboutDoor;
@@ -128,10 +130,10 @@ public class SeperatedArmEntity extends StandEntity {
         if(this.getMainHandItem().getItem() instanceof FireworkRocketItem FRE){
 
             level().playSound(null, this.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0F, 1.0F);
+            Fireworks fireworks = getMainHandItem().get(DataComponents.FIREWORKS);
             this.getMainHandItem().setCount(this.getMainHandItem().getCount() - 1);
-            CompoundTag fireworks = getMainHandItem().getTag().getCompound("Fireworks");
-            if(fireworks.contains("Flight")){
-                FireworkLaunchTicks = (fireworks.getByte("Flight")) * 20;
+            if(fireworks != null){
+                FireworkLaunchTicks = fireworks.flightDuration() * 20;
             }
             this.setDeltaMovement((this.getLookAngle().multiply(1.5,1.5,1.5)).add(0,0,0));
         }else{
@@ -158,10 +160,10 @@ public class SeperatedArmEntity extends StandEntity {
         if(this.getMainHandItem().getItem() instanceof FireworkRocketItem FRE){
 
             level().playSound(null, this.blockPosition(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.0F, 1.0F);
+            Fireworks fireworks = getMainHandItem().get(DataComponents.FIREWORKS);
             this.getMainHandItem().setCount(this.getMainHandItem().getCount() - 1);
-            CompoundTag fireworks = getMainHandItem().getTag().getCompound("Fireworks");
-            if(fireworks.contains("Flight")){
-                FireworkLaunchTicks = (fireworks.getByte("Flight")) * 20;
+            if(fireworks != null){
+                FireworkLaunchTicks = fireworks.flightDuration() * 20;
             }
             this.setDeltaMovement((this.getLookAngle().multiply(2,2,2)).add(0,0,0));
         }else{

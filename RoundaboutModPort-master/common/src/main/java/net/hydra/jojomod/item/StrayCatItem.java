@@ -1,5 +1,8 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.hydra.jojomod.access.IGravityEntity;
 import net.hydra.jojomod.entity.ModEntities;
 import net.hydra.jojomod.entity.mobs.StrayCatEntity;
@@ -56,7 +59,7 @@ public class StrayCatItem extends Item {
     private static final int LIFE_SPAN = 180;
 
     static public void saveStrayCatEntityInfo(ItemStack stack, StrayCatEntity stray) {
-        CompoundTag tag = stack.getOrCreateTag();
+        CompoundTag tag = ModDataComponents.copyData(stack, ModDataComponents.STRAY_CAT);
         //tag.putString(NAME_TAG, stray.get);
 
         getCompoundTagSave(tag, stray);
@@ -68,10 +71,10 @@ public class StrayCatItem extends Item {
         tag.putFloat(HEALTH_TAG, stray.getHealth());
         */
         if (stray.hasCustomName()) {
-            stack.setHoverName(stray.getCustomName());
+            stack.set(DataComponents.CUSTOM_NAME, stray.getCustomName());
         }
 
-        stack.setTag(tag);
+        CustomData.set(ModDataComponents.STRAY_CAT, stack, tag);
     }
 
     static public void getCompoundTagSave(CompoundTag tag, StrayCatEntity stray) {
@@ -82,7 +85,7 @@ public class StrayCatItem extends Item {
         }
         tag.putFloat(HEALTH_TAG, stray.getHealth());
         if (stray.getCustomName() != null) {
-            tag.putString(CUSTOM_NAME, Component.Serializer.toJson(stray.getCustomName()));
+            tag.putString(CUSTOM_NAME, Component.Serializer.toJson(stray.getCustomName(), stray.registryAccess()));
         }
 
         /*CompoundTag entityData = new CompoundTag();
@@ -93,8 +96,8 @@ public class StrayCatItem extends Item {
 
     static public void getCompoundTagSave(CompoundTag tag, ItemStack stray) {
 
-        if (stray.hasTag()) {
-            CompoundTag itag = stray.getTag();
+        {
+            CompoundTag itag = ModDataComponents.copyData(stray, ModDataComponents.STRAY_CAT);
             if (itag.contains(OWNER_UUID_TAG)) {
                 tag.putUUID(OWNER_UUID_TAG, itag.getUUID(OWNER_UUID_TAG));
             }
@@ -113,9 +116,9 @@ public class StrayCatItem extends Item {
 
 
     static public boolean validateStrayCatOwner(ItemStack stack, LivingEntity attempt) {
-        if (stack.getItem() instanceof StrayCatItem && stack.hasTag() && attempt != null) {
-            CompoundTag tag = stack.getTag();
-            if (tag != null && tag.contains(OWNER_UUID_TAG)) {
+        if (stack.getItem() instanceof StrayCatItem && attempt != null) {
+            CompoundTag tag = ModDataComponents.copyData(stack, ModDataComponents.STRAY_CAT);
+            if (tag.contains(OWNER_UUID_TAG)) {
                 UUID uuid = tag.getUUID(OWNER_UUID_TAG);
                 return uuid.equals(attempt.getUUID());
             }
@@ -189,7 +192,7 @@ public class StrayCatItem extends Item {
             StrayCatEntity stray = ModEntities.STRAY_CAT.create(level);
             if (stray != null) {
                 ItemStack item = context.getItemInHand();
-                CompoundTag tag = item.getOrCreateTag();
+                CompoundTag tag = ModDataComponents.copyData(item, ModDataComponents.STRAY_CAT);
 
                 /*if (tag.contains(NEW_DATA_SAVE)) {
                     stray.readAdditionalSaveData(tag.getCompound(NEW_DATA_SAVE));
@@ -203,7 +206,7 @@ public class StrayCatItem extends Item {
                     stray.setHealth(tag.getFloat(HEALTH_TAG));
                 }
                 stray.setBreed(breed);
-                if (item.hasCustomHoverName()) {
+                if (item.has(DataComponents.CUSTOM_NAME)) {
                     stray.setCustomName(item.getHoverName());
                 }
                 stray.setPotted(true);
@@ -235,7 +238,6 @@ public class StrayCatItem extends Item {
 
 
     public float getCurrentPredicateValue(Level level, ItemStack stack, LivingEntity user) {
-        CompoundTag tag = stack.getOrCreateTag();
         float value = 0.0f;
 
         if (level != null) {

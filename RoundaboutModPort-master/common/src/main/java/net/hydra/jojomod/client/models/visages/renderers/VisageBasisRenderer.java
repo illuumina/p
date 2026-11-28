@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.models.visages.renderers;
 
+import net.hydra.jojomod.item.component.VisageModifications;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.hydra.jojomod.Roundabout;
@@ -117,8 +118,8 @@ public class VisageBasisRenderer extends LivingEntityRenderer<JojoNPC, PlayerMod
         if (visage != null && !visage.isEmpty()) {
             if (visage.getItem() instanceof MaskItem MI) {
                 if (MI instanceof ModificationMaskItem MD){
-                    int height = visage.getOrCreateTagElement("modifications").getInt("height");
-                    int width = visage.getOrCreateTagElement("modifications").getInt("width");
+                    int height = VisageModifications.of(visage).height();
+                    int width = VisageModifications.of(visage).width();
                     $$1.scale(0.798F + (((float) width)*0.001F), 0.7F+(((float) height)*0.001F), 0.798F+(((float) width)*0.001F));
                 } else {
                     VisageData vd = MI.visageData.generateVisageData($$0);

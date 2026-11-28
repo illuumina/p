@@ -1,5 +1,9 @@
 package net.hydra.jojomod.entity.goals;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.Fireworks;
+import net.minecraft.world.item.component.FireworkExplosion;
+import it.unimi.dsi.fastutil.ints.IntList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.entity.visages.JojoNPC;
@@ -62,24 +66,8 @@ public class JojoNPCCelebrateVillagersSurvivedRaid extends Behavior<JojoNPC> {
 
     private ItemStack getFirework(DyeColor $$0, int $$1) {
         ItemStack $$2 = new ItemStack(Items.FIREWORK_ROCKET, 1);
-        ItemStack $$3 = new ItemStack(Items.FIREWORK_STAR);
-        CompoundTag $$4 = $$3.getOrCreateTagElement("Explosion");
-        List<Integer> $$5 = Lists.newArrayList();
-        $$5.add($$0.getFireworkColor());
-        $$4.putIntArray("Colors", $$5);
-        $$4.putByte("Type", (byte) FireworkRocketItem.Shape.BURST.getId());
-        CompoundTag $$6 = $$2.getOrCreateTagElement("Fireworks");
-        ListTag $$7 = new ListTag();
-        CompoundTag $$8 = $$3.getTagElement("Explosion");
-        if ($$8 != null) {
-            $$7.add($$8);
-        }
-
-        $$6.putByte("Flight", (byte)$$1);
-        if (!$$7.isEmpty()) {
-            $$6.put("Explosions", $$7);
-        }
-
+        $$2.set(DataComponents.FIREWORKS, new Fireworks($$1, List.of(new FireworkExplosion(
+                FireworkExplosion.Shape.BURST, IntList.of($$0.getFireworkColor()), IntList.of(), false, false))));
         return $$2;
     }
 }

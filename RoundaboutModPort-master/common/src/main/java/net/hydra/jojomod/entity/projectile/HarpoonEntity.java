@@ -342,7 +342,7 @@ public class HarpoonEntity extends AbstractArrow {
         public void readAdditionalSaveData(CompoundTag $$0) {
             super.readAdditionalSaveData($$0);
             if ($$0.contains("Harpoon", 10)) {
-                this.harpoonItem = ItemStack.of($$0.getCompound("Harpoon"));
+                this.harpoonItem = ItemStack.parseOptional(this.registryAccess(), $$0.getCompound("Harpoon"));
             }
 
             this.dealtDamage = $$0.getBoolean("DealtDamage");
@@ -353,7 +353,7 @@ public class HarpoonEntity extends AbstractArrow {
         public void addAdditionalSaveData(CompoundTag $$0) {
             super.addAdditionalSaveData($$0);
             if (!this.harpoonItem.isEmpty()) {
-                $$0.put("Harpoon", this.harpoonItem.save(new CompoundTag()));
+                $$0.put("Harpoon", this.harpoonItem.saveOptional(this.registryAccess()));
             }
             $$0.putBoolean("DealtDamage", this.dealtDamage);
         }

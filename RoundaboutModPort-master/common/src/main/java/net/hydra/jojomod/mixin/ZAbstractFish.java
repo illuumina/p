@@ -1,5 +1,7 @@
 package net.hydra.jojomod.mixin;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.hydra.jojomod.access.IEntityAndData;
 import net.hydra.jojomod.access.IMob;
 import net.hydra.jojomod.event.powers.StandUser;
@@ -20,10 +22,11 @@ public abstract class ZAbstractFish extends WaterAnimal {
 
     @Inject(method = "saveToBucketTag(Lnet/minecraft/world/item/ItemStack;)V", at = @At(value = "TAIL"))
     protected void roundabout$saveToBucketTag(ItemStack $$0, CallbackInfo ci) {
-        CompoundTag $$1 = $$0.getOrCreateTag();
+        CustomData.update(DataComponents.BUCKET_ENTITY_DATA, $$0, $$1 -> {
         MainUtil.saveEntityData($$1,((IEntityAndData) this));
         MainUtil.saveLivingData($$1,((StandUser) this),this);
         MainUtil.saveMobData($$1,((IMob) this));
+        });
     }
     @Inject(method = "loadFromBucketTag(Lnet/minecraft/nbt/CompoundTag;)V", at = @At(value = "TAIL"))
     protected void roundabout$loadFromBucketTag(CompoundTag $$0, CallbackInfo ci) {

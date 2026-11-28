@@ -1,5 +1,7 @@
 package net.hydra.jojomod.block.handBlock;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.core.HolderLookup;
 import com.google.common.collect.Iterables;
 import com.mojang.authlib.GameProfile;
@@ -136,15 +138,7 @@ public class HandBlockEntity extends BlockEntity {
         if (storedStack == null) {
             return null;
         }
-        if (storedStack.hasTag()) {
-            CompoundTag tag = storedStack.getTag();
-
-            if (tag != null && tag.contains("HandProfile")) {
-                return NbtUtils.readGameProfile(tag.getCompound("HandProfile"));
-            }
-
-            setChanged();
-        }
-        return null;
+        ResolvableProfile profile = storedStack.get(DataComponents.PROFILE);
+        return profile == null ? null : profile.gameProfile();
     }
 }

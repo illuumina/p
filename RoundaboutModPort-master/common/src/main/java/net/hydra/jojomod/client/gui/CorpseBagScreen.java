@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.gui;
 
+import net.hydra.jojomod.item.BodyBagItem;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -89,13 +90,12 @@ public class CorpseBagScreen extends Screen {
         zHeld = true;
         Player pl = Minecraft.getInstance().player;
         if (stack != null && !stack.isEmpty()){
-            CompoundTag $$1 = stack.getOrCreateTagElement("bodies");
-            zombies = $$1.getInt("zombie");
-            skeletons = $$1.getInt("skeleton");
-            spiders = $$1.getInt("spider");
-            villagers = $$1.getInt("villager");
-            creepers = $$1.getInt("creeper");
-            phantoms = $$1.getInt("phantom");
+            zombies = BodyBagItem.getCorpses(stack, "zombie");
+            skeletons = BodyBagItem.getCorpses(stack, "skeleton");
+            spiders = BodyBagItem.getCorpses(stack, "spider");
+            villagers = BodyBagItem.getCorpses(stack, "villager");
+            creepers = BodyBagItem.getCorpses(stack, "creeper");
+            phantoms = BodyBagItem.getCorpses(stack, "phantom");
         } else {
             zombies = 0;
             skeletons = 0;

@@ -253,13 +253,13 @@ public class StandArrowEntity extends AbstractArrow {
     @Override
     public void addAdditionalSaveData(CompoundTag $$0){
         CompoundTag compoundtag = new CompoundTag();
-        $$0.put("standArrow",this.getPickupItem().save(compoundtag));
+        $$0.put("standArrow",this.getPickupItem().saveOptional(this.registryAccess()));
         super.addAdditionalSaveData($$0);
     }
     @Override
     public void readAdditionalSaveData(CompoundTag $$0){
         CompoundTag compoundtag = $$0.getCompound("standArrow");
-        ItemStack itemstack = ItemStack.of(compoundtag);
+        ItemStack itemstack = ItemStack.parseOptional(this.registryAccess(), compoundtag);
         this.setArrow(itemstack);
         super.readAdditionalSaveData($$0);
     }

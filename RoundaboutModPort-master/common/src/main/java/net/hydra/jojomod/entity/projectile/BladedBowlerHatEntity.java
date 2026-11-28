@@ -408,7 +408,7 @@ public class BladedBowlerHatEntity extends AbstractArrow {
         public void readAdditionalSaveData(CompoundTag $$0) {
             super.readAdditionalSaveData($$0);
             if ($$0.contains("BladedBowlerHat", 10)) {
-                this.bowlerHatItem = ItemStack.of($$0.getCompound("BladedBowlerHat"));
+                this.bowlerHatItem = ItemStack.parseOptional(this.registryAccess(), $$0.getCompound("BladedBowlerHat"));
             }
 
             this.dealtDamage = $$0.getBoolean("DealtDamage");
@@ -419,7 +419,7 @@ public class BladedBowlerHatEntity extends AbstractArrow {
         public void addAdditionalSaveData(CompoundTag $$0) {
             super.addAdditionalSaveData($$0);
             if (!this.bowlerHatItem.isEmpty()) {
-                $$0.put("BladedBowlerHat", this.bowlerHatItem.save(new CompoundTag()));
+                $$0.put("BladedBowlerHat", this.bowlerHatItem.saveOptional(this.registryAccess()));
             }
             $$0.putBoolean("DealtDamage", this.dealtDamage);
         }

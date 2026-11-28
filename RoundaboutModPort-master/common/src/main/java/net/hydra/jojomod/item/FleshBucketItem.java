@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.hydra.jojomod.entity.projectile.FleshPileEntity;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.PowersRatt;
@@ -19,18 +20,17 @@ import net.minecraft.world.level.Level;
 public class FleshBucketItem extends Item {
     public static final float SHOOT_POWER = 0.6F;
     public static final int BASE_CAPACITY = 16;
-    public static final String FLESH_MISSING_TAG = "flesh_missing";
 
     public FleshBucketItem(Properties $$0) {
         super($$0);
     }
 
     public static int getFleshMissing(ItemStack stack) {
-        return stack.getOrCreateTag().getInt(FLESH_MISSING_TAG);
+        return stack.getOrDefault(ModDataComponents.FLESH_MISSING, 0);
     }
 
     public static void setFleshMissing(ItemStack stack, int count) {
-        stack.getOrCreateTag().putInt(FLESH_MISSING_TAG, count);
+        stack.set(ModDataComponents.FLESH_MISSING, count);
     }
 
     @Override
@@ -45,14 +45,7 @@ public class FleshBucketItem extends Item {
         return Mth.hsvToRgb($$1 / 3f, 1f, 1f);
     }
 
-    @Override
-    public void verifyTagAfterLoad(CompoundTag $$0) {
-        super.verifyTagAfterLoad($$0);
-        if ($$0.contains("Damage") && !$$0.contains(FLESH_MISSING_TAG)) {
-            $$0.putInt(FLESH_MISSING_TAG, $$0.getInt("Damage"));
-            $$0.remove("Damage");
-        }
-    }
+
 
     @Override
     public int getBarWidth(ItemStack $$0) {

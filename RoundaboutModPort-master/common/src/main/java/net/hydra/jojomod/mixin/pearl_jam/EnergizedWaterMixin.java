@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.pearl_jam;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 import com.mojang.datafixers.util.Pair;
@@ -44,8 +45,8 @@ import java.util.concurrent.ThreadLocalRandom;
 public class EnergizedWaterMixin {
     @Inject(method = "appendHoverText", at = @At(value = "HEAD"), cancellable = true)
     public void appendWaterLore(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3, CallbackInfo ci) {
-        if ($$0.hasTag()) {
-            if ($$0.getTag().contains("pearljamfood")) {
+        if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)) {
+            if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)) {
                 if (MainUtil.foodCuresThat.containsKey($$0.getItem()) || MainUtil.foodAddsThat.containsKey($$0.getItem()) || MainUtil.specialFoodRemoves.containsKey($$0.getItem())) {
                     if (MainUtil.foodCuresThat.containsKey($$0.getItem())) {
                         List<Holder<MobEffect>> effects = MainUtil.foodCuresThat.get($$0.getItem());
@@ -75,8 +76,8 @@ public class EnergizedWaterMixin {
     }
     @Inject(method = "finishUsingItem", at = @At("HEAD"))
     public void energizedWaterEffect(ItemStack $$0, Level $$1, LivingEntity $$2, CallbackInfoReturnable<ItemStack> cir){
-        if ($$0.hasTag()) {
-            if ($$0.getOrCreateTag().contains("pearljamfood")) {
+        if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)) {
+            if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)) {
                 Random random = new Random();
                 Pair<ParticleOptions, String> pair;
                 if (MainUtil.foodParticles.containsKey($$0.getItem())) {

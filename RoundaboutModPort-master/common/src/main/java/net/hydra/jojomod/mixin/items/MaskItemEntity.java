@@ -61,7 +61,7 @@ public abstract class MaskItemEntity extends Entity {
     public void rdbt$transformMask(){
         ItemStack stack = getItem();
         ItemStack stack2 = ModBlocks.EQUIPPABLE_STONE_MASK_BLOCK.asItem().getDefaultInstance();
-        stack2.setTag(stack.getTag());
+        stack2.applyComponents(stack.getComponentsPatch());
         ItemEntity $$4 = new ItemEntity(this.level(), this.getX(),
                 this.getY(), this.getZ(),
                 stack2);

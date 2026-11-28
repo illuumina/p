@@ -1,5 +1,7 @@
 package net.hydra.jojomod.block;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.hydra.jojomod.access.CancelDataDrivenDropLimits;
 import net.hydra.jojomod.item.ModItems;
 import net.minecraft.core.BlockPos;
@@ -129,6 +131,17 @@ public class StreetSignBlock extends HorizontalDirectionalBlock implements Cance
         $$0.add(FACING, PART, DAMAGED);
     }
 
+    /** The damage stage a sign item will be placed with. */
+    public static int getItemDamage(ItemStack stack) {
+        Integer damage = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).get(DAMAGED);
+        return damage == null ? 0 : damage;
+    }
+
+    public static void setItemDamage(ItemStack stack, int damage) {
+        stack.update(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY,
+                properties -> properties.with(DAMAGED, damage));
+    }
+
     public ItemStack referenceItem = ItemStack.EMPTY;
     public List<ItemStack> dropGen(BlockState state, ServerLevel sl, BlockPos bpos, @Nullable BlockEntity be){
 
@@ -136,7 +149,7 @@ public class StreetSignBlock extends HorizontalDirectionalBlock implements Cance
             if (state.getValue(PART) == StreetSignPart.BOTTOM){
                 List<ItemStack> drops = new ArrayList<>();
                 ItemStack stack = referenceItem.copy();
-                stack.getOrCreateTagElement("BlockStateTag").putInt("damaged",state.getValue(DAMAGED));
+                setItemDamage(stack, state.getValue(DAMAGED));
                 drops.add(stack);
                 return drops;
             }

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.event.powers.visagedata;
 
+import net.hydra.jojomod.item.component.VisageModifications;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.entity.ModEntities;
@@ -23,7 +24,7 @@ public class ModificationVisage extends NonCharacterVisage {
         if (self instanceof Player pl) {
             ItemStack stack = ((IPlayerEntity) pl).roundabout$getMaskSlot();
             if (stack != null && !stack.isEmpty() && stack.getItem() instanceof ModificationMaskItem) {
-                    return stack.getOrCreateTagElement("modifications").getInt("chest") == 2;
+                    return VisageModifications.of(stack).chest() == 2;
             }
         } else if (self instanceof PlayerModifiedNPC jn){
             return jn.chestType == 2;
@@ -34,7 +35,7 @@ public class ModificationVisage extends NonCharacterVisage {
         if (self instanceof Player pl) {
             ItemStack stack = ((IPlayerEntity) pl).roundabout$getMaskSlot();
             if (stack != null && !stack.isEmpty() && stack.getItem() instanceof ModificationMaskItem) {
-                return stack.getOrCreateTagElement("modifications").getInt("chest") == 1;
+                return VisageModifications.of(stack).chest() == 1;
             }
         } else if (self instanceof PlayerModifiedNPC jn){
             return jn.chestType == 1;
@@ -45,7 +46,7 @@ public class ModificationVisage extends NonCharacterVisage {
         if (self instanceof Player pl) {
             ItemStack stack = ((IPlayerEntity) pl).roundabout$getMaskSlot();
             if (stack != null && !stack.isEmpty() && stack.getItem() instanceof ModificationMaskItem) {
-                return stack.getOrCreateTagElement("modifications").getInt("chest") == 3;
+                return VisageModifications.of(stack).chest() == 3;
             }
         } else if (self instanceof PlayerModifiedNPC jn){
             return jn.chestType == 3;
@@ -57,7 +58,7 @@ public class ModificationVisage extends NonCharacterVisage {
      *     public boolean rendersPlayerBreastPart() {
      *         if (self instanceof Player pl) {
      *             return ((IPlayerEntity)pl).roundabout$getModChest() == 2;
-     *             //                //return stack.getOrCreateTagElement("modifications").getInt("chest") == 2;
+     *             //                //return VisageModifications.of(stack).chest() == 2;
      *         }
      *         return false;
      *     }

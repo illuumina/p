@@ -1,5 +1,7 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ResolvableProfile;
 import com.mojang.authlib.GameProfile;
 
 import net.hydra.jojomod.block.handBlock.HandBlockEntity;
@@ -45,34 +47,14 @@ public class HandBlockItem extends BlockItem {
     }
 
     public Component getName(ItemStack p_42977_) {
-        if (p_42977_.is(ModItems.HAND) && p_42977_.hasTag()) {
-            String s = null;
-            CompoundTag compoundtag = p_42977_.getTag();
-            if (compoundtag.contains("HandOwner", 8)) {
-                s = compoundtag.getString("HandOwner");
-            } else if (compoundtag.contains("HandOwner", 10)) {
-                CompoundTag compoundtag1 = compoundtag.getCompound("HandOwner");
-                if (compoundtag1.contains("Name", 8)) {
-                    s = compoundtag1.getString("Name");
-                }
-            }
-
-            if (s != null) {
-                return Component.translatable(this.getDescriptionId() + ".named", new Object[]{s});
-            }
+        ResolvableProfile owner = p_42977_.get(DataComponents.PROFILE);
+        if (p_42977_.is(ModItems.HAND) && owner != null && owner.name().isPresent()) {
+            return Component.translatable(this.getDescriptionId() + ".named", owner.name().get());
         }
 
         return super.getName(p_42977_);
     }
 
-    public void verifyTagAfterLoad(CompoundTag p_151179_) {
-        super.verifyTagAfterLoad(p_151179_);
-        if (p_151179_.contains("HandOwner", 8) && !Util.isBlank(p_151179_.getString("HandOwner"))) {
-            GameProfile gameprofile = new GameProfile((UUID)null, p_151179_.getString("HandOwner"));
-            SkullBlockEntity.updateGameprofile(gameprofile, (p_151177_) -> {
-                p_151179_.put("HandOwner", NbtUtils.writeGameProfile(new CompoundTag(), p_151177_));
-            });
-        }
-    }
+
 
 }

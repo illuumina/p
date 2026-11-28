@@ -1,5 +1,8 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import java.util.HashMap;
+import java.util.Map;
 import net.hydra.jojomod.client.ClientUtil;
 import net.hydra.jojomod.entity.corpses.FallenMob;
 import net.hydra.jojomod.entity.corpses.FallenZombie;
@@ -33,16 +36,26 @@ public class BodyBagItem extends Item {
                 return true;
             }
             int bodyCount;
-            CompoundTag $$1 = stack.getOrCreateTagElement("bodies");
             String str = fm.getData();
-            bodyCount = $$1.getInt(str);
+            bodyCount = getCorpses(stack, str);
             bodyCount++;
             if (bodyCount <= bodyLimit){
-                $$1.putInt(str,bodyCount);
+                setCorpses(stack, str, bodyCount);
                 return true;
             }
         }
         return false;
+    }
+
+    public static int getCorpses(ItemStack stack, String corpse) {
+        return stack.getOrDefault(ModDataComponents.BODY_BAG_CORPSES, Map.<String, Integer>of()).getOrDefault(corpse, 0);
+    }
+
+    public static void setCorpses(ItemStack stack, String corpse, int count) {
+        Map<String, Integer> corpses =
+                new HashMap<>(stack.getOrDefault(ModDataComponents.BODY_BAG_CORPSES, Map.<String, Integer>of()));
+        corpses.put(corpse, count);
+        stack.set(ModDataComponents.BODY_BAG_CORPSES, Map.copyOf(corpses));
     }
 
 }

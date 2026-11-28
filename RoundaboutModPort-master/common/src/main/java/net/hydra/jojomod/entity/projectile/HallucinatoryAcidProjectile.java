@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.hydra.jojomod.block.HallucinatoryAcidBlock;
 import net.hydra.jojomod.block.HallucinatoryAcidBlockEntity;
 import net.hydra.jojomod.block.HallucinatoryAcidWallBlock;
@@ -31,7 +32,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.UUID;
 
 public final class HallucinatoryAcidProjectile extends ThrowableItemProjectile {
-    public static final String SKIN_TAG = "WhitesnakeAcidSkin";
     private int puddleAmount = 8;
     public boolean acidTossAlwaysExpires;
 
@@ -55,13 +55,14 @@ public final class HallucinatoryAcidProjectile extends ThrowableItemProjectile {
     }
 
     public static int itemSkin(ItemStack stack) {
-        return stack.hasTag() ? Mth.clamp(stack.getTag().getInt(SKIN_TAG),
+        Integer skin = stack.get(ModDataComponents.ACID_SKIN);
+        return skin != null ? Mth.clamp(skin,
                 WhitesnakeEntity.ANIME_SKIN, WhitesnakeEntity.FLESHSNAKE_SKIN) : WhitesnakeEntity.ANIME_SKIN;
     }
 
     private static ItemStack createSkinItem(int skin) {
         ItemStack stack = new ItemStack(ModItems.HALLUCINATORY_ACID_HEIGHT_1);
-        stack.getOrCreateTag().putInt(SKIN_TAG, Mth.clamp(skin,
+        stack.set(ModDataComponents.ACID_SKIN, Mth.clamp(skin,
                 WhitesnakeEntity.ANIME_SKIN, WhitesnakeEntity.FLESHSNAKE_SKIN));
         return stack;
     }

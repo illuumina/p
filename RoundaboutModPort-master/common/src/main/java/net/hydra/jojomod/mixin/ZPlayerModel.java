@@ -1,5 +1,7 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.hydra.jojomod.item.component.VisageModifications;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -750,9 +752,8 @@ public abstract class ZPlayerModel<T extends LivingEntity> extends HumanoidModel
             if (visage != null && !visage.isEmpty()) {
                 if (visage.getItem() instanceof MaskItem MI) {
                     if (MI instanceof ModificationMaskItem MD){
-                        CompoundTag tag = visage.getOrCreateTagElement("modifications");
-                        if (tag != null && tag.contains("head")) {
-                            int faceSize = tag.getInt("head");
+                        if (visage.has(ModDataComponents.VISAGE_MODIFICATIONS)) {
+                            int faceSize = VisageModifications.of(visage).head();
                             float yeah = (float) (0.73F + (faceSize * 0.002));
                             head.xScale *= yeah;
                             head.yScale *= yeah;
@@ -794,9 +795,8 @@ public abstract class ZPlayerModel<T extends LivingEntity> extends HumanoidModel
             if (visage != null && !visage.isEmpty()) {
                 if (visage.getItem() instanceof MaskItem MI) {
                     if (MI instanceof ModificationMaskItem MD){
-                        CompoundTag tag = visage.getOrCreateTagElement("modifications");
-                        if (tag != null && tag.contains("head")) {
-                            int faceSize = tag.getInt("head");
+                        if (visage.has(ModDataComponents.VISAGE_MODIFICATIONS)) {
+                            int faceSize = VisageModifications.of(visage).head();
                             float yeah = (float) (0.73F + (faceSize * 0.002));
                             head.xScale *= yeah;
                             head.yScale *= yeah;

@@ -1,5 +1,7 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import java.util.UUID;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IFatePlayer;
 import net.hydra.jojomod.access.IPlayerEntity;
@@ -36,20 +38,18 @@ public class FancyLighterItem extends BlockItem {
         super($$0, $$1);
     }
 
-    private static final String IS_LIT_TAG = "IsLighterLit";
 
     private boolean getIsLit(ItemStack stack) {
-        return stack.getOrCreateTag().getBoolean(IS_LIT_TAG);
+        return stack.getOrDefault(ModDataComponents.LIGHTER_SHUT, false);
     }
 
     public void setIsNotLit(ItemStack stack, boolean value) {
-        stack.getOrCreateTag().putBoolean(IS_LIT_TAG, value);
+        stack.set(ModDataComponents.LIGHTER_SHUT, value);
     }
 
     public static ItemStack stuff(ItemStack $$0, Player p){
-        if(!$$0.hasTag()){
-            CompoundTag tag = $$0.getOrCreateTag();
-            tag.putUUID("StuffOther", p.getUUID());
+        if(!$$0.has(ModDataComponents.LIGHTER_OWNER)){
+            $$0.set(ModDataComponents.LIGHTER_OWNER, p.getUUID());
         }
 
         return $$0;
@@ -111,15 +111,12 @@ public class FancyLighterItem extends BlockItem {
     }
 
     private void blackSabbathGetsMad(Level lv, Player $$0, ItemStack $$1){
-        CompoundTag tag = $$1.getTag();
+        UUID lighterOwner = $$1.get(ModDataComponents.LIGHTER_OWNER);
             if(lv instanceof ServerLevel $$8) {
-                if (tag == null){
+                if (lighterOwner == null){
                     return;
                 }
-                if (!tag.hasUUID("StuffOther")){
-                    return;
-                }
-                        Entity user = $$8.getEntity(tag.getUUID("StuffOther"));
+                        Entity user = $$8.getEntity(lighterOwner);
                         if (user != null && $$0 != null) {
                             if(user != $$0){
                                 boolean userPowers = !(user instanceof Player) || user instanceof Player p && ((IPlayerEntity)p).roundabout$getPower() == PowerTypes.STAND.ordinal();

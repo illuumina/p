@@ -1,5 +1,8 @@
 package net.hydra.jojomod.networking;
 
+import net.hydra.jojomod.item.BodyBagItem;
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.hydra.jojomod.item.component.VisageModifications;
 import net.minecraft.world.entity.LivingEntity;
 import net.hydra.jojomod.access.IFatePlayer;
 import net.hydra.jojomod.access.IPlayerEntity;
@@ -366,13 +369,12 @@ public class ClientToServerPackets {
                                 } else {
                                     item = sender.getInventory().getItem((sender.getInventory().findSlotMatchingItem(stack)));
                                 }
-                                CompoundTag $$1 = item.getOrCreateTagElement("bodies");
-                                zombies = $$1.getInt("zombie");
-                                skeletons = $$1.getInt("skeleton");
-                                spiders = $$1.getInt("spider");
-                                villagers = $$1.getInt("villager");
-                                creepers = $$1.getInt("creeper");
-                                phantoms = $$1.getInt("phantom");
+                                zombies = BodyBagItem.getCorpses(item, "zombie");
+                                skeletons = BodyBagItem.getCorpses(item, "skeleton");
+                                spiders = BodyBagItem.getCorpses(item, "spider");
+                                villagers = BodyBagItem.getCorpses(item, "villager");
+                                creepers = BodyBagItem.getCorpses(item, "creeper");
+                                phantoms = BodyBagItem.getCorpses(item, "phantom");
                             }
                             FallenMob fm = null;
                             int yElevation = 0;
@@ -426,17 +428,17 @@ public class ClientToServerPackets {
                                     }
                                     if (!sender.isCreative()) {
                                         if (context == Corpses.ZOMBIE.id) {
-                                            item.getOrCreateTagElement("bodies").putInt("zombie", zombies);
+                                            BodyBagItem.setCorpses(item, "zombie", zombies);
                                         } else if (context == Corpses.SKELETON.id) {
-                                            item.getOrCreateTagElement("bodies").putInt("skeleton", skeletons);
+                                            BodyBagItem.setCorpses(item, "skeleton", skeletons);
                                         } else if (context == Corpses.SPIDER.id) {
-                                            item.getOrCreateTagElement("bodies").putInt("spider", spiders);
+                                            BodyBagItem.setCorpses(item, "spider", spiders);
                                         } else if (context == Corpses.VILLAGER.id) {
-                                            item.getOrCreateTagElement("bodies").putInt("villager", villagers);
+                                            BodyBagItem.setCorpses(item, "villager", villagers);
                                         } else if (context == Corpses.CREEPER.id) {
-                                            item.getOrCreateTagElement("bodies").putInt("creeper", creepers);
+                                            BodyBagItem.setCorpses(item, "creeper", creepers);
                                         } else if (context == Corpses.PHANTOM.id) {
-                                            item.getOrCreateTagElement("bodies").putInt("phantom", phantoms);
+                                            BodyBagItem.setCorpses(item, "phantom", phantoms);
                                         }
                                     }
                                 }
@@ -453,10 +455,8 @@ public class ClientToServerPackets {
                         ItemStack stack = sender.getMainHandItem();
 
                         if (stack.getItem() instanceof ModificationMaskItem) {
-                            stack.getOrCreateTagElement("modifications").putInt("height", (int) vec.x);
-                            stack.getOrCreateTagElement("modifications").putInt("width", (int) vec.y);
-                            stack.getOrCreateTagElement("modifications").putInt("head", (int) vec.z);
-                            stack.getOrCreateTagElement("modifications").putInt("chest", chest);
+                            stack.set(ModDataComponents.VISAGE_MODIFICATIONS,
+                                    new VisageModifications((int) vec.x, (int) vec.y, (int) vec.z, chest));
                         }
                     });
                 }

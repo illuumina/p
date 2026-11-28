@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.world.item.Item;
 import net.hydra.jojomod.block.ChessPieceBlockEntity;
 import net.hydra.jojomod.sound.ModSounds;
@@ -95,8 +96,7 @@ public class ExperienceBishopItem extends BlockItem {
 
         player.giveExperiencePoints(-removedXP);
 
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("StoredXP", tag.getInt("StoredXP") + removedXP);
+        stack.set(ModDataComponents.STORED_EXPERIENCE, stack.getOrDefault(ModDataComponents.STORED_EXPERIENCE, 0) + removedXP);
 
 
         player.displayClientMessage(
@@ -135,12 +135,7 @@ public class ExperienceBishopItem extends BlockItem {
         }
 
 
-        CompoundTag tag = stack.getTag();
-        if (tag == null) {
-            return;
-        }
-
-        int storedXP = tag.getInt("StoredXP");
+        int storedXP = stack.getOrDefault(ModDataComponents.STORED_EXPERIENCE, 0);
 
         int levels = player.isShiftKeyDown() ? 1 : 10;
 
@@ -155,7 +150,7 @@ public class ExperienceBishopItem extends BlockItem {
 
         player.giveExperiencePoints(givenXP);
 
-        tag.putInt("StoredXP", storedXP - givenXP);
+        stack.set(ModDataComponents.STORED_EXPERIENCE, storedXP - givenXP);
 
 
 
@@ -186,7 +181,7 @@ public class ExperienceBishopItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
 
-        int stored = stack.getOrCreateTag().getInt("StoredXP");
+        int stored = stack.getOrDefault(ModDataComponents.STORED_EXPERIENCE, 0);
 
         $$2.add(Component.literal("Stored XP: " + stored)
                 .withStyle(ChatFormatting.GREEN));

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.pearl_jam;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.core.Holder;
 import net.hydra.jojomod.util.MainUtil;
 import net.minecraft.ChatFormatting;
@@ -21,8 +22,8 @@ public class EnergizedFoodLoreTextMixin {
 
     @Inject(method = "appendHoverText", at = @At(value = "TAIL"))
     public void appendFoodLore(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3, CallbackInfo ci){
-        if ($$0.hasTag()){
-            if ($$0.getTag().contains("pearljamfood")){
+        if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)){
+            if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)){
                 if (MainUtil.foodCuresThat.containsKey($$0.getItem()) || MainUtil.foodAddsThat.containsKey($$0.getItem()) || MainUtil.specialFoodRemoves.containsKey($$0.getItem())){
                     if (MainUtil.foodCuresThat.containsKey($$0.getItem())) {
                         List<Holder<MobEffect>> effects = MainUtil.foodCuresThat.get($$0.getItem());

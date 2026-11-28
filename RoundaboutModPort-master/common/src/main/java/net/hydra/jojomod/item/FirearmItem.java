@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.world.item.Item;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
@@ -46,10 +47,6 @@ import java.util.List;
 
 public abstract class FirearmItem extends Item {
 
-    public static final String AMMO_COUNT_TAG = "AmmoCount";
-    public static final String RELOADING_TAG = "IsReloading";
-    public static final String TREE_IMBUED_SHOTS_TAG = "TreeImbuedShots";
-    public static final String TREE_IMBUED_OWNER_TAG = "TreeImbuedOwner";
     public static boolean cycleReload = false;
 
     private final Multimap<Attribute, AttributeModifier> defaultModifiers;
@@ -100,11 +97,11 @@ public abstract class FirearmItem extends Item {
                 ItemStack stack = inv.offhand.get(i);
                 if (stack.getItem() == getAmmoItem() && PowersGoldExperience.isTreeImbuedProjectileItem(stack)) {
                     int remove = Math.min(stack.getCount(), amount);
-                    int currentImbued = gunStack.getOrCreateTag().getInt(TREE_IMBUED_SHOTS_TAG);
-                    gunStack.getOrCreateTag().putInt(TREE_IMBUED_SHOTS_TAG, currentImbued + remove);
+                    int currentImbued = gunStack.getOrDefault(ModDataComponents.TREE_IMBUED_SHOTS, 0);
+                    gunStack.set(ModDataComponents.TREE_IMBUED_SHOTS, currentImbued + remove);
                     CompoundTag imbue = PowersGoldExperience.getImbueData(stack);
                     if (imbue != null && imbue.hasUUID("Owner")) {
-                        gunStack.getOrCreateTag().putUUID(TREE_IMBUED_OWNER_TAG, imbue.getUUID("Owner"));
+                        gunStack.set(ModDataComponents.TREE_IMBUED_OWNER, imbue.getUUID("Owner"));
                     }
                     PowersGoldExperience.clearImbueFromConsumedStack(player.level(), stack);
                     if (!player.isCreative()) {
@@ -118,11 +115,11 @@ public abstract class FirearmItem extends Item {
                 ItemStack stack = inv.items.get(i);
                 if (stack.getItem() == getAmmoItem() && PowersGoldExperience.isTreeImbuedProjectileItem(stack)) {
                     int remove = Math.min(stack.getCount(), amount);
-                    int currentImbued = gunStack.getOrCreateTag().getInt(TREE_IMBUED_SHOTS_TAG);
-                    gunStack.getOrCreateTag().putInt(TREE_IMBUED_SHOTS_TAG, currentImbued + remove);
+                    int currentImbued = gunStack.getOrDefault(ModDataComponents.TREE_IMBUED_SHOTS, 0);
+                    gunStack.set(ModDataComponents.TREE_IMBUED_SHOTS, currentImbued + remove);
                     CompoundTag imbue = PowersGoldExperience.getImbueData(stack);
                     if (imbue != null && imbue.hasUUID("Owner")) {
-                        gunStack.getOrCreateTag().putUUID(TREE_IMBUED_OWNER_TAG, imbue.getUUID("Owner"));
+                        gunStack.set(ModDataComponents.TREE_IMBUED_OWNER, imbue.getUUID("Owner"));
                     }
                     PowersGoldExperience.clearImbueFromConsumedStack(player.level(), stack);
                     if (!player.isCreative()) {
@@ -241,16 +238,16 @@ public abstract class FirearmItem extends Item {
                 bullet.setPos(shotSource.getX(), shotSource.getEyeY() - 0.15D, shotSource.getZ());
             }
 
-            int imbuedShots = itemStack.getOrCreateTag().getInt(TREE_IMBUED_SHOTS_TAG);
+            int imbuedShots = itemStack.getOrDefault(ModDataComponents.TREE_IMBUED_SHOTS, 0);
             configureBulletTrajectory(bullet, shotSource);
             bullet.setAmmoType(getBulletType());
             if (imbuedShots > 0) {
-                itemStack.getOrCreateTag().putInt(TREE_IMBUED_SHOTS_TAG, imbuedShots - 1);
+                itemStack.set(ModDataComponents.TREE_IMBUED_SHOTS, imbuedShots - 1);
                 ((IGEProjectile) bullet).roundabout$setGETreeImbue(true);
-                if (itemStack.getOrCreateTag().hasUUID(TREE_IMBUED_OWNER_TAG)) {
-                    ((IGEProjectile) bullet).roundabout$setGETreeImbueOwner(itemStack.getOrCreateTag().getUUID(TREE_IMBUED_OWNER_TAG));
+                if (itemStack.has(ModDataComponents.TREE_IMBUED_OWNER)) {
+                    ((IGEProjectile) bullet).roundabout$setGETreeImbueOwner(itemStack.get(ModDataComponents.TREE_IMBUED_OWNER));
                     if (imbuedShots - 1 <= 0) {
-                        itemStack.getOrCreateTag().remove(TREE_IMBUED_OWNER_TAG);
+                        itemStack.remove(ModDataComponents.TREE_IMBUED_OWNER);
                     }
                 }
             }
@@ -353,10 +350,10 @@ public abstract class FirearmItem extends Item {
     public abstract boolean canWhitesnakeUse();
 
     // getters and setters
-    public int getAmmo(ItemStack stack) { return stack.getOrCreateTag().getInt(AMMO_COUNT_TAG); }
-    public void setAmmo(ItemStack stack, int count) { stack.getOrCreateTag().putInt(AMMO_COUNT_TAG, count); }
-    public boolean getReloading(ItemStack stack) { return stack.getOrCreateTag().getBoolean(RELOADING_TAG); }
-    public void setReloading(ItemStack stack, boolean value) { stack.getOrCreateTag().putBoolean(RELOADING_TAG, value); }
-    public boolean isReloading(ItemStack stack) { return stack.getOrCreateTag().getBoolean(RELOADING_TAG); }
+    public int getAmmo(ItemStack stack) { return stack.getOrDefault(ModDataComponents.AMMO_COUNT, 0); }
+    public void setAmmo(ItemStack stack, int count) { stack.set(ModDataComponents.AMMO_COUNT, count); }
+    public boolean getReloading(ItemStack stack) { return stack.getOrDefault(ModDataComponents.RELOADING, false); }
+    public void setReloading(ItemStack stack, boolean value) { stack.set(ModDataComponents.RELOADING, value); }
+    public boolean isReloading(ItemStack stack) { return stack.getOrDefault(ModDataComponents.RELOADING, false); }
     public boolean isCrouchingOrSomething(Player player, ItemStack stack){ return (player.isCrouching() && player.getUseItem() != stack) || cycleReload; }
 }

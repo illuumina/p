@@ -1,5 +1,7 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.item.component.VisageModifications;
+import net.hydra.jojomod.item.component.ModDataComponents;
 import com.mojang.authlib.GameProfile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.hydra.jojomod.Roundabout;
@@ -1551,11 +1553,10 @@ public abstract class ZPlayerRender<T extends LivingEntity, M extends EntityMode
         if (visage != null && !visage.isEmpty()) {
             if (visage.getItem() instanceof MaskItem MI) {
                 if (MI instanceof ModificationMaskItem MD){
-                    if (visage.getTag() != null) {
-                        CompoundTag tag = visage.getOrCreateTagElement("modifications");
-                        if (tag.contains("height") || tag.contains("width")) {
-                            int height = visage.getOrCreateTagElement("modifications").getInt("height");
-                            int width = visage.getOrCreateTagElement("modifications").getInt("width");
+                    {
+                        if (visage.has(ModDataComponents.VISAGE_MODIFICATIONS)) {
+                            int height = VisageModifications.of(visage).height();
+                            int width = VisageModifications.of(visage).width();
                             $$1.scale(0.798F + (((float) width) * 0.001F), 0.7F + (((float) height) * 0.001F), 0.798F + (((float) width) * 0.001F));
                         }
                     }

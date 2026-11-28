@@ -1,5 +1,8 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.block.StreetSignBlock;
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.util.ItemDamage;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -1739,8 +1742,7 @@ public class PowersKingNothing extends NewDashPreset {
         else if (weapon.getItem() instanceof SignBlockItem) {
             bleedTicks = 100;
             bleedLevel = 1;
-            CompoundTag ct = weapon.getOrCreateTagElement("BlockStateTag");
-            int ctd = ct.getInt("damaged");
+            int ctd = StreetSignBlock.getItemDamage(weapon);
             ctd++;
             if (ctd > 2) {
                 self.level().playSound(null, self.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 1F, 1);
@@ -1749,7 +1751,7 @@ public class PowersKingNothing extends NewDashPreset {
             else {
                 self.level().playSound(null, self.blockPosition(), ModSounds.SIGN_HIT_EVENT, SoundSource.PLAYERS, 1F,
                         1);
-                ct.putInt("damaged", ctd);
+                StreetSignBlock.setItemDamage(weapon, ctd);
             }
         }
         if (bleedTicks > 0) {
@@ -1921,7 +1923,7 @@ public class PowersKingNothing extends NewDashPreset {
                 else if (held.getItem() instanceof StrayCatItem SC) {
                     StrayCatEntity stray = ModEntities.STRAY_CAT.create(this.getSelf().level());
                     if (stray != null) {
-                        CompoundTag tag = held.getOrCreateTag();
+                        CompoundTag tag = ModDataComponents.copyData(held, ModDataComponents.STRAY_CAT);
 
                         if (tag.contains(StrayCatItem.OWNER_UUID_TAG)) {
                             stray.setOwnerUUID(tag.getUUID(StrayCatItem.OWNER_UUID_TAG));
@@ -1931,7 +1933,7 @@ public class PowersKingNothing extends NewDashPreset {
                             stray.setHealth(tag.getFloat(StrayCatItem.HEALTH_TAG));
                         }
                         stray.setBreed(SC.breed);
-                        if (held.hasCustomHoverName()) {
+                        if (held.has(DataComponents.CUSTOM_NAME)) {
                             stray.setCustomName(held.getHoverName());
                         }
                         stray.setPotted(true);

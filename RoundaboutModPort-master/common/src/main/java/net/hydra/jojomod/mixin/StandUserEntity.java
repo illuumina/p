@@ -1,5 +1,8 @@
 package net.hydra.jojomod.mixin;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ResolvableProfile;
+import net.hydra.jojomod.block.StreetSignBlock;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
 import net.hydra.jojomod.event.powers.whitesnake.HallucinationEffect;
@@ -5244,8 +5247,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                             if (MainUtil.getMobBleed(rdbt$this())) {
                                 MainUtil.makeBleed(rdbt$this(), 1, 100, zent);
                             }
-                            CompoundTag ct = stack.getOrCreateTagElement("BlockStateTag");
-                            int ctd = ct.getInt("damaged");
+                            int ctd = StreetSignBlock.getItemDamage(stack);
                             ctd++;
                             if (ctd > 2) {
                                 level().playSound(null, blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS,
@@ -5254,7 +5256,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                             } else {
                                 level().playSound(null, blockPosition(), ModSounds.SIGN_HIT_EVENT, SoundSource.PLAYERS,
                                         1F, 1);
-                                ct.putInt("damaged", ctd);
+                                StreetSignBlock.setItemDamage(stack, ctd);
                             }
                         }
                     }
@@ -6844,11 +6846,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
 
             } else if (me instanceof ServerPlayer) {
                 ItemStack skull = new ItemStack(Items.PLAYER_HEAD);
-                skull.setTag(new CompoundTag());
-                // PlayerHeadItem
-                CompoundTag tag = skull.getTag();
-                tag.putString("SkullOwner", this.getName().getString());
-                skull.setTag(tag);
+                skull.set(DataComponents.PROFILE, new ResolvableProfile(((ServerPlayer) me).getGameProfile()));
                 spawnAtLocation(skull);
             } else if (me instanceof Piglin) {
                 spawnAtLocation(new ItemStack(Items.PIGLIN_HEAD));

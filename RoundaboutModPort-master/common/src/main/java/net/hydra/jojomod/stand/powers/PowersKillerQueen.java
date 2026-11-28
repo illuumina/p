@@ -1,5 +1,7 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.ResolvableProfile;
 import com.google.common.collect.Lists;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -2705,7 +2707,7 @@ public class PowersKillerQueen extends NewPunchingStand {
 
 
             if (item.getItem() instanceof StrayCatItem) {
-                dontOwn = !(item.hasTag() && StrayCatItem.validateStrayCatOwner(item, self));
+                dontOwn = !StrayCatItem.validateStrayCatOwner(item, self);
                 if (!dontOwn) {
                     CompoundTag data = new CompoundTag();
                     StrayCatItem.getCompoundTagSave(data, item);
@@ -2715,7 +2717,7 @@ public class PowersKillerQueen extends NewPunchingStand {
                         data.putByte(strayCatBreed, itemTag.getByte(StrayCatItem.SKIN_TAG));
                     }
 
-                    if (item.hasCustomHoverName()) {
+                    if (item.has(DataComponents.CUSTOM_NAME)) {
                         data.putString(strayCatCustomName, item.getHoverName().getString());
                     }
                     */
@@ -2767,7 +2769,7 @@ public class PowersKillerQueen extends NewPunchingStand {
                 if (strayCatData.contains(StrayCatItem.CUSTOM_NAME, 8)) {
                     String string = strayCatData.getString(StrayCatItem.CUSTOM_NAME);
                     try {
-                        stray.setCustomName(Component.Serializer.fromJson(string));
+                        stray.setCustomName(Component.Serializer.fromJson(string, this.getSelf().registryAccess()));
                     } catch (Exception exception) {
                     }
                 }
@@ -5438,12 +5440,7 @@ public class PowersKillerQueen extends NewPunchingStand {
                     if (!pl.isAlive()) {
                         ItemStack hand = new ItemStack(ModItems.HAND);
 
-                        CompoundTag tag = hand.getOrCreateTag();
-                        tag.putString("HandOwner",pl.getName().getString());
-                        hand.getItem().verifyTagAfterLoad(tag);
-                        tag.put("HandProfile", NbtUtils.writeGameProfile(new CompoundTag(), pl.getGameProfile()));
-
-                        hand.setTag(tag);
+                        hand.set(DataComponents.PROFILE, new ResolvableProfile(pl.getGameProfile()));
                         pl.spawnAtLocation(hand);
                     }
 
@@ -5455,12 +5452,7 @@ public class PowersKillerQueen extends NewPunchingStand {
                     if (!target.isAlive() && target instanceof D4CCloneEntity pl && pl.getDisguiseProfile() != null) {
                         ItemStack hand = new ItemStack(ModItems.HAND);
 
-                        CompoundTag tag = hand.getOrCreateTag();
-                        tag.putString("HandOwner",pl.getName().getString());
-                        hand.getItem().verifyTagAfterLoad(tag);
-                        tag.put("HandProfile", NbtUtils.writeGameProfile(new CompoundTag(), pl.getDisguiseProfile()));
-
-                        hand.setTag(tag);
+                        hand.set(DataComponents.PROFILE, new ResolvableProfile(pl.getDisguiseProfile()));
                         pl.spawnAtLocation(hand);
                     }
                 }

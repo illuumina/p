@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.pearl_jam;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.core.Holder;
 import com.mojang.datafixers.util.Pair;
 import net.hydra.jojomod.event.powers.StandUser;
@@ -38,8 +39,8 @@ public class EnergizedFoodEffectMixin {
 
     @Inject(method = "addEatEffect", at = @At(value = "TAIL"))
     protected void energizedFoodInject(ItemStack $$0, Level $$1, LivingEntity $$2, CallbackInfo ci) {
-        if ($$0.hasTag()) {
-            if ($$0.getOrCreateTag().contains("pearljamfood")) {
+        if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)) {
+            if ($$0.has(ModDataComponents.PEARL_JAM_FOOD)) {
                 Random random = new Random();
                 Pair<ParticleOptions, String> pair;
                 if (MainUtil.foodParticles.containsKey($$0.getItem())) {

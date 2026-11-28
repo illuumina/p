@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.models.visages.renderers;
 
+import net.hydra.jojomod.item.component.VisageModifications;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IPlayerEntity;
@@ -36,10 +37,10 @@ public class PlayerModifiedRenderer<T extends JojoNPC> extends PlayerLikeRendere
         if (mobEntity.host instanceof AbstractClientPlayer AP && mobEntity instanceof PlayerModifiedNPC pmn) {
             ItemStack stack = ((IPlayerEntity)AP).roundabout$getMaskSlot();
             if (stack != null && !stack.isEmpty() && stack.getItem() instanceof ModificationMaskItem && !pmn.isDisplay){
-                pmn.height = stack.getOrCreateTagElement("modifications").getInt("height");
-                pmn.width = stack.getOrCreateTagElement("modifications").getInt("width");
-                pmn.faceSize = stack.getOrCreateTagElement("modifications").getInt("head");
-                pmn.chestType = stack.getOrCreateTagElement("modifications").getInt("chest");
+                pmn.height = VisageModifications.of(stack).height();
+                pmn.width = VisageModifications.of(stack).width();
+                pmn.faceSize = VisageModifications.of(stack).head();
+                pmn.chestType = VisageModifications.of(stack).chest();
             }
 
             matrixStack.scale(0.798F + (((float) pmn.width)*0.001F), 0.7F+(((float) pmn.height)*0.001F), 0.798F+(((float) pmn.width)*0.001F));

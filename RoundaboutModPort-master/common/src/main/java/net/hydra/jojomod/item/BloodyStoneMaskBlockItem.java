@@ -40,7 +40,7 @@ public class BloodyStoneMaskBlockItem extends BlockItem {
             if (entity.isInWater() && entity instanceof LivingEntity LE &&
                     !(FateTypes.isTransforming(LE))){
                 ItemStack stack2 = ModBlocks.EQUIPPABLE_STONE_MASK_BLOCK.asItem().getDefaultInstance();
-                stack2.setTag(stack.getTag());
+                stack2.applyComponents(stack.getComponentsPatch());
                 LE.getSlot($$3).set(stack2);
             }
         }

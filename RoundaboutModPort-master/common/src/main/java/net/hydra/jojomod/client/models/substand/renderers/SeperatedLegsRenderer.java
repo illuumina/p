@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.models.substand.renderers;
 
+import net.hydra.jojomod.item.component.VisageModifications;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -83,8 +84,8 @@ public class SeperatedLegsRenderer extends StandRenderer<SeperatedLegsEntity> {
             if (Objects.nonNull(visage)) {
                 if (visage.getItem() instanceof MaskItem MI) {
                     if (MI instanceof ModificationMaskItem MD){
-                        int height = visage.getOrCreateTagElement("modifications").getInt("height");
-                        int width = visage.getOrCreateTagElement("modifications").getInt("width");
+                        int height = VisageModifications.of(visage).height();
+                        int width = VisageModifications.of(visage).width();
                         matrixStack.scale(0.798F + (((float) height)*0.001F), 0.7F+(((float) width)*0.001F), 0.798F+(((float) height)*0.001F));
                     } else {
                         VisageData vd = MI.visageData.generateVisageData(P);

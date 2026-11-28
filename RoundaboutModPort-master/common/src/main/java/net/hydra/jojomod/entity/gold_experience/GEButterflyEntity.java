@@ -161,7 +161,7 @@ public class GEButterflyEntity extends Butterfly implements GELifeform {
         }
         tag.putInt("GELifespan", this.lifespan);
         if (!this.getSourceItem().isEmpty()) {
-            tag.put("GESourceItem", this.getSourceItem().save(new CompoundTag()));
+            tag.put("GESourceItem", this.getSourceItem().saveOptional(this.registryAccess()));
         }
         if (this.targetPos != null) {
             tag.putDouble("TargetX", this.targetPos.x);
@@ -188,7 +188,7 @@ public class GEButterflyEntity extends Butterfly implements GELifeform {
             this.lifespan = tag.getInt("GELifespan");
         }
         if (tag.contains("GESourceItem")) {
-            this.setSourceItem(ItemStack.of(tag.getCompound("GESourceItem")));
+            this.setSourceItem(ItemStack.parseOptional(this.registryAccess(), tag.getCompound("GESourceItem")));
         }
         if (tag.contains("TargetX") && tag.contains("TargetY") && tag.contains("TargetZ")) {
             this.targetPos = new Vec3(tag.getDouble("TargetX"), tag.getDouble("TargetY"), tag.getDouble("TargetZ"));

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IPlayerEntity;
@@ -417,7 +418,7 @@ public class ThrownObjectEntity extends ThrowableItemProjectile {
         $$0.putBoolean("roundabout.AcquireHeldItem",places);
         $$0.putByte("roundabout.style",getStyle());
         CompoundTag compoundtag = new CompoundTag();
-        $$0.put("roundabout.HeldItem",this.getItem().save(compoundtag));
+        $$0.put("roundabout.HeldItem",this.getItem().saveOptional(this.registryAccess()));
         super.addAdditionalSaveData($$0);
     }
     @Override
@@ -425,7 +426,7 @@ public class ThrownObjectEntity extends ThrowableItemProjectile {
         this.places = $$0.getBoolean("roundabout.AcquireHeldItem");
         setStyle($$0.getByte("roundabout.style"));
         CompoundTag compoundtag = $$0.getCompound("roundabout.HeldItem");
-        ItemStack itemstack = ItemStack.of(compoundtag);
+        ItemStack itemstack = ItemStack.parseOptional(this.registryAccess(), compoundtag);
         this.setItem(itemstack);
         super.readAdditionalSaveData($$0);
     }
@@ -968,7 +969,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
                         $$7.knockback(0.15f, this.getX() - $$7.getX(), this.getZ() - $$7.getZ());
                     }
                 }
-                if (!(ist.getTag() != null && ist.getTag().getBoolean("Unbreakable"))) {
+                if (!ist.has(DataComponents.UNBREAKABLE)) {
                     ItemStack stack = this.getItem();
                     Item tem = stack.getItem();
                     if (stack.isDamageableItem()
@@ -1145,7 +1146,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
     }
 
     public boolean useNametag(ItemStack stack, LivingEntity entity){
-        if (stack.hasCustomHoverName() && !(entity instanceof Player)) {
+        if (stack.has(DataComponents.CUSTOM_NAME) && !(entity instanceof Player)) {
             if (!this.level().isClientSide() && entity.isAlive()) {
                 entity.setCustomName(stack.getHoverName());
                 if (entity instanceof Mob) {

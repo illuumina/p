@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.core.Holder;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -289,7 +290,7 @@ public class PowersPearlJam extends NewDashPreset {
 
     public boolean foodEnergize(){
         ItemStack itemStack = user.getItemInHand(InteractionHand.MAIN_HAND);
-        if ((itemStack.isEdible() || itemStack.getItem().getName(itemStack).getString().equals("Water Bottle")) && !(itemStack.hasTag() && itemStack.getOrCreateTag().contains("pearljamfood"))){
+        if ((itemStack.isEdible() || itemStack.getItem().getName(itemStack).getString().equals("Water Bottle")) && !(itemStack.has(ModDataComponents.PEARL_JAM_FOOD) && itemStack.has(ModDataComponents.PEARL_JAM_FOOD))){
             this.setActivePower(PowerIndex.POWER_1);
             this.setCooldown(PowerIndex.POWER_1, ClientNetworking.getAppropriateConfig().pearlJamSettings.foodEnergizeCooldown);
             foodEntity = user.drop(itemStack, false, true);
@@ -305,7 +306,7 @@ public class PowersPearlJam extends NewDashPreset {
             ItemStack foodStack = foodEntity.getItem();
             foodStack.enchant(null, 0);
             foodEntity.setGlowingTag(true);
-            foodStack.getTag().putBoolean("pearljamfood", true);
+            foodStack.set(ModDataComponents.PEARL_JAM_FOOD, true);
             foodEntity.setNoGravity(false);
             foodEntity = null;
             setAttackTimeDuring(-1);
@@ -326,7 +327,7 @@ public class PowersPearlJam extends NewDashPreset {
     public boolean highlightsEntity(Entity ent, Player player) {
         if (foodEntity != null){
             if (ent instanceof ItemEntity){
-                if (((ItemEntity) ent).getItem().getOrCreateTag().contains("pearljamfood")){
+                if (((ItemEntity) ent).getItem().has(ModDataComponents.PEARL_JAM_FOOD)){
                     return true;
                 }
             }
@@ -338,7 +339,7 @@ public class PowersPearlJam extends NewDashPreset {
     public int highlightsEntityColor(Entity ent, Player player) {
         if (foodEntity != null){
             if (ent instanceof ItemEntity){
-                if (((ItemEntity) ent).getItem().getOrCreateTag().contains("pearljamfood")){
+                if (((ItemEntity) ent).getItem().has(ModDataComponents.PEARL_JAM_FOOD)){
                     return 16776960;
                 }
             }

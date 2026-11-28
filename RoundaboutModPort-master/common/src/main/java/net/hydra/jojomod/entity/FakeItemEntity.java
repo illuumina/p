@@ -246,7 +246,7 @@ public class FakeItemEntity extends Entity implements TraceableEntity {
         } else if ($$1.getCount() + $$0.getCount() > $$1.getMaxStackSize()) {
             return false;
         } else {
-            return $$1.hasTag() ^ $$0.hasTag() ? false : !$$1.hasTag() || $$1.getTag().equals($$0.getTag());
+            return $$1.getComponentsPatch().equals($$0.getComponentsPatch());
         }
     }
 
@@ -314,7 +314,7 @@ public class FakeItemEntity extends Entity implements TraceableEntity {
         }
 
         if (!this.getItem().isEmpty()) {
-            $$0.put("Item", this.getItem().save(new CompoundTag()));
+            $$0.put("Item", this.getItem().saveOptional(this.registryAccess()));
         }
     }
 
@@ -335,7 +335,7 @@ public class FakeItemEntity extends Entity implements TraceableEntity {
         }
 
         CompoundTag $$1 = $$0.getCompound("Item");
-        this.setItem(ItemStack.of($$1));
+        this.setItem(ItemStack.parseOptional(this.registryAccess(), $$1));
         if (this.getItem().isEmpty()) {
             this.discard();
         }

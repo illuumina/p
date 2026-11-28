@@ -1,5 +1,7 @@
 package net.hydra.jojomod.block;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import java.util.UUID;
 import net.hydra.jojomod.access.CancelDataDrivenDropLimits;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -141,14 +143,11 @@ public class FancyLighterBlock extends BaseEntityBlock {
         ItemStack it = fbe.getStoredStack();
         if(it.getItem() instanceof FancyLighterItem FIT) {
             if (fbe.getOwner() != null) {
-                CompoundTag tag = it.getTag();
-                if (tag == null){
+                UUID lighterOwner = it.get(ModDataComponents.LIGHTER_OWNER);
+                if (lighterOwner == null){
                     return;
                 }
-                if (!tag.hasUUID("StuffOther")){
-                    return;
-                }
-                ownerEntity = $$0.getEntity(tag.getUUID("StuffOther"));
+                ownerEntity = $$0.getEntity(lighterOwner);
             if ($$2.getValue(LIT) &&
                     ownerEntity != null && !stepper.is(ownerEntity)
                     && ownerEntity instanceof StandUser se && se.roundabout$getStandPowers() instanceof PowersBlackSabbath bs) {

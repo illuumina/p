@@ -1,5 +1,7 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.hydra.jojomod.util.ItemDamage;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.Roundabout;
@@ -415,7 +417,6 @@ public class PowersGoldExperience extends BlockGrabPreset {
     }
 
     // for item imbue
-    public static final String IMBUE_TAG = "GEImbue";
     public static final byte IMBUE_ANIMAL = 1;
     public static final byte IMBUE_TREE = 2;
     public static final byte IMBUE_DISGUISE = 3;
@@ -1889,15 +1890,15 @@ public class PowersGoldExperience extends BlockGrabPreset {
 
     @Nullable
     public static CompoundTag getImbueData(ItemStack stack) {
-        if (!stack.isEmpty() && stack.hasTag() && stack.getTag().contains(IMBUE_TAG, Tag.TAG_COMPOUND)) {
-            return stack.getTag().getCompound(IMBUE_TAG);
+        if (!stack.isEmpty() && stack.has(ModDataComponents.GE_IMBUE)) {
+            return ModDataComponents.copyData(stack, ModDataComponents.GE_IMBUE);
         }
         return null;
     }
 
     public static void clearImbue(ItemStack stack) {
-        if (!stack.isEmpty() && stack.hasTag()) {
-            stack.removeTagKey(IMBUE_TAG);
+        if (!stack.isEmpty()) {
+            stack.remove(ModDataComponents.GE_IMBUE);
         }
     }
 
@@ -1925,14 +1926,14 @@ public class PowersGoldExperience extends BlockGrabPreset {
     public static void applyAnimalImbue(ItemStack stack, UUID imbueId, UUID ownerId, byte animalId) {
         CompoundTag data = createBaseImbueTag(imbueId, ownerId, IMBUE_ANIMAL);
         data.putByte("AnimalId", animalId);
-        stack.getOrCreateTag().put(IMBUE_TAG, data);
+        CustomData.set(ModDataComponents.GE_IMBUE, stack, data);
     }
 
     // tree imbue start
 
     public static void applyTreeImbue(ItemStack stack, UUID imbueId, UUID ownerId) {
         CompoundTag data = createBaseImbueTag(imbueId, ownerId, IMBUE_TREE);
-        stack.getOrCreateTag().put(IMBUE_TAG, data);
+        CustomData.set(ModDataComponents.GE_IMBUE, stack, data);
     }
 
     // diisguise imbue start
@@ -1952,7 +1953,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
     public static void applyDisguiseImbue(ItemStack stack, UUID imbueId, UUID ownerId, Item disguiseItem) {
         CompoundTag data = createBaseImbueTag(imbueId, ownerId, IMBUE_DISGUISE);
         data.putString("DisguiseItem", BuiltInRegistries.ITEM.getKey(disguiseItem).toString());
-        stack.getOrCreateTag().put(IMBUE_TAG, data);
+        CustomData.set(ModDataComponents.GE_IMBUE, stack, data);
     }
 
     public static int packImbueData(byte imbueType, byte animalId) {

@@ -1,5 +1,7 @@
 package net.hydra.jojomod.item.paintings;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.hydra.jojomod.entity.paintings.RoundaboutPainting;
 import net.hydra.jojomod.entity.paintings.VanGoughPainting;
 import net.minecraft.ChatFormatting;
@@ -51,9 +53,9 @@ public class VanGoughPaintingItem  extends Item {
 
             hangingentity = optional.get();
 
-            CompoundTag compoundtag = itemstack.getTag();
-            if (compoundtag != null) {
-                EntityType.updateCustomEntityTag(level, player, hangingentity, compoundtag);
+            CustomData entityData = itemstack.getOrDefault(DataComponents.ENTITY_DATA, CustomData.EMPTY);
+            if (!entityData.isEmpty()) {
+                EntityType.updateCustomEntityTag(level, player, hangingentity, entityData);
             }
 
             if (hangingentity.survives()) {

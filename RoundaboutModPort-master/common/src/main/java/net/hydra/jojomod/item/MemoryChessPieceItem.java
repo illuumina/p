@@ -1,5 +1,7 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.Item;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.block.ChessPieceBlockEntity;
@@ -107,10 +109,10 @@ public class MemoryChessPieceItem extends BlockItem {
             return;
         }
 
-        CompoundTag tag = stack.getTag();
-        if (tag == null) {
+        if (!stack.has(ModDataComponents.MEMORY_PIECE)) {
             return;
         }
+        CompoundTag tag = ModDataComponents.copyData(stack, ModDataComponents.MEMORY_PIECE);
 
 
         if (!tag.contains("vicName")) {
@@ -242,7 +244,7 @@ public class MemoryChessPieceItem extends BlockItem {
 
     public static ItemStack initializePiece(ItemStack stack, Entity victim, int stealType){
         if (victim instanceof LivingEntity livingEntity){
-            CompoundTag tag = stack.getOrCreateTag();
+            CompoundTag tag = ModDataComponents.copyData(stack, ModDataComponents.MEMORY_PIECE);
             tag.putUUID("victim",victim.getUUID());
             tag.putInt("stealType",stealType);
             tag.putInt("swings",0);
@@ -292,20 +294,21 @@ public class MemoryChessPieceItem extends BlockItem {
                     tag.putLong("Pos", spawnPos.asLong());
                     tag.putString("Dimension", spawnDimension.location().toString());
                 }
+            CustomData.set(ModDataComponents.MEMORY_PIECE, stack, tag);
 
         }
         return stack;
     }
     @Override
     public void appendHoverText(ItemStack $$0, Item.TooltipContext context, List<Component> $$2, TooltipFlag $$3) {
-        String comp = $$0.getOrCreateTag().getString("vicName");
-        boolean comp2 = $$0.getOrCreateTag().hasUUID("victim");
+        String comp = ModDataComponents.copyData($$0, ModDataComponents.MEMORY_PIECE).getString("vicName");
+        boolean comp2 = ModDataComponents.copyData($$0, ModDataComponents.MEMORY_PIECE).hasUUID("victim");
         if (comp != null && !comp.isBlank()){
             ChatFormatting formatting = ChatFormatting.LIGHT_PURPLE;
              $$2.add(Component.literal(comp).withStyle(formatting));
             //$$2.add(Component.translatable("text.roundabout.memory."+
-            //        $$0.getOrCreateTag().getInt("stealType")).withStyle(ChatFormatting.BLUE));
-            if (!$$0.getOrCreateTag().getBoolean("activated")){
+            //        ModDataComponents.copyData($$0, ModDataComponents.MEMORY_PIECE).getInt("stealType")).withStyle(ChatFormatting.BLUE));
+            if (!ModDataComponents.copyData($$0, ModDataComponents.MEMORY_PIECE).getBoolean("activated")){
                 $$2.add(Component.translatable("text.roundabout.inactive_piece").withStyle(ChatFormatting.AQUA));
             }
         }
@@ -326,10 +329,10 @@ public class MemoryChessPieceItem extends BlockItem {
             return;
         }
 
-        CompoundTag tag = stack.getTag();
-        if (tag == null){
+        if (!stack.has(ModDataComponents.MEMORY_PIECE)) {
             return;
         }
+        CompoundTag tag = ModDataComponents.copyData(stack, ModDataComponents.MEMORY_PIECE);
         boolean activated = tag.getBoolean("activated");
         if (!tag.hasUUID("victim") || !activated) {
             return;
@@ -364,6 +367,7 @@ public class MemoryChessPieceItem extends BlockItem {
                         entity.getUUID().equals(tag.getUUID("victim"))) {
 
                     tag.putBoolean("activated",false);
+                    CustomData.set(ModDataComponents.MEMORY_PIECE, stack, tag);
                     stack.setDamageValue(0);
                     player.setItemSlot(EquipmentSlot.MAINHAND, stack);
                 }
@@ -392,6 +396,7 @@ public class MemoryChessPieceItem extends BlockItem {
                     } else {
                         if (!player.getAbilities().instabuild) {
                             tag.putInt("swings", destroy);
+                            CustomData.set(ModDataComponents.MEMORY_PIECE, stack, tag);
                         }
                     }
                 }
@@ -406,6 +411,7 @@ public class MemoryChessPieceItem extends BlockItem {
             }
         } else {
             tag.putBoolean("activated",false);
+            CustomData.set(ModDataComponents.MEMORY_PIECE, stack, tag);
             stack.setDamageValue(0);
             player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         }

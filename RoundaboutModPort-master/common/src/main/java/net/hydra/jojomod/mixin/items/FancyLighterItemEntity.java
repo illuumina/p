@@ -77,7 +77,7 @@ public abstract class FancyLighterItemEntity extends Entity{
             if (FL.getCurrentPredicateValue(this.level(), stack) <= 0.0F){
                 ItemStack stackStack = getItem();
             ItemStack stack2 = ModItems.FANCY_LIGHTER.asItem().getDefaultInstance();
-            stack2.setTag(stack.getTag());
+            stack2.applyComponents(stack.getComponentsPatch());
             ItemEntity $$4 = new ItemEntity(this.level(), this.getX(),
                     this.getY(), this.getZ(),
                     stack2);

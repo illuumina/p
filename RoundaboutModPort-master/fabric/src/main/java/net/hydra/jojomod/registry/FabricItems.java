@@ -1,5 +1,7 @@
 package net.hydra.jojomod.registry;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.hydra.jojomod.item.component.StandProgress;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistry;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
@@ -875,11 +877,13 @@ public class FabricItems {
     public static void putDiscNBT(Item IT, CreativeModeTab.Output entries){
         if (IT instanceof StandDiscItem SE){
             ItemStack baseDisc = IT.getDefaultInstance();
-            baseDisc.getOrCreateTagElement("Memory").putByte("Level", (byte) 0);
+            baseDisc.set(ModDataComponents.STAND_PROGRESS,
+                    StandProgress.DEFAULT.withLevel((byte) 0));
             entries.accept(baseDisc);
             if (SE.standPowers.getMaxLevel() > 1) {
                 ItemStack baseDisc2 = IT.getDefaultInstance();
-                baseDisc2.getOrCreateTagElement("Memory").putByte("Level", (byte) SE.standPowers.getMaxLevel());
+                baseDisc2.set(ModDataComponents.STAND_PROGRESS,
+                    StandProgress.DEFAULT.withLevel((byte) SE.standPowers.getMaxLevel()));
                 entries.accept(baseDisc2);
             }
         }

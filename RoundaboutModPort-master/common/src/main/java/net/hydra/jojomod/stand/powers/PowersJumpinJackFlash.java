@@ -1,5 +1,7 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.entity.ModEntities;
 import net.hydra.jojomod.entity.projectile.JJFProjectileEntity;
 import net.hydra.jojomod.event.powers.jumpingJackFlash.JJFLauncherAccess;
@@ -674,7 +676,7 @@ public class PowersJumpinJackFlash extends NewPunchingStand {
     }
 
     private static boolean isSpitAmmo(ItemStack stack) {
-        return stack.is(Items.SLIME_BALL) && stack.hasTag() && stack.getTag().getBoolean("JJFSpitAmmo");
+        return stack.is(Items.SLIME_BALL) && stack.has(ModDataComponents.JJF_SPIT_AMMO);
     }
 
     private ResourceLocation getLoadSpitIcon() {
@@ -707,8 +709,8 @@ public class PowersJumpinJackFlash extends NewPunchingStand {
 
         if (loaded.isEmpty()) {
             loaded = new ItemStack(Items.SLIME_BALL);
-            loaded.getOrCreateTag().putBoolean("JJFSpitAmmo", true);
-            loaded.setHoverName(Component.translatable("item.roundabout.jjf_spit_ammo"));
+            loaded.set(ModDataComponents.JJF_SPIT_AMMO, true);
+            loaded.set(DataComponents.CUSTOM_NAME, Component.translatable("item.roundabout.jjf_spit_ammo"));
         } else {
             loaded.grow(1);
         }

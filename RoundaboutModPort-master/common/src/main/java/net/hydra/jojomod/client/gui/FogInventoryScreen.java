@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.gui;
 
+import net.minecraft.core.component.DataComponents;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -766,7 +767,7 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
         public boolean mayPickup(Player $$0) {
             ItemStack $$1 = this.getItem();
             return super.mayPickup($$0) && !$$1.isEmpty()
-                    ? $$1.isItemEnabled($$0.level().enabledFeatures()) && $$1.getTagElement("CustomCreativeLock") == null
+                    ? $$1.isItemEnabled($$0.level().enabledFeatures()) && !$$1.has(DataComponents.CREATIVE_SLOT_LOCK)
                     : $$1.isEmpty();
         }
     }

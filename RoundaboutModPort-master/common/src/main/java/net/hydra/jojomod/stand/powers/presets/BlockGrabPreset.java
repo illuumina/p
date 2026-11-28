@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers.presets;
 
+import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IBoatItemAccess;
 import net.hydra.jojomod.access.IEntityAndData;
@@ -1181,7 +1182,7 @@ public class BlockGrabPreset extends NewPunchingStand {
                                 ((IMinecartItemAccess)ME).roundabout$getType()
                         );
 
-                        if (stack.hasCustomHoverName()) {
+                        if (stack.has(DataComponents.CUSTOM_NAME)) {
                             $$7.setCustomName(stack.getHoverName());
                         }
                         $$7.setYRot(this.getSelf().getYRot());

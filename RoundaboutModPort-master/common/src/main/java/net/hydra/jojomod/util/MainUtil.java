@@ -1093,7 +1093,7 @@ public class MainUtil {
                     }
                 }
                 ItemStack stack2 = ModBlocks.BLOODY_STONE_MASK_BLOCK.asItem().getDefaultInstance();
-                stack2.setTag(stack.getTag());
+                stack2.applyComponents(stack.getComponentsPatch());
                 LE.setItemSlot(EquipmentSlot.HEAD, stack2);
             }
         }
@@ -1141,20 +1141,20 @@ public class MainUtil {
             ItemStack stack = LE.getItemBySlot(EquipmentSlot.HEAD);
             if (stack != null && !stack.isEmpty() && stack.is(ModBlocks.BLOODY_STONE_MASK_BLOCK.asItem())) {
                 ItemStack stack2 = ModBlocks.EQUIPPABLE_STONE_MASK_BLOCK.asItem().getDefaultInstance();
-                stack2.setTag(stack.getTag());
+                stack2.applyComponents(stack.getComponentsPatch());
                 LE.setItemSlot(EquipmentSlot.HEAD, stack2);
             }
 
             stack = LE.getItemBySlot(EquipmentSlot.MAINHAND);
             if (stack != null && !stack.isEmpty() && stack.is(ModBlocks.BLOODY_STONE_MASK_BLOCK.asItem())) {
                 ItemStack stack2 = ModBlocks.EQUIPPABLE_STONE_MASK_BLOCK.asItem().getDefaultInstance();
-                stack2.setTag(stack.getTag());
+                stack2.applyComponents(stack.getComponentsPatch());
                 LE.setItemSlot(EquipmentSlot.MAINHAND, stack2);
             }
             stack = LE.getItemBySlot(EquipmentSlot.OFFHAND);
             if (stack != null && !stack.isEmpty() && stack.is(ModBlocks.BLOODY_STONE_MASK_BLOCK.asItem())) {
                 ItemStack stack2 = ModBlocks.EQUIPPABLE_STONE_MASK_BLOCK.asItem().getDefaultInstance();
-                stack2.setTag(stack.getTag());
+                stack2.applyComponents(stack.getComponentsPatch());
                 LE.setItemSlot(EquipmentSlot.OFFHAND, stack2);
             }
         }
@@ -1769,7 +1769,7 @@ public class MainUtil {
     public static void loadLivingData(CompoundTag tag, StandUser mob, LivingEntity living){
         if (tag.contains("roundabout.StandDisc", 10)) {
             CompoundTag compoundtag = tag.getCompound("roundabout.StandDisc");
-            ItemStack itemstack = ItemStack.of(compoundtag);
+            ItemStack itemstack = ItemStack.parseOptional(living.registryAccess(), compoundtag);
             if (!itemstack.isEmpty() && itemstack.getItem() instanceof StandDiscItem SD) {
                 mob.roundabout$setStandDisc(itemstack);
                 MainUtil.extractDiscData((living), SD, itemstack);
@@ -1777,7 +1777,7 @@ public class MainUtil {
         }
         if (tag.contains("roundabout.StandRejectionDisc", 10)) {
             CompoundTag compoundtag = tag.getCompound("roundabout.StandRejectionDisc");
-            ItemStack itemstack = ItemStack.of(compoundtag);
+            ItemStack itemstack = ItemStack.parseOptional(living.registryAccess(), compoundtag);
             if (!itemstack.isEmpty() && itemstack.getItem() instanceof StandDiscItem SD) {
                 mob.roundabout$setRejectionStandDisc(itemstack);
                 SD.generateStandPowerRejection(living);
@@ -1816,7 +1816,7 @@ public class MainUtil {
             ItemStack discy = mob.roundabout$getStandDisc();
             CompoundTag compoundtag = new CompoundTag();
             tag.put("roundabout.StandDisc",
-                    MainUtil.saveToDiscData(liv, discy).save(compoundtag));
+                    MainUtil.saveToDiscData(liv, discy).saveOptional(liv.registryAccess()));
         }
         if ((mob.roundabout$getRejectionStandDisc() != null && !mob.roundabout$getRejectionStandDisc().isEmpty())
                 || tag.contains("roundabout.StandRejectionDisc", 10)) {
@@ -1824,7 +1824,7 @@ public class MainUtil {
             if (mob.roundabout$getRejectionStandDisc() == null) {
                 mob.roundabout$setRejectionStandDisc(ItemStack.EMPTY);
             }
-            tag.put("roundabout.StandRejectionDisc", mob.roundabout$getRejectionStandDisc().save(compoundtag));
+            tag.put("roundabout.StandRejectionDisc", mob.roundabout$getRejectionStandDisc().saveOptional(liv.registryAccess()));
         }
 
         CompoundTag compoundtag = tag.getCompound("roundabout");

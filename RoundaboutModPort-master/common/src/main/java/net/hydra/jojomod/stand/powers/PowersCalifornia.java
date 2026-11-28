@@ -1,5 +1,7 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.item.component.ModDataComponents;
+import net.minecraft.world.item.component.CustomData;
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Dynamic;
 import net.hydra.jojomod.access.IMob;
@@ -162,15 +164,15 @@ public class PowersCalifornia extends NewDashPreset {
                     continue;
                 }
 
-                CompoundTag tag = invStack.getTag();
-                if (tag != null &&
-                        tag.getBoolean("activated") &&
+                CompoundTag tag = ModDataComponents.copyData(invStack, ModDataComponents.MEMORY_PIECE);
+                if (tag.getBoolean("activated") &&
                         tag.hasUUID("victim") &&
                         victimId.equals(tag.getUUID("victim"))) {
 
                         tag.putBoolean("activated",false);
 
                         tag.remove("victim");
+                        CustomData.set(ModDataComponents.MEMORY_PIECE, invStack, tag);
                         invStack.setDamageValue(0);
                         inv.setItem(i,invStack);
                 }
@@ -1202,9 +1204,8 @@ public class PowersCalifornia extends NewDashPreset {
                         continue;
                     }
 
-                    CompoundTag tag = invStack.getTag();
-                    if (tag != null &&
-                            tag.hasUUID("victim") &&
+                    CompoundTag tag = ModDataComponents.copyData(invStack, ModDataComponents.MEMORY_PIECE);
+                    if (tag.hasUUID("victim") &&
                             victimId.equals(tag.getUUID("victim"))) {
                         int getKey = tag.getInt("stealType");
 

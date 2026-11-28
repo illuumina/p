@@ -344,13 +344,13 @@ public class IronBallEntity extends AbstractArrow {
     @Override
     public void addAdditionalSaveData(CompoundTag $$0){
         CompoundTag compoundtag = new CompoundTag();
-        $$0.put("ironBall",this.getPickupItem().save(compoundtag));
+        $$0.put("ironBall",this.getPickupItem().saveOptional(this.registryAccess()));
         super.addAdditionalSaveData($$0);
     }
     @Override
     public void readAdditionalSaveData(CompoundTag $$0){
         CompoundTag compoundtag = $$0.getCompound("ironBall");
-        ItemStack itemstack = ItemStack.of(compoundtag);
+        ItemStack itemstack = ItemStack.parseOptional(this.registryAccess(), compoundtag);
         this.setArrow(itemstack);
         super.readAdditionalSaveData($$0);
     }
