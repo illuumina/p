@@ -58,7 +58,7 @@ public class CoinDropScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics);
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
 
         //normal cup
         int centerX = this.width / 2;
@@ -154,5 +154,10 @@ public class CoinDropScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

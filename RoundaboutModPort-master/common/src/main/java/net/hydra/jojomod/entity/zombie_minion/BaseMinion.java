@@ -63,7 +63,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-public class BaseMinion extends PathfinderMob {
+public class BaseMinion extends PathfinderMob implements net.hydra.jojomod.access.IBreathesUnderwater {
     public Entity controller;
     public UUID controller2;
     public boolean homeSet = false;
@@ -123,8 +123,7 @@ public class BaseMinion extends PathfinderMob {
         this.goalSelector.addGoal(11, new LookAtPlayerGoal(this, Player.class, 3.0F, 1.0F));
         this.goalSelector.addGoal(12, new LookAtPlayerGoal(this, Mob.class, 8.0F));
    }
-    @Override
-    public boolean canBreatheUnderwater(){
+    public boolean roundabout$breathesUnderwater(){
         return true;
     }
 
@@ -517,11 +516,6 @@ public class BaseMinion extends PathfinderMob {
     @Override
     public float getWalkTargetValue(BlockPos $$0, LevelReader $$1) {
         return InfestedBlock.isCompatibleHostBlock($$1.getBlockState($$0.below())) ? 10.0F : super.getWalkTargetValue($$0, $$1);
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.UNDEAD;
     }
 
     @Override

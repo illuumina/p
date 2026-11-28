@@ -225,14 +225,15 @@ public class RattEntity extends StandEntity {
     }
 
     @Override
-    public @Nullable Entity changeDimension(ServerLevel $$0) {
+    public @Nullable Entity changeDimension(net.minecraft.world.level.portal.DimensionTransition $$transition) {
+        ServerLevel $$0 = $$transition.newLevel();
         if (this.getUser() != null) {
             StandUser SU = (StandUser) this.getUser();
             if (SU.roundabout$getStandPowers() instanceof PowersRatt PR) {
                 PR.RecallClient(true);
             }
         }
-        return super.changeDimension($$0);
+        return super.changeDimension($$transition);
     }
 
     @Override

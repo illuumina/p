@@ -85,8 +85,9 @@ public class FallenSpider extends FallenMob implements PlayerRideableJumping {
     }
 
     @Override
-    protected float getStandingEyeHeight(Pose $$0, EntityDimensions $$1) {
-        return 0.65F;
+    protected EntityDimensions getDefaultDimensions(Pose $$0) {
+        EntityDimensions $$d = super.getDefaultDimensions($$0);
+        return $$d.withEyeHeight(0.65F);
     }
 
     @Override
@@ -230,11 +231,6 @@ public class FallenSpider extends FallenMob implements PlayerRideableJumping {
         if (!$$0.is(Blocks.COBWEB)) {
             super.makeStuckInBlock($$0, $$1);
         }
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.ARTHROPOD;
     }
 
     @Override

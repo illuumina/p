@@ -110,8 +110,9 @@ public class FallenPhantom extends FallenMob implements PlayerRideableJumping {
     }
 
     @Override
-    protected float getStandingEyeHeight(Pose $$0, EntityDimensions $$1) {
-        return $$1.height * 0.35f;
+    protected EntityDimensions getDefaultDimensions(Pose $$0) {
+        EntityDimensions $$d = super.getDefaultDimensions($$0);
+        return $$d.withEyeHeight($$d.height() * 0.35f);
     }
     @Override
     public boolean onClimbable() {
@@ -323,11 +324,6 @@ public class FallenPhantom extends FallenMob implements PlayerRideableJumping {
         } else {
             return super.getDeathSound();
         }
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.UNDEAD;
     }
 
     protected float playerJumpPendingScale;

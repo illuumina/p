@@ -452,7 +452,7 @@ public class ThrownObjectEntity extends ThrowableItemProjectile {
     }
 
     @Override
-    protected float getGravity() {
+    protected double getDefaultGravity() {
         if (getSuperThrow()){
             return 0;
         } else {
@@ -1207,8 +1207,8 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
         Direction face = hitResult.getDirection();
         Vec3 hitLoc = hitResult.getLocation();
         EntityDimensions dims = entityType.getDimensions();
-        double halfWidth = dims.width * 0.5D + 0.05D;
-        double height = dims.height;
+        double halfWidth = dims.width() * 0.5D + 0.05D;
+        double height = dims.height();
 
         // basically, all of these checks look for possible places to spawn the mob in, the spawn it there, with a fallback just in case it doesn't find one
         Vec3 candidate = switch (face) {

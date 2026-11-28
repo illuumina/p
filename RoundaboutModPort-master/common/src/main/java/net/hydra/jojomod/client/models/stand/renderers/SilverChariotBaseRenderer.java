@@ -233,7 +233,7 @@ public class SilverChariotBaseRenderer<T extends StandEntity> extends StandRende
                     relativePos.y + 1.5D,
                     relativePos.z
             );
-            this.setupRotations(mobEntity, matrixStack, mobEntity.tickCount + g, entityYaw, g);
+            this.setupRotations(mobEntity, matrixStack, mobEntity.tickCount + g, entityYaw, g, mobEntity.getScale());
             // this.setupRotations(mobEntity, matrixStack, g, entityYaw, g);
             matrixStack.mulPose((Axis.ZP.rotationDegrees(180.0F)));
             this.scale(mobEntity, matrixStack, g);

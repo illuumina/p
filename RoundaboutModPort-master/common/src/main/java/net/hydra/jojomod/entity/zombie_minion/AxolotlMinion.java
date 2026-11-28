@@ -14,7 +14,7 @@ import org.joml.Vector3f;
 
 import java.util.Map;
 
-public class AxolotlMinion extends BaseMinion  implements LerpingModel {
+public class AxolotlMinion extends BaseMinion  implements LerpingModel, net.hydra.jojomod.access.IBreathesUnderwater {
     public AxolotlMinion(EntityType<? extends AxolotlMinion> $$0, Level $$1) {
         super($$0, $$1);
     }
@@ -39,7 +39,7 @@ public class AxolotlMinion extends BaseMinion  implements LerpingModel {
     public Map<String, Vector3f> getModelRotationValues() {
         return this.modelRotationValues;
     }
-    public boolean canBreatheUnderwater() {
+    public boolean roundabout$breathesUnderwater() {
         return true;
     }
 
@@ -80,8 +80,9 @@ public class AxolotlMinion extends BaseMinion  implements LerpingModel {
         return (double)1.5F + (double)$$0.getBbWidth() * (double)2.0F;
     }
     @Override
-    protected float getStandingEyeHeight(Pose $$0, EntityDimensions $$1) {
-        return $$1.height * 0.655F;
+    protected EntityDimensions getDefaultDimensions(Pose $$0) {
+        EntityDimensions $$d = super.getDefaultDimensions($$0);
+        return $$d.withEyeHeight($$d.height() * 0.655F);
     }
 
     public int getMaxHeadXRot() {

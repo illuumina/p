@@ -79,8 +79,13 @@ public class ConfigScreen extends Screen {
 
     @Override
     public void render(GuiGraphics drawContext, int mouseX, int mouseY, float tickDelta) {
-        this.renderBackground(drawContext);
+        super.renderBackground(drawContext, mouseX, mouseY, tickDelta);
         this.listWidget.render(drawContext, mouseX, mouseY, tickDelta);
         super.render(drawContext, mouseX, mouseY, tickDelta);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

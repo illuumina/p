@@ -86,7 +86,7 @@ public final class DiverDownDisguiseScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        renderBackground(graphics);
+        super.renderBackground(graphics, mouseX, mouseY, delta);
         graphics.drawCenteredString(font, Component.translatable("roundabout.diver_down.disguise.title"),
                 width / 2, height / 2 - 36, -1);
         super.render(graphics, mouseX, mouseY, delta);
@@ -99,5 +99,10 @@ public final class DiverDownDisguiseScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

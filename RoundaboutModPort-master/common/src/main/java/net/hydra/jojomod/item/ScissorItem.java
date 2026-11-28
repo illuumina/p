@@ -1,7 +1,7 @@
 package net.hydra.jojomod.item;
 
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.util.MainUtil;
@@ -31,18 +31,18 @@ public class ScissorItem extends TieredItem {
     /**It is basically a hybrid speedy weapon + shears that also inflicts bleed on strike*/
 
     private final float attackDamage;
-    private final Multimap<Attribute, AttributeModifier> defaultModifiers;
+    private final ItemAttributeModifiers defaultModifiers;
 
     public ScissorItem(Tier $$0, float $$1, float $$2, Item.Properties $$3) {
         super($$0, $$3);
         $$3.defaultDurability(238);
         this.attackDamage = $$1 + $$0.getAttackDamageBonus();
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> $$4 = ImmutableMultimap.builder();
-        $$4.put(
+        ItemAttributeModifiers.Builder $$4 = ItemAttributeModifiers.builder();
+        $$4.add(
                 Attributes.ATTACK_DAMAGE,
-                new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", (double)this.attackDamage, AttributeModifier.Operation.ADDITION)
+                new AttributeModifier(BASE_ATTACK_DAMAGE_ID, (double)this.attackDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND
         );
-        $$4.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (double)$$2, AttributeModifier.Operation.ADDITION));
+        $$4.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, (double)$$2, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         this.defaultModifiers = $$4.build();
     }
 
@@ -57,8 +57,8 @@ public class ScissorItem extends TieredItem {
 
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot $$0) {
-        return $$0 == EquipmentSlot.MAINHAND ? this.defaultModifiers : super.getDefaultAttributeModifiers($$0);
+    public ItemAttributeModifiers getDefaultAttributeModifiers() {
+        return this.defaultModifiers;
     }
 
     @Override
@@ -67,7 +67,7 @@ public class ScissorItem extends TieredItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
 
@@ -91,7 +91,7 @@ public class ScissorItem extends TieredItem {
     }
 
     @Override
-    public boolean isCorrectToolForDrops(BlockState $$0) {
+    public boolean isCorrectToolForDrops(ItemStack $$tool, BlockState $$0) {
         return $$0.is(Blocks.COBWEB) || $$0.is(Blocks.REDSTONE_WIRE) || $$0.is(Blocks.TRIPWIRE);
     }
 

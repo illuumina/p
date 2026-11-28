@@ -1,6 +1,7 @@
 package net.hydra.jojomod.item;
 
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.entity.pathfinding.AnubisPossessorEntity;
@@ -106,7 +107,7 @@ public class AnubisItem extends Item {
                             1, 0.2, 0.2, 0.2, 0.05);
                 }
 
-                if (getUseDuration($$2)-$$3+1 == 20){
+                if (getUseDuration($$2, $$1)-$$3+1 == 20){
                     ((StandUser) $$1).roundabout$getStandPowers().playSoundsIfNearby(SoundIndex.SWORD_UNSHEATHE, 12, false);
                 }
             }
@@ -131,7 +132,7 @@ public class AnubisItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 50;
     }
 

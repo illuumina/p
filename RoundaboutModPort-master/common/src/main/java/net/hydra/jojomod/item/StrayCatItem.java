@@ -249,7 +249,7 @@ public class StrayCatItem extends Item {
         return value;
     }
 
-    @Override public int getUseDuration(ItemStack $$0) {
+    @Override public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 1;
     }
     @Override public UseAnim getUseAnimation(ItemStack $$0) {

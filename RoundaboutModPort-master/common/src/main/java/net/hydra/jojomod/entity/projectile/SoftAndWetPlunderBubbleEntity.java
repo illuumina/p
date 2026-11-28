@@ -875,7 +875,7 @@ public class SoftAndWetPlunderBubbleEntity extends SoftAndWetBubbleEntity {
     }
 
     protected float getEyeHeight(Pose $$0, EntityDimensions $$1) {
-        return $$1.height * 0.1F;
+        return $$1.height() * 0.1F;
     }
 
     public boolean hasDitchedItem = false;

@@ -17,7 +17,7 @@ public class IronBallCrossbowItem extends CrossbowItem {
     }
 
     public void releaseUsing(ItemStack $$0, Level $$1, LivingEntity $$2, int $$3) {
-        int $$4 = this.getUseDuration($$0) - $$3;
+        int $$4 = this.getUseDuration($$0, $$2) - $$3;
         float $$5 = getPowerForTime($$4, $$0);
         if ($$5 >= 1.0F && !isCharged($$0) && tryLoadProjectiles($$2, $$0)) {
             setCharged($$0, true);

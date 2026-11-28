@@ -1037,13 +1037,12 @@ public class SheerHeartAttackEntity extends StandEntity {
 
 			boolean undeadAndArthropodIgnore = ClientNetworking.getAppropriateConfig().killerQueenSettings.sheerHeartAttackSeenUndeadAndArthropod;
 
-			MobType mobType = LE.getMobType();
 			if (undeadAndArthropodIgnore
-					&& (mobType.equals(MobType.UNDEAD) || mobType.equals(MobType.ARTHROPOD)
+					&& (LE.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) || LE.getType().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD)
 					|| (LE instanceof FallenMob) ) || (LE instanceof FallenMob FM && !FM.getActivated())
 					|| FateTypes.isVampire(LE) || FateTypes.isZombie(LE)) { points -= 30;}
 			if (!undeadAndArthropodIgnore
-					&& (mobType.equals(MobType.UNDEAD) || mobType.equals(MobType.ARTHROPOD))) {
+					&& (LE.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) || LE.getType().is(net.minecraft.tags.EntityTypeTags.ARTHROPOD))) {
 				points -= 10;
 			}
 		}

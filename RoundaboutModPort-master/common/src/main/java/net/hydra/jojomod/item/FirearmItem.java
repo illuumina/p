@@ -1,9 +1,9 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.world.item.Item;
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
 import net.hydra.jojomod.access.IGEProjectile;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.client.ClientUtil;
@@ -49,22 +49,22 @@ public abstract class FirearmItem extends Item {
 
     public static boolean cycleReload = false;
 
-    private final Multimap<Attribute, AttributeModifier> defaultModifiers;
-    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot equipmentSlot) {
-        return equipmentSlot == EquipmentSlot.MAINHAND ? this.defaultModifiers : super.getDefaultAttributeModifiers(equipmentSlot);
+    private final ItemAttributeModifiers defaultModifiers;
+    public ItemAttributeModifiers getDefaultAttributeModifiers() {
+        return this.defaultModifiers;
     }
 
     public FirearmItem(Item.Properties $$3,float speed) {
         super($$3);
 
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-        builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", speed, AttributeModifier.Operation.ADDITION));
+        ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
+        builder.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, speed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         this.defaultModifiers = builder.build();
     }
     public FirearmItem(Item.Properties $$3) {
         super($$3);
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-        builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", -1.3, AttributeModifier.Operation.ADDITION));
+        ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
+        builder.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -1.3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         this.defaultModifiers = builder.build();
 
     }
@@ -319,7 +319,7 @@ public abstract class FirearmItem extends Item {
 
     // getters and setters overrides
     @Override
-    public int getUseDuration(ItemStack stack) { return 72000; }
+    public int getUseDuration(ItemStack stack, LivingEntity $$user) { return 72000; }
     @Override
     public boolean isEnchantable(ItemStack p_41456_) { return false; }
     @Override

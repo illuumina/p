@@ -59,7 +59,7 @@ public class GlaiveItem extends SwordItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
 
@@ -76,7 +76,7 @@ public class GlaiveItem extends SwordItem {
 
         if ($$1.getAttackStrengthScale(1) >= 1F) {
             $$1.startUsingItem($$2);
-                if ($$1.getUseItem() == $$3 && $$1.getUseItemRemainingTicks() == $$1.getUseItem().getUseDuration()) {
+                if ($$1.getUseItem() == $$3 && $$1.getUseItemRemainingTicks() == $$1.getUseItem().getUseDuration($$1)) {
                     if (!$$0.isClientSide) {
                         ((StandUser) $$1).roundabout$getStandPowers().playSoundsIfNearby(SoundIndex.GLAIVE_CHARGE, 10, false);
                     }
@@ -90,7 +90,7 @@ public class GlaiveItem extends SwordItem {
     @Override
     public void releaseUsing(ItemStack $$0, Level $$1, LivingEntity $$2, int $$3) {
         if ($$2 instanceof Player $$4) {
-            int $$5 = this.getUseDuration($$0) - $$3;
+            int $$5 = this.getUseDuration($$0, $$2) - $$3;
             int itemTime = 20;
             if (!$$1.isClientSide) {
                 ((StandUser) $$4).roundabout$getStandPowers().stopSoundsIfNearby(SoundIndex.ITEM_GROUP, 30,false);

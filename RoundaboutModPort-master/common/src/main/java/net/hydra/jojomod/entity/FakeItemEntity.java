@@ -371,8 +371,9 @@ public class FakeItemEntity extends Entity implements TraceableEntity {
 
     @Nullable
     @Override
-    public Entity changeDimension(ServerLevel $$0) {
-        Entity $$1 = super.changeDimension($$0);
+    public Entity changeDimension(net.minecraft.world.level.portal.DimensionTransition $$transition) {
+        ServerLevel $$0 = $$transition.newLevel();
+        Entity $$1 = super.changeDimension($$transition);
         if (!this.level().isClientSide && $$1 instanceof FakeItemEntity) {
             ((FakeItemEntity)$$1).mergeWithNeighbours();
         }

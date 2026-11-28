@@ -1,5 +1,7 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.*;
 import net.hydra.jojomod.entity.projectile.*;
@@ -23,19 +25,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
 
 public class BowlerHatItem extends TieredItem {
 
     private final float attackDamage;
-    private final Multimap<Attribute, AttributeModifier> defaultModifiers;
+    private final ItemAttributeModifiers defaultModifiers;
 
     public BowlerHatItem(Tier tier, float attackDamage, float attackSpeed, Item.Properties properties) {
         super(tier, properties);
         properties.defaultDurability(238);
         this.attackDamage = 0;
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+        ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
         this.defaultModifiers = builder.build();
     }
 
@@ -49,8 +49,8 @@ public class BowlerHatItem extends TieredItem {
     }
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot $$0) {
-        return $$0 == EquipmentSlot.MAINHAND ? this.defaultModifiers : super.getDefaultAttributeModifiers($$0);
+    public ItemAttributeModifiers getDefaultAttributeModifiers() {
+        return this.defaultModifiers;
     }
 
     @Override
@@ -59,7 +59,7 @@ public class BowlerHatItem extends TieredItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
 
@@ -69,7 +69,7 @@ public class BowlerHatItem extends TieredItem {
 
         if (player.getAttackStrengthScale(1) >= 1F) {
             player.startUsingItem(interactionHand);
-            if (player.getUseItem() == itemStack && player.getUseItemRemainingTicks() == player.getUseItem().getUseDuration()) {
+            if (player.getUseItem() == itemStack && player.getUseItemRemainingTicks() == player.getUseItem().getUseDuration(player)) {
                 dimension.playSound(null, player, ModSounds.BOWLER_HAT_AIM_SOUND_EVENT, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
         }
@@ -87,7 +87,7 @@ public class BowlerHatItem extends TieredItem {
     @Override
     public void releaseUsing(ItemStack stack, Level dimension, LivingEntity livingEntity, int timeLeft) {
         if (!dimension.isClientSide && livingEntity instanceof Player player) {
-            int chargeTime = this.getUseDuration(stack) - timeLeft;
+            int chargeTime = this.getUseDuration(stack, livingEntity) - timeLeft;
 
             if (chargeTime >= 10) {
                 player.getCooldowns().addCooldown(stack.getItem(), 60);

@@ -206,7 +206,7 @@ public class FleshBlock
     }
 
     @Override
-    public ItemStack pickupBlock(LevelAccessor level, BlockPos blockPos, BlockState blockState) {
+    public ItemStack pickupBlock(@org.jetbrains.annotations.Nullable net.minecraft.world.entity.player.Player $$player, LevelAccessor level, BlockPos blockPos, BlockState blockState) {
         ItemStack stack = new ItemStack(ModItems.FLESH_BUCKET);
         int bucketFill = 0;
         for (int x=-2;x<3;x++) {

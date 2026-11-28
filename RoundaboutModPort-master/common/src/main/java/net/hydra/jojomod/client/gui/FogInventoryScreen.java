@@ -572,7 +572,7 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
     }
 
     @Override
-    public boolean mouseScrolled(double $$0, double $$1, double $$2) {
+    public boolean mouseScrolled(double $$0, double $$1, double $$scrollX, double $$2) {
         if (!this.canScroll()) {
             return false;
         } else {
@@ -622,7 +622,7 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
                     this.minecraft.player.level().registryAccess()
             );
         }
-        this.renderBackground($$0);
+        super.renderBackground($$0, $$1, $$2, $$3);
         super.render($$0, $$1, $$2, $$3);
 
 
@@ -958,5 +958,10 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
         public boolean mayPickup(Player $$0) {
             return this.target.mayPickup($$0);
         }
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

@@ -228,7 +228,7 @@ public class KingNothingEntity extends FollowingStandEntity {
 
     @Override
     public boolean isTechnicallyInImpassableWall() {
-        float $$0 = this.getDimensions(this.getPose()).width * 0.8F;
+        float $$0 = this.getDimensions(this.getPose()).width() * 0.8F;
         AABB $$1 = AABB.ofSize(this.getBoundingBox().getCenter(), (double)$$0, 1.0E-6, (double)$$0);
         return BlockPos.betweenClosedStream($$1)
                 .anyMatch(
@@ -251,7 +251,7 @@ public class KingNothingEntity extends FollowingStandEntity {
 
     @Override
     public boolean isTechnicallyInWall() {
-        float $$0 = this.getDimensions(this.getPose()).width * 0.8F;
+        float $$0 = this.getDimensions(this.getPose()).width() * 0.8F;
         AABB $$1 = AABB.ofSize(this.getBoundingBox().getCenter(), (double)$$0, 1.0E-6, (double)$$0);
         return BlockPos.betweenClosedStream($$1)
                 .anyMatch(

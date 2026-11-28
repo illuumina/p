@@ -145,7 +145,7 @@ public class ZombieHorseThreadItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 32;
     }
 

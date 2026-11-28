@@ -32,7 +32,7 @@ public class StandArrowBowItem {
                 ci.cancel();
                 if (!$$6.isEmpty()){
 
-                    int $$7 = this.getUseDuration($$0) - $$3;
+                    int $$7 = this.getUseDuration($$0, $$2) - $$3;
                     float $$8 = getPowerForTime($$7);
                     if (!((double)$$8 < 0.1)) {
                         if (!$$1.isClientSide) {
@@ -94,7 +94,7 @@ public class StandArrowBowItem {
      * */
 
     @Shadow
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
 

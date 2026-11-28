@@ -151,7 +151,7 @@ public class ItemImbueScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        this.renderBackground(guiGraphics);
+        super.renderBackground(guiGraphics, mouseX, mouseY, partialTicks);
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         guiGraphics.blit(MENU_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
@@ -201,7 +201,7 @@ public class ItemImbueScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+    public boolean mouseScrolled(double mouseX, double mouseY, double $$scrollX, double delta) {
         if (this.canScroll()) {
             int totalRows = Mth.ceil((float) this.filteredOptions.size() / (float) this.totalColumns);
             int hiddenRows = totalRows - this.visibleRows;
@@ -210,7 +210,7 @@ public class ItemImbueScreen extends Screen {
             this.scrollOffs = Mth.clamp(this.scrollOffs, 0.0F, 1.0F);
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, delta);
+        return super.mouseScrolled(mouseX, mouseY, $$scrollX, delta);
     }
 
     @Override
@@ -308,5 +308,10 @@ public class ItemImbueScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

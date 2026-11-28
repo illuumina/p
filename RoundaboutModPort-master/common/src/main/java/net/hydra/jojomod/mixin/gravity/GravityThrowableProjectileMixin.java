@@ -29,12 +29,12 @@ public abstract class GravityThrowableProjectileMixin extends Entity implements 
     }
 
     @Shadow
-    protected abstract float getGravity();
+    protected abstract double getDefaultGravity();
 
     @Unique
     @Override
     public float rdbt$getGravity(){
-        return getGravity();
+        return (float) getDefaultGravity();
     }
     /*@Override
     public Direction gravitychanger$getAppliedGravityDirection() {

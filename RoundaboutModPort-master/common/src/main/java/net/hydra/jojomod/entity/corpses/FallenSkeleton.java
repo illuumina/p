@@ -102,12 +102,6 @@ public class FallenSkeleton extends FallenMob implements RangedAttackMob  {
         }
     }
     @Override
-    public MobType getMobType() {
-        return MobType.UNDEAD;
-    }
-
-
-    @Override
     public void performRangedAttack(LivingEntity $$0, float $$1) {
         ItemStack $$2 = this.getProjectile(this.getItemInHand(ProjectileUtil.getWeaponHoldingHand(this, Items.BOW)));
         AbstractArrow $$3 = this.getArrow($$2, $$1);

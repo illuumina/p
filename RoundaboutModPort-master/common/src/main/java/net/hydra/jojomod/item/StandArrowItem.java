@@ -202,14 +202,14 @@ public class StandArrowItem extends RoundaboutArrowItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
     @Override
     public void releaseUsing(ItemStack $$0, Level $$1, LivingEntity $$2, int $$3) {
         if (!$$1.isClientSide) {
             if (!($$0.getDamageValue() >= $$0.getMaxDamage())) {
-                int $$5 = this.getUseDuration($$0) - $$3;
+                int $$5 = this.getUseDuration($$0, $$2) - $$3;
                 int itemTime = 5;
                 if ($$5 >= itemTime) {
                     if ($$2 instanceof Player PE) {

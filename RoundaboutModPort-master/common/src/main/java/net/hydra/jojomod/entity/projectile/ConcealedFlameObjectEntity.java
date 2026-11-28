@@ -40,7 +40,7 @@ public class ConcealedFlameObjectEntity extends ThrowableItemProjectile implemen
     private void initDataTrackerRoundabout(CallbackInfo ci) {
     }
     @Override
-    protected float getGravity() {
+    protected double getDefaultGravity() {
         return 0.0F;
     }
 

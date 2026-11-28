@@ -89,7 +89,7 @@ public class MemoryChessPieceItem extends BlockItem {
     }
     /**Default 72000*/
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
     @Override
@@ -98,7 +98,7 @@ public class MemoryChessPieceItem extends BlockItem {
             return;
         }
 
-        int usedTime = this.getUseDuration(stack) - timeLeft;
+        int usedTime = this.getUseDuration(stack, entity) - timeLeft;
         int itemTime = 7;
 
         if (usedTime < itemTime) {

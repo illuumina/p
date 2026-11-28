@@ -27,7 +27,7 @@ public class LyinEyesInventoryScreen extends AbstractContainerScreen<LyinEyesInv
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics);
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
     }
@@ -36,5 +36,10 @@ public class LyinEyesInventoryScreen extends AbstractContainerScreen<LyinEyesInv
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         //oops, it's gone now :/
         graphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 4210752, false);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

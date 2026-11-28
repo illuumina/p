@@ -1,7 +1,7 @@
 package net.hydra.jojomod.item;
 
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.hydra.jojomod.entity.projectile.HarpoonEntity;
 import net.hydra.jojomod.entity.projectile.ThrownObjectEntity;
 import net.hydra.jojomod.event.ModParticles;
@@ -37,13 +37,13 @@ import net.minecraft.world.phys.Vec3;
 public class HarpoonItem extends Item {
     public static final int THROW_THRESHOLD_TIME = 10;
     public static final float SHOOT_POWER = 2.5F;
-    private final Multimap<Attribute, AttributeModifier> defaultModifiers;
+    private final ItemAttributeModifiers defaultModifiers;
 
     public HarpoonItem(Item.Properties $$0) {
         super($$0);
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> $$1 = ImmutableMultimap.builder();
-        $$1.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", 6.0, AttributeModifier.Operation.ADDITION));
-        $$1.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", -2.7F, AttributeModifier.Operation.ADDITION));
+        ItemAttributeModifiers.Builder $$1 = ItemAttributeModifiers.builder();
+        $$1.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 6.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        $$1.add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.7F, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         this.defaultModifiers = $$1.build();
     }
 
@@ -58,7 +58,7 @@ public class HarpoonItem extends Item {
     }
 
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
 
@@ -71,7 +71,7 @@ public class HarpoonItem extends Item {
     @Override
     public void releaseUsing(ItemStack $$0, Level $$1, LivingEntity $$2, int $$3) {
         if ($$2 instanceof Player $$4) {
-            int $$5 = this.getUseDuration($$0) - $$3;
+            int $$5 = this.getUseDuration($$0, $$2) - $$3;
             if ($$5 >= 10) {
                     if (!$$1.isClientSide) {
                         $$0.hurtAndBreak(1, $$4, LivingEntity.getSlotForHand($$2.getUsedItemHand()));
@@ -132,8 +132,8 @@ public class HarpoonItem extends Item {
     }
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot $$0) {
-        return $$0 == EquipmentSlot.MAINHAND ? this.defaultModifiers : super.getDefaultAttributeModifiers($$0);
+    public ItemAttributeModifiers getDefaultAttributeModifiers() {
+        return this.defaultModifiers;
     }
 
     @Override

@@ -39,10 +39,15 @@ public class D4CCloneInventoryScreen extends AbstractContainerScreen<D4CCloneInv
     }
 
     public void render(GuiGraphics p_281697_, int p_282103_, int p_283529_, float p_283079_) {
-        this.renderBackground(p_281697_);
+        super.renderBackground(p_281697_, p_282103_, p_283529_, p_283079_);
         this.xMouse = (float)p_282103_;
         this.yMouse = (float)p_283529_;
         super.render(p_281697_, p_282103_, p_283529_, p_283079_);
         this.renderTooltip(p_281697_, p_282103_, p_283529_);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

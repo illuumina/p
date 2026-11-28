@@ -32,7 +32,7 @@ public class GamblingGameSelectionScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics);
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
         int centerX = this.width / 2;
         int startY = this.height / 2 - 60;
 
@@ -129,5 +129,10 @@ public class GamblingGameSelectionScreen extends Screen {
         Minecraft.getInstance().getSoundManager().play(
                 SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
         );
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
     }
 }

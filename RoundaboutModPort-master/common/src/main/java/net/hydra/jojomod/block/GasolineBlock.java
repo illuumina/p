@@ -201,7 +201,7 @@ public class GasolineBlock extends Block implements BucketPickup {
     }
 
     @Override
-    public ItemStack pickupBlock(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
+    public ItemStack pickupBlock(@org.jetbrains.annotations.Nullable net.minecraft.world.entity.player.Player $$player, LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
         if (blockState.getValue(LEVEL) < 2) {
             levelAccessor.setBlock(blockPos, Blocks.AIR.defaultBlockState(), 11);
             return new ItemStack(ModItems.GASOLINE_BUCKET);

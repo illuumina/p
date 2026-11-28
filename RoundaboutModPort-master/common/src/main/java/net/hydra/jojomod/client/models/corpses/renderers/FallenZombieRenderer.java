@@ -59,8 +59,8 @@ public class FallenZombieRenderer extends HumanoidMobRenderer<FallenZombie, Fall
 
 
     @Override
-    protected void setupRotations(FallenZombie FM, PoseStack pose, float $$2, float $$3, float $$4) {
-        super.setupRotations(FM,pose,$$2,$$3,$$4);
+    protected void setupRotations(FallenZombie FM, PoseStack pose, float $$2, float $$3, float $$4, float $$scale) {
+        super.setupRotations(FM,pose,$$2,$$3,$$4, $$scale);
         int tickTock = FM.ticksThroughPhases;
         if (FM.getPhasesFull()){
             tickTock = 10;

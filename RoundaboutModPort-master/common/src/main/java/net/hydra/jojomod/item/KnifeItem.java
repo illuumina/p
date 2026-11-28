@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.minecraft.world.entity.LivingEntity;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.hydra.jojomod.entity.projectile.KnifeEntity;
@@ -51,14 +52,14 @@ public class KnifeItem extends Item{
 
     /**Default 72000*/
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
 
     @Override
     public void releaseUsing(ItemStack $$0, Level $$1, LivingEntity $$2, int $$3) {
         if ($$2 instanceof Player $$4) {
-            int $$5 = this.getUseDuration($$0) - $$3;
+            int $$5 = this.getUseDuration($$0, $$2) - $$3;
             int itemTime = 10;
             if ($$0.is(ModItems.KNIFE)){itemTime=5;}
             if ($$5 >= itemTime) {

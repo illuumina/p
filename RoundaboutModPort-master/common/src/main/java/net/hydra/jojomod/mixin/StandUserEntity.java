@@ -2678,6 +2678,8 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     public void roundabout$canBreatheUnderwater(CallbackInfoReturnable<Boolean> cir) {
         if (FateTypes.isZombie(rdbt$this())) {
             cir.setReturnValue(false);
+        } else if ((Object) this instanceof net.hydra.jojomod.access.IBreathesUnderwater $$b && $$b.roundabout$breathesUnderwater()) {
+            cir.setReturnValue(true);
         }
     }
     public void rdbt$onSyncedDataUpdated2(EntityDataAccessor<?> $$0){

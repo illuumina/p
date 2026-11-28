@@ -35,7 +35,7 @@ public class GasolineCanItem extends Item {
 
     /**Default 72000*/
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
         return 72000;
     }
 

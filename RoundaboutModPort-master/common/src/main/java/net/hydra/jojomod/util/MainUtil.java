@@ -1334,7 +1334,7 @@ public class MainUtil {
 
     // if splattered vampire blood can resurrect a mob when they die
     public static boolean canMobResurrectWithBlood(Entity mob) {
-        if (mob instanceof Mob mb && (mb.getMobType() == MobType.UNDEAD || mb instanceof ZombieHorse))
+        if (mob instanceof Mob mb && (mb.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) || mb instanceof ZombieHorse))
             return false;
         return true;
     }

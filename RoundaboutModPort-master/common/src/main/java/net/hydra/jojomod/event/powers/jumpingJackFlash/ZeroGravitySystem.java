@@ -530,7 +530,7 @@ public class ZeroGravitySystem {
         Direction face = null;
         double closest = Double.MAX_VALUE;
         for (FallingBlockEntity block : player.level().getEntitiesOfClass(FallingBlockEntity.class,
-                bounds.inflate(SURFACE_ATTACH_DISTANCE + player.getDimensions(Pose.STANDING).height - player.getBbHeight()),
+                bounds.inflate(SURFACE_ATTACH_DISTANCE + player.getDimensions(Pose.STANDING).height() - player.getBbHeight()),
                 JJFFloatingBlocks::isFloating)) {
             for (Direction direction : Direction.values()) {
                 AABB probe = makeSurfaceProbe(player, direction, SURFACE_ATTACH_DISTANCE);
@@ -570,7 +570,7 @@ public class ZeroGravitySystem {
         Vec3 tangent = look.subtract(normal.scale(look.dot(normal)));
         double gap = floatingSurfaceGap(player.getBoundingBox(), block.getBoundingBox(), face);
         double clearance = face == Direction.UP
-                ? player.getDimensions(Pose.STANDING).height - player.getBbHeight() : 0.0D;
+                ? player.getDimensions(Pose.STANDING).height() - player.getBbHeight() : 0.0D;
         Vec3 movement = block.getDeltaMovement().add(normal.scale(clamp(gap - clearance, -0.20D, 0.20D)));
         if (face != Direction.UP && tangent.lengthSqr() > 0.0001D) {
             movement = movement.add(tangent.normalize().scale(SUCTION_MOVE_SPEED * player.zza));
@@ -826,7 +826,7 @@ public class ZeroGravitySystem {
 
             case UP -> {
                 double standingHeight =
-                        entity.getDimensions(Pose.STANDING).height;
+                        entity.getDimensions(Pose.STANDING).height();
 
                 double currentHeight =
                         entity.getBbHeight();

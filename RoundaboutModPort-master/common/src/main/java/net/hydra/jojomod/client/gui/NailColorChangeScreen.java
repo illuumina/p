@@ -209,7 +209,7 @@ public class NailColorChangeScreen extends Screen {
     }
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float delta) {
-        renderBackground(guiGraphics);
+        super.renderBackground(guiGraphics, mouseX, mouseY, delta);
 
         guiGraphics.pose().pushPose();
         RenderSystem.enableBlend();
@@ -384,5 +384,10 @@ public class NailColorChangeScreen extends Screen {
         return p_97772_ >= (double)(p_97768_) && p_97772_ < (double)(p_97768_ + p_97770_) && p_97773_ >= (double)(p_97769_) && p_97773_ < (double)(p_97769_ + p_97771_);
     }
 
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
+    }
 }
 

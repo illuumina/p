@@ -869,8 +869,9 @@ public class D4CCloneEntity extends CloneEntity implements ContainerListener,Has
     }
 
     @Nullable
-    public Entity changeDimension(ServerLevel p_35295_) {
+    public Entity changeDimension(net.minecraft.world.level.portal.DimensionTransition $$transition) {
+        ServerLevel p_35295_ = $$transition.newLevel();
         stopInteraction();
-        return super.changeDimension(p_35295_);
+        return super.changeDimension($$transition);
     }
 }

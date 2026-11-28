@@ -79,8 +79,9 @@ public class TuskHoleEntity extends GroundPathfindingStandAttackEntity {
 
 
     @Override
-    protected float getStandingEyeHeight(Pose $$0, EntityDimensions $$1) {
-        return 0.6F;
+    protected EntityDimensions getDefaultDimensions(Pose $$0) {
+        EntityDimensions $$d = super.getDefaultDimensions($$0);
+        return $$d.withEyeHeight(0.6F);
     }
 
     @Override
@@ -452,7 +453,8 @@ class TuskHoleAttackGoal extends MeleeAttackGoal {
     }
 
     @Override
-    protected void checkAndPerformAttack(LivingEntity $$0, double $$1) {
+    protected void checkAndPerformAttack(LivingEntity $$0) {
+            double $$1 = this.mob.distanceToSqr($$0);
         double $$2 = 1.5F;
         if ($$1 <= $$2) {
             this.mob.doHurtTarget($$0);

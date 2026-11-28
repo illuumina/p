@@ -37,9 +37,9 @@ public class AnubisGuardian extends AbstractIllager implements RangedAttackMob {
 
 
     @Override
-    protected void dropCustomDeathLoot(DamageSource $$0, int $$1, boolean $$2) {
+    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel $$level, DamageSource $$0, boolean $$2) {
         this.spawnAtLocation(ModItems.ANUBIS_ITEM.getDefaultInstance());
-        super.dropCustomDeathLoot($$0, $$1, $$2);
+        super.dropCustomDeathLoot($$level, $$0, $$2);
     }
 
     public static final EntityDataAccessor<Integer> SUMMONER_ID = SynchedEntityData.defineId(AnubisGuardian.class, EntityDataSerializers.INT);
@@ -323,8 +323,9 @@ static class SwordRush extends MeleeAttackGoal {
 
 
     @Override
-    protected void checkAndPerformAttack(LivingEntity $$0, double $$1) {
-        double $$2 = this.getAttackReachSqr($$0);
+    protected void checkAndPerformAttack(LivingEntity $$0) {
+            double $$1 = this.mob.distanceToSqr($$0);
+        double $$2 = (double) (this.mob.getBbWidth() * 2.0F * this.mob.getBbWidth() * 2.0F + $$0.getBbWidth());
         if ($$1 <= $$2 && $$0.hurtTime == 0 && this.getTicksUntilNextAttack() <= 15 && stunTicks == 0) {
             this.resetAttackCooldown();
             this.mob.swing(InteractionHand.MAIN_HAND);

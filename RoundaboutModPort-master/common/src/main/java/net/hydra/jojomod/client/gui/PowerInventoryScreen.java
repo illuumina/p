@@ -391,7 +391,7 @@ public class PowerInventoryScreen
 
         //leftPos+=leftposModifier;
 
-        this.renderBackground(context);
+        super.renderBackground(context, mouseX, mouseY, delta);
 
          super.render(context, mouseX, mouseY, delta);
 
@@ -1247,4 +1247,9 @@ public class PowerInventoryScreen
         super.slotClicked($$0,$$1,$$2,$$3);
     }
 
+
+    @Override
+    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {
+        // drawn explicitly from render()
+    }
 }

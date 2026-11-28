@@ -467,7 +467,7 @@ public class GasolineCanEntity extends ThrowableItemProjectile {
     }
 
 
-    protected float getGravity() {
+    protected double getDefaultGravity() {
         if (getSuperThrow()){
             return 0;
         } else {

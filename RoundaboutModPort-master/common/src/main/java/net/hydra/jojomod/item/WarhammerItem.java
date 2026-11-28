@@ -54,9 +54,9 @@ public class WarhammerItem extends DiggerItem  {
         return !$$3.isCreative();
     }
     @Override
-    public boolean isCorrectToolForDrops(BlockState blockState) {
+    public boolean isCorrectToolForDrops(ItemStack $$tool, BlockState blockState) {
         if (MainUtil.confirmIsOre(blockState)){
-            return super.isCorrectToolForDrops(blockState);
+            return super.isCorrectToolForDrops($$tool, blockState);
         }
         return false;
     }

@@ -57,8 +57,9 @@ public class Zombiefish extends PathfinderMob {
     }
 
     @Override
-    protected float getStandingEyeHeight(Pose $$0, EntityDimensions $$1) {
-        return 0.13F;
+    protected EntityDimensions getDefaultDimensions(Pose $$0) {
+        EntityDimensions $$d = super.getDefaultDimensions($$0);
+        return $$d.withEyeHeight(0.13F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -112,11 +113,6 @@ public class Zombiefish extends PathfinderMob {
     @Override
     public float getWalkTargetValue(BlockPos $$0, LevelReader $$1) {
         return InfestedBlock.isCompatibleHostBlock($$1.getBlockState($$0.below())) ? 10.0F : super.getWalkTargetValue($$0, $$1);
-    }
-
-    @Override
-    public MobType getMobType() {
-        return MobType.UNDEAD;
     }
 
     @Override

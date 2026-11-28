@@ -37,7 +37,7 @@ public class NewLocacacaItem extends Item {
 
     /**32 is the default eating duration of a food. New Locaca takes notably longer to eat.*/
     @Override
-    public int getUseDuration(ItemStack $$0) {
+    public int getUseDuration(ItemStack $$0, LivingEntity $$user) {
             return 70;
     }
     public NewLocacacaItem(Properties $$0) {
@@ -58,7 +58,7 @@ public class NewLocacacaItem extends Item {
 
             LivingEntity ent = MainUtil.getStoneTarget($$0, $$1);
             if (ent != null) {
-                float scale = ($$2.getUseDuration() - $$1.getUseItemRemainingTicks());
+                float scale = ($$2.getUseDuration($$1) - $$1.getUseItemRemainingTicks());
                 if (!$$0.isClientSide()) {
                     double random = (Math.random() * 1.2) - 0.6;
                     double random2 = (Math.random() * 1.2) - 0.6;

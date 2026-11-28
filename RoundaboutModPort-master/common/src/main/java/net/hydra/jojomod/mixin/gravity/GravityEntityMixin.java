@@ -559,7 +559,7 @@ public abstract class GravityEntityMixin implements IGravityEntity {
         EntityDimensions dimensions = entity.getDimensions(entity.getPose());
         if (newGravity.getOpposite() == oldGravity) {
             // In the center of the hit-box
-            return new Vec3(0, dimensions.height / 2, 0);
+            return new Vec3(0, dimensions.height() / 2, 0);
         } else {
             return Vec3.ZERO;
         }
@@ -1036,7 +1036,7 @@ public abstract class GravityEntityMixin implements IGravityEntity {
         if (this.noPhysics) {
             cir.setReturnValue(false);
         } else {
-            float $$0 = this.dimensions.width * 0.8F;
+            float $$0 = this.dimensions.width() * 0.8F;
 
             Vec3 rotate = new Vec3((double) $$0, 1.0E-6, (double) $$0);
             rotate = RotationUtil.vecPlayerToWorld(rotate, GravityAPI.getGravityDirection((Entity) (Object) this));
@@ -1118,8 +1118,8 @@ public abstract class GravityEntityMixin implements IGravityEntity {
         if (blockState.getRenderShape() != RenderShape.INVISIBLE) {
             Vec3 particlePos = this.position()
                     .add(RotationUtil.vecPlayerToWorld(
-                            (this.random.nextDouble() - 0.5D) * (double) this.dimensions.width, 0.1D,
-                            (this.random.nextDouble() - 0.5D) * (double) this.dimensions.width, gravityDirection));
+                            (this.random.nextDouble() - 0.5D) * (double) this.dimensions.width(), 0.1D,
+                            (this.random.nextDouble() - 0.5D) * (double) this.dimensions.width(), gravityDirection));
             Vec3 playerVelocity = this.getDeltaMovement();
             Vec3 particleVelocity = RotationUtil.vecPlayerToWorld(playerVelocity.x * -4.0D, 1.5D,
                     playerVelocity.z * -4.0D, gravityDirection);

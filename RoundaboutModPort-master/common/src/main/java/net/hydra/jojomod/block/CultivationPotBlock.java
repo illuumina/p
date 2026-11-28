@@ -50,7 +50,7 @@ public class CultivationPotBlock extends Block implements BonemealableBlock {
         return blockState.getValue(AGE) < 1;
     }
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, boolean bl) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
         return blockState.getValue(AGE) < 1 && !blockState.getBlock().equals(ModBlocks.CULTIVATION_POT);
     }
     @Override

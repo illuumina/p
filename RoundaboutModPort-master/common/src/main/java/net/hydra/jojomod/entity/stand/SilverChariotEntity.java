@@ -984,10 +984,6 @@ public class SilverChariotEntity extends FollowingStandEntity {
         return this.isControlModeActive();
     }
 
-    @Override
-    public boolean canBreatheUnderwater() {
-        return super.canBreatheUnderwater();
-    }
 
     @Override
     protected Vec3 getRiddenInput(Player $$0, Vec3 $$1) {

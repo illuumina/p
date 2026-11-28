@@ -945,7 +945,7 @@ public class SeperatedArmEntity extends StandEntity {
         return false;
     }
 
-    public boolean canChangeDimensions() {
+    public boolean canChangeDimensions(net.minecraft.world.level.Level $$from, net.minecraft.world.level.Level $$to) {
         return false;
     }
 }

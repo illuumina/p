@@ -58,7 +58,7 @@ public class ThrownWaterBottleEntity extends ThrowableItemProjectile implements 
     }
 
     @Override
-    protected float getGravity() {
+    protected double getDefaultGravity() {
         return 0.05F;
     }
 

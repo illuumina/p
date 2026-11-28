@@ -49,7 +49,7 @@ public class PowersLyinEyes extends NewDashPreset {
                     UUID.fromString("d8f3b2a0-4e2a-4b9d-8f2c-1a2b3c4d5e6f"),
                     "Lyin Eyes Range Boost",
                     20.0D,
-                    AttributeModifier.Operation.ADDITION
+                    AttributeModifier.Operation.ADD_VALUE
             );
     // stand summoning variable
     private int summonOverlayTicks = 0;

@@ -83,3 +83,15 @@ Build/metadata: Java 21 toolchain/release, Gradle 8.10.2, Loom 1.7, `minecraft_v
 - The syntax gate used here: compile `common+fabric` and `common+forge` with `javac -proc:none` and filter out
   symbol errors, so only parse errors remain. It cannot find type errors; that needs the real build.
 - CRLF line endings are preserved in all rewritten files (131 Java files use CRLF).
+
+## 13_overrides.py: changed method signatures
+
+Covers use duration, renderer rotations, eye height and dimensions, projectile gravity, portals, spawning and loot hooks,
+attribute modifiers, water breathing, mob types and screen backgrounds.
+
+To test in game:
+- `canBreatheUnderwater` is final now. Mod entities answer through `IBreathesUnderwater`, read by the `StandUserEntity` mixin.
+- Mob types are entity type tags (`undead`, `arthropod`). Players who are zombies now count for inverted healing and harming,
+  but not for Smite, which checks the entity type tag only.
+- Screens draw their background from `render()` and override `renderBackground` with nothing, so it is not drawn twice.
+

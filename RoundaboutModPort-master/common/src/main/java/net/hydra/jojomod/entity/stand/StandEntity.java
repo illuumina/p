@@ -50,7 +50,7 @@ import org.joml.Vector3f;
 
 import java.util.UUID;
 
-public abstract class StandEntity extends Mob implements NoVibrationEntity {
+public abstract class StandEntity extends Mob implements NoVibrationEntity, net.hydra.jojomod.access.IBreathesUnderwater {
     /**The entity code for a stand. Not to be confused with StandPowers, which contain
      * the actual ability data of stands, this code exists more for the physical
      * entities.*/
@@ -732,8 +732,7 @@ public abstract class StandEntity extends Mob implements NoVibrationEntity {
         //FadeOut = 10;
     }
 
-    @Override
-    public boolean canBreatheUnderwater() {
+    public boolean roundabout$breathesUnderwater() {
         return true;
     }
 
@@ -1054,7 +1053,8 @@ public abstract class StandEntity extends Mob implements NoVibrationEntity {
 
     @Override
     @javax.annotation.Nullable
-    public Entity changeDimension(ServerLevel $$0) {
+    public Entity changeDimension(net.minecraft.world.level.portal.DimensionTransition $$transition) {
+        ServerLevel $$0 = $$transition.newLevel();
         if (this.level() instanceof ServerLevel && !this.isRemoved()) {
 
             ejectPassengers();
@@ -1188,7 +1188,7 @@ public abstract class StandEntity extends Mob implements NoVibrationEntity {
     }
 
     public boolean isTechnicallyInWall() {
-        float $$0 = this.getDimensions(this.getPose()).width * 0.8F;
+        float $$0 = this.getDimensions(this.getPose()).width() * 0.8F;
         AABB $$1 = AABB.ofSize(this.getEyePosition(), (double)$$0, 1.0E-6, (double)$$0);
         return BlockPos.betweenClosedStream($$1)
                 .anyMatch(
@@ -1205,7 +1205,7 @@ public abstract class StandEntity extends Mob implements NoVibrationEntity {
                 );
     }
     public boolean isTechnicallyInImpassableWall() {
-        float $$0 = this.getDimensions(this.getPose()).width * 0.8F;
+        float $$0 = this.getDimensions(this.getPose()).width() * 0.8F;
         AABB $$1 = AABB.ofSize(this.getEyePosition(), (double)$$0, 1.0E-6, (double)$$0);
         return BlockPos.betweenClosedStream($$1)
                 .anyMatch(
