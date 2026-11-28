@@ -1,41 +1,61 @@
 package net.hydra.jojomod.util;
 
 import com.mojang.authlib.GameProfile;
-import com.mojang.authlib.minecraft.MinecraftProfileTexture;
-import net.hydra.jojomod.client.models.HandRenderer;
-import net.hydra.jojomod.client.models.substand.renderers.CloneRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.DefaultPlayerSkin;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Single place that talks to the 1.21.1 skin API. The 1.20.1 calls this replaces
+ * (SkinManager#getInsecureSkinInformation / #registerTexture / #registerSkins,
+ * DefaultPlayerSkin#getDefaultSkin(UUID) / #getSkinModelName, GameProfile#isComplete)
+ * no longer exist; SkinManager now returns a {@link PlayerSkin} and does its own async loading and caching,
+ * handing back the default skin until the real one has arrived.
+ */
 public class SkinUtil {
-
-    static final Map<UUID, SkinData> skins = new ConcurrentHashMap<>();
-    static final Set<UUID> requestedSkins = ConcurrentHashMap.newKeySet();
 
     public record SkinData(ResourceLocation texture, boolean slim) {
     }
 
-    static public SkinData getSkin(GameProfile profile) {
-
-        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultSkin(), false);
-        UUID id = profile.getId();
-        SkinData current = skins.computeIfAbsent(id, ignored -> new SkinData(
-                DefaultPlayerSkin.getDefaultSkin(id), "slim".equals(DefaultPlayerSkin.getSkinModelName(id))));
-        if (requestedSkins.add(id)) {
-            Minecraft.getInstance().getSkinManager().registerSkins(profile, (type, location, texture) -> {
-                if (type == MinecraftProfileTexture.Type.SKIN) {
-                    skins.put(id, new SkinData(location, "slim".equals(texture.getMetadata("model"))));
-                }
-            }, false);
-        }
-        return current;
+    /** GameProfile#isComplete was removed with the authlib 6 record rewrite. */
+    public static boolean isComplete(@Nullable GameProfile profile) {
+        return profile != null && profile.getId() != null
+                && profile.getName() != null && !profile.getName().isEmpty();
     }
 
+    public static boolean isSlim(PlayerSkin skin) {
+        return skin.model() == PlayerSkin.Model.SLIM;
+    }
 
+    public static ResourceLocation getDefaultTexture() {
+        return DefaultPlayerSkin.getDefaultTexture();
+    }
+
+    public static PlayerSkin getDefaultSkin(@Nullable UUID id) {
+        return DefaultPlayerSkin.get(id == null ? net.minecraft.Util.NIL_UUID : id);
+    }
+
+    public static ResourceLocation getDefaultTexture(@Nullable UUID id) {
+        return getDefaultSkin(id).texture();
+    }
+
+    public static boolean isDefaultSlim(@Nullable UUID id) {
+        return isSlim(getDefaultSkin(id));
+    }
+
+    /** Full skin (texture, cape, elytra, model) for a profile; the default skin if the profile is unusable. */
+    public static PlayerSkin getPlayerSkin(@Nullable GameProfile profile) {
+        if (!isComplete(profile)) return getDefaultSkin(profile == null ? null : profile.getId());
+        return Minecraft.getInstance().getSkinManager().getInsecureSkin(profile);
+    }
+
+    static public SkinData getSkin(@Nullable GameProfile profile) {
+        if (profile == null) return new SkinData(getDefaultTexture(), false);
+        PlayerSkin skin = getPlayerSkin(profile);
+        return new SkinData(skin.texture(), isSlim(skin));
+    }
 }

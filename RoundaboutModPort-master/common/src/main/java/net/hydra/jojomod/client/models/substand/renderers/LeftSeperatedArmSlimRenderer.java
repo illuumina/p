@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.models.substand.renderers;
 
+import net.hydra.jojomod.util.SkinUtil;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftProfileTexture;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -46,18 +47,10 @@ public class LeftSeperatedArmSlimRenderer extends StandRenderer<LeftSeperatedArm
     }
 
     private ResourceLocation getSkin(GameProfile gameProfile) {
-        if (!gameProfile.isComplete()) {
+        if (!SkinUtil.isComplete(gameProfile)) {
             return PART_FIVE_GREEN_DAY;
-        } else {
-            final Minecraft minecraft = Minecraft.getInstance();
-            SkinManager skinManager = minecraft.getSkinManager();
-            final Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> loadSkinFromCache = skinManager.getInsecureSkinInformation(gameProfile); // returned map may or may not be typed
-            if (loadSkinFromCache.containsKey(MinecraftProfileTexture.Type.SKIN)) {
-                return skinManager.registerTexture(loadSkinFromCache.get(MinecraftProfileTexture.Type.SKIN), MinecraftProfileTexture.Type.SKIN);
-            } else {
-                return DefaultPlayerSkin.getDefaultSkin(gameProfile.getId());
-            }
         }
+        return SkinUtil.getSkin(gameProfile).texture();
     }
 
     @Override

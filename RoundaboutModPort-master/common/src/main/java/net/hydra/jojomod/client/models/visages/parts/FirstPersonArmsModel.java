@@ -112,7 +112,7 @@ public class FirstPersonArmsModel<T extends Entity> extends PsuedoHierarchicalMo
         if (entity instanceof Player player) {
             return ((AbstractClientPlayer) player).getSkin().texture();
         }
-        return DefaultPlayerSkin.getDefaultSkin();
+        return DefaultPlayerSkin.getDefaultTexture();
     }
 
     public void render(Entity context, float partialTicks, PoseStack poseStack, MultiBufferSource bufferSource, int light, float r, float g, float b, float heyFull) {
