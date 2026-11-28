@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.hydra.jojomod.entity.projectile.HarpoonEntity;
@@ -108,7 +109,7 @@ public class HarpoonItem extends Item {
         ItemStack $$3 = $$1.getItemInHand($$2);
         if ($$3.getDamageValue() >= $$3.getMaxDamage() - 1) {
             return InteractionResultHolder.fail($$3);
-        } else if (EnchantmentHelper.getRiptide($$3) > 0 && !$$1.isInWaterOrRain()) {
+        } else if (EnchUtil.riptide($$3) > 0 && !$$1.isInWaterOrRain()) {
             return InteractionResultHolder.fail($$3);
         } else {
             $$1.startUsingItem($$2);

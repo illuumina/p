@@ -1,5 +1,10 @@
 package net.hydra.jojomod.entity.goals;
 
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Holder;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.entity.corpses.FallenMob;
 import net.hydra.jojomod.util.MainUtil;
@@ -119,13 +124,13 @@ public class CorpseBuildBreakGoal extends Goal {
     }
 
     public int getEnchLevel(String enchTags){
-        if(this.fallenMob.getMainHandItem().getEnchantmentTags().getAsString().indexOf(enchTags) == -1){
-            return -1;
+        ItemEnchantments enchantments = this.fallenMob.getMainHandItem().getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
+            if (entry.getKey().unwrapKey().map(key -> key.location().toString()).orElse("").equals(enchTags)) {
+                return entry.getIntValue();
+            }
         }
-        int enchtagsInd = this.fallenMob.getMainHandItem().getEnchantmentTags().getAsString().indexOf(enchTags)+6+enchTags.length();
-
-        return Integer.valueOf(this.fallenMob.getMainHandItem().getEnchantmentTags().getAsString().charAt(enchtagsInd));
-
+        return -1;
     }
     @Override
     public void tick() {

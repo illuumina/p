@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.stand;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.util.ItemDamage;
 import net.minecraft.world.entity.LivingEntity;
@@ -861,7 +862,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                         setHeldItemSabbath(blackSabbathFirstSlot);
                     }
                     if (!level().isClientSide() && !getTridentLoyalty()) {
-                        if (blackSabbathFirstSlot.getItem() instanceof TridentItem tr && EnchantmentHelper.getLoyalty(blackSabbathFirstSlot) > 0) {
+                        if (blackSabbathFirstSlot.getItem() instanceof TridentItem tr && EnchUtil.loyalty(blackSabbathFirstSlot) > 0) {
                             setTridentLoyalty(true);
                         } else if (blackSabbathFirstSlot.getItem() instanceof HarpoonItem) {
                             setTridentLoyalty(true);
@@ -1053,7 +1054,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
             SynchedEntityData.defineId(BlackSabbathEntity.class, EntityDataSerializers.BOOLEAN);
     public final Boolean getThrowable() {
         return (this.getHeldItemSabbath().getItem() instanceof ArrowItem && !(this.getHeldItemSabbath().getItem() instanceof RoundaboutArrowItem) || this.getHeldItemSabbath().getItem() instanceof KnifeItem
-                || this.getHeldItemSabbath().is(ModItems.KNIFE_BUNDLE) || this.getHeldItemSabbath().getItem() instanceof TridentItem && EnchantmentHelper.getRiptide(getHeldItemSabbath()) <= 0 && !(getHeldItemSabbath().getDamageValue() >= getHeldItemSabbath().getMaxDamage() - 1)
+                || this.getHeldItemSabbath().is(ModItems.KNIFE_BUNDLE) || this.getHeldItemSabbath().getItem() instanceof TridentItem && EnchUtil.riptide(getHeldItemSabbath()) <= 0 && !(getHeldItemSabbath().getDamageValue() >= getHeldItemSabbath().getMaxDamage() - 1)
                 || this.getHeldItemSabbath().getItem() instanceof EggItem || this.getHeldItemSabbath().getItem() instanceof SnowballItem || this.getHeldItemSabbath().getItem() instanceof ThrowablePotionItem
                 || this.getHeldItemSabbath().getItem() instanceof EnderpearlItem || this.getHeldItemSabbath().getItem() instanceof GasolineBucketItem || this.getHeldItemSabbath().getItem() instanceof GasolineCanItem
                 || this.getHeldItemSabbath().getItem() instanceof MatchItem || this.getHeldItemSabbath().is(ModItems.MATCH_BUNDLE) || this.getHeldItemSabbath().getItem() instanceof FleshBucketItem
@@ -1973,7 +1974,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                             ThrownTrident $$7 = new ThrownTrident(bs.getUser().level(), bs.getUser(), item);
                             $$7.setPos(bs.position().x, bs.getEyeY() - 0.1, bs.position().z);
                             $$7.shootFromRotation(bs, X, Y, 0.0F, 2.5F, 1.0F);
-                            if (EnchantmentHelper.getLoyalty(item) > 0) {
+                            if (EnchUtil.loyalty(item) > 0) {
                                 bs.setTridentReturn($$7);
                             }
                             bs.level().addFreshEntity($$7);
@@ -2141,7 +2142,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                 if(item.getItem() instanceof GlaiveItem || item.getItem() instanceof SacrificialDaggerItem) {MainUtil.makeMobBleed(attacked);}
                 MainUtil.makeBleed(attacked, 0, 300, this.getUser());
             }
-            int ench = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, item);
+            int ench = EnchUtil.level(item, Enchantments.FIRE_ASPECT);
             if (ench >= 1) {
                 attacked.igniteForSeconds((ench) * 4);
             }
@@ -2257,7 +2258,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                     if (flag3 && e instanceof Player p && !getNotRenderItem()) {
                         EquipmentSlot equipmentslot = Mob.getEquipmentSlotForItem(i);
                         ItemStack stack = p.getItemBySlot(equipmentslot);
-                        if (!EnchantmentHelper.hasBindingCurse(i) && stack.isEmpty()) {
+                        if (!EnchUtil.hasBindingCurse(i) && stack.isEmpty()) {
                             if (meleeInteractionTicks == 114) {
                                 setShouldSlide(true);
                             }
@@ -2273,27 +2274,27 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                 if (meleeInteractionTicks == 130 || meleeInteractionTicks == 85 && !(i.getItem() instanceof GlaiveItem || i.getItem() instanceof WarhammerItem) || meleeInteractionTicks == 175) {
                                     if (i.getItem() instanceof SwordItem SI) {
                                         itemDamage = SI.getDamage();
-                                        itemDamage += EnchantmentHelper.getDamageBonus(i, ((LivingEntity) e).getMobType());
+                                        itemDamage += EnchUtil.damageBonus(i, e);
                                         swordHit(itemDamage, e, this.getUser(), i);
                                     } else if (i.getItem() instanceof DiggerItem SI) {
                                         itemDamage = SI.getAttackDamage();
-                                        itemDamage += EnchantmentHelper.getDamageBonus(i, ((LivingEntity) e).getMobType());
+                                        itemDamage += EnchUtil.damageBonus(i, e);
                                         swordHit(itemDamage, e, this.getUser(), i);
                                     } else if (i.getItem() instanceof GlaiveItem SI) {
                                         itemDamage = SI.getDamage();
-                                        itemDamage += EnchantmentHelper.getDamageBonus(i, ((LivingEntity) e).getMobType());
+                                        itemDamage += EnchUtil.damageBonus(i, e);
                                         swordHit(itemDamage, e, this.getUser(), i);
                                     } else if (i.getItem() instanceof SacrificialDaggerItem SI){
                                         itemDamage = SI.getDamage();
-                                        itemDamage += EnchantmentHelper.getDamageBonus(i, ((LivingEntity) e).getMobType());
+                                        itemDamage += EnchUtil.damageBonus(i, e);
                                         swordHit(itemDamage, e, this.getUser(), i);
                                     } else if (i.getItem() instanceof ScissorItem SI){
                                         itemDamage = SI.getDamage();
-                                        itemDamage += EnchantmentHelper.getDamageBonus(i, ((LivingEntity) e).getMobType());
+                                        itemDamage += EnchUtil.damageBonus(i, e);
                                         swordHit(itemDamage, e, this.getUser(), i);
                                     } else if (i.getItem() instanceof ShearsItem){
                                         itemDamage = 3;
-                                        itemDamage += EnchantmentHelper.getDamageBonus(i, ((LivingEntity) e).getMobType());
+                                        itemDamage += EnchUtil.damageBonus(i, e);
                                         swordHit(itemDamage, e, this.getUser(), i);
                                     }
                                     if (i.getItem() instanceof WarhammerItem) {
@@ -2325,7 +2326,7 @@ public class BlackSabbathEntity extends StandEntity implements HasCustomInventor
                                 if (e instanceof Player p) {
                                     EquipmentSlot equipmentslot = Mob.getEquipmentSlotForItem(i);
                                     ItemStack stack = p.getItemBySlot(equipmentslot);
-                                    if (!EnchantmentHelper.hasBindingCurse(i) && stack.isEmpty()) {
+                                    if (!EnchUtil.hasBindingCurse(i) && stack.isEmpty()) {
                                         ItemStack itemstackArmor = i.copyAndClear();
                                         e.setItemSlot(equipmentslot, itemstackArmor);
                                         if (!level().isClientSide) {

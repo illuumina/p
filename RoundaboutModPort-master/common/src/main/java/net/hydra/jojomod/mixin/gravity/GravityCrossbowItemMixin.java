@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.gravity;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.entity.projectile.IronBallEntity;
 import net.hydra.jojomod.entity.projectile.StandArrowEntity;
 import net.hydra.jojomod.event.powers.StandUser;
@@ -45,7 +46,7 @@ public abstract class GravityCrossbowItemMixin extends ProjectileWeaponItem {
     @Inject(method = "getChargeDuration", at = @At(value = "HEAD"), cancellable = true)
     private static void roundabout$getChargeDuration(ItemStack $$0, CallbackInfoReturnable<Integer> cir) {
         if ($$0 != null && $$0.is(ModItems.IRON_BALL_CROSSBOW)){
-            int $$1 = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.QUICK_CHARGE, $$0);
+            int $$1 = EnchUtil.level($$0, Enchantments.QUICK_CHARGE);
             cir.setReturnValue($$1 == 0 ? 28 : 28 - 2 * $$1);
         }
     }
@@ -68,7 +69,7 @@ public abstract class GravityCrossbowItemMixin extends ProjectileWeaponItem {
 
             ironBallEntity.setSoundEvent(SoundEvents.CROSSBOW_HIT);
             ironBallEntity.setShotFromCrossbow(true);
-            int $$6 = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.PIERCING, $$2);
+            int $$6 = EnchUtil.level($$2, Enchantments.PIERCING);
             if ($$6 > 0) {
                 ironBallEntity.setPierceLevel((byte)$$6);
             }

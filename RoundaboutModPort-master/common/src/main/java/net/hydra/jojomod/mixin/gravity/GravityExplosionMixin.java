@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.gravity;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import com.google.common.collect.Sets;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.hydra.jojomod.util.gravity.GravityAPI;
@@ -12,7 +13,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.enchantment.ProtectionEnchantment;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
@@ -110,7 +110,7 @@ public abstract class GravityExplosionMixin {
                         $$28.hurt(this.getDamageSource(), (float)((int)(($$35 * $$35 + $$35) / 2.0 * 7.0 * (double)$$18 + 1.0)));
                         double $$37;
                         if ($$28 instanceof LivingEntity $$36) {
-                            $$37 = ProtectionEnchantment.getExplosionKnockbackAfterDampener($$36, $$35);
+                            $$37 = $$35 * (1.0 - $$36.getAttributeValue(Attributes.EXPLOSION_KNOCKBACK_RESISTANCE));
                         } else {
                             $$37 = $$35;
                         }

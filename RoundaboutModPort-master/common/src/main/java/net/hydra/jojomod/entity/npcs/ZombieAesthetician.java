@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.npcs;
 
+import net.hydra.jojomod.util.EnchUtil;
 import com.mojang.logging.LogUtils;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.entity.ModEntities;
@@ -219,7 +220,7 @@ public class ZombieAesthetician extends Zombie {
             EquipmentSlot equipmentSlot = var3[var5];
             ItemStack itemStack = this.getItemBySlot(equipmentSlot);
             if (!itemStack.isEmpty()) {
-                if (EnchantmentHelper.hasBindingCurse(itemStack)) {
+                if (EnchUtil.hasBindingCurse(itemStack)) {
                     villager.getSlot(equipmentSlot.getIndex() + 300).set(itemStack);
                 } else {
                     double d = (double) this.getEquipmentDropChance(equipmentSlot);

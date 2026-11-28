@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.mobs;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.item.ModItems;
 import net.hydra.jojomod.item.StandArrowItem;
 import net.minecraft.nbt.CompoundTag;
@@ -77,13 +78,13 @@ public class AnubisGuardian extends AbstractIllager implements RangedAttackMob {
             case AXE_RUSH -> this.setItemInHand(InteractionHand.MAIN_HAND,Items.DIAMOND_AXE.getDefaultInstance());
             case SWORD_RUSH -> {
                 ItemStack a = new ItemStack(Items.IRON_SWORD);
-                a.enchant(Enchantments.KNOCKBACK,2);
+                a.enchant(EnchUtil.holder(this.level(), Enchantments.KNOCKBACK), 2);
                 this.setItemInHand(InteractionHand.MAIN_HAND,a);
             }
             case BOW_ATTACK ->{
                 ItemStack a = new ItemStack(Items.BOW);
-                a.enchant(Enchantments.POWER_ARROWS,2);
-                a.enchant(Enchantments.PUNCH_ARROWS,1);
+                a.enchant(EnchUtil.holder(this.level(), Enchantments.POWER), 2);
+                a.enchant(EnchUtil.holder(this.level(), Enchantments.PUNCH), 1);
                 this.setItemInHand(InteractionHand.MAIN_HAND,a);
             }
             case FIRE_POT -> this.setItemInHand(InteractionHand.MAIN_HAND,PotionUtil.setPotion(new ItemStack(Items.POTION), Potions.FIRE_RESISTANCE) );

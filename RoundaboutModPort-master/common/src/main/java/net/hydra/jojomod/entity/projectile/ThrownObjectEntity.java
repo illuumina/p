@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.util.ItemDamage;
 import net.hydra.jojomod.Roundabout;
@@ -754,9 +755,9 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
             }
             if (enchant){
                 if (ent instanceof LivingEntity){
-                    damage+= EnchantmentHelper.getDamageBonus(this.getItem(), ((LivingEntity)ent).getMobType());
+                    damage+= EnchUtil.damageBonus(this.getItem(), ent);
                 } else {
-                    damage+= EnchantmentHelper.getDamageBonus(this.getItem(), MobType.UNDEFINED);
+                    damage+= EnchUtil.damageBonus(this.getItem(), ent);
                 }
             }
         }
@@ -835,7 +836,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
         boolean fire = false;
         boolean onFire = $$1.isOnFire();
         if (!this.getItem().isEmpty()) {
-            int ench = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, this.getItem());
+            int ench = EnchUtil.level(this.getItem(), Enchantments.FIRE_ASPECT);
             if (ench >= 1) {
                 $$1.igniteForSeconds((ench) * 4);
                 fire = true;

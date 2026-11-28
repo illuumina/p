@@ -1,5 +1,7 @@
 package net.hydra.jojomod.mixin;
 
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.hydra.jojomod.util.EnchUtil;
 import com.mojang.authlib.GameProfile;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.access.IPlayerEntityServer;
@@ -427,7 +429,7 @@ public abstract class PlayerEntityServer extends Player implements IPlayerEntity
                     if (skel != null) {
                         skel.moveTo(this.getX() + Math.cos(angle) * 3.0, this.getY(), this.getZ() + Math.sin(angle) * 3.0);
                         ItemStack powerBow = new ItemStack(Items.BOW);
-                        powerBow.enchant(Enchantments.POWER_ARROWS, 5);
+                        powerBow.enchant(EnchUtil.holder(sl, Enchantments.POWER), 5);
                         skel.setItemSlot(EquipmentSlot.MAINHAND, powerBow);
                         PowerTypes.setPlaneOfExisting(skel, (byte) 13);
                         sl.addFreshEntity(skel);
@@ -519,7 +521,7 @@ public abstract class PlayerEntityServer extends Player implements IPlayerEntity
                 double dy = this.getY(0.5D) - skel.getEyeY();
                 double dz = this.getZ() - skel.getZ();
                 double horizDist = Math.sqrt(dx * dx + dz * dz);
-                Arrow arrow = new Arrow(sl, skel) {
+                Arrow arrow = new Arrow(sl, skel, new ItemStack(Items.ARROW), skel.getMainHandItem()) {
                     @Override
                     protected void onHitBlock(BlockHitResult result) {
                         this.discard();
@@ -533,7 +535,7 @@ public abstract class PlayerEntityServer extends Player implements IPlayerEntity
                 };
                 arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
                 arrow.setBaseDamage(8.0D);
-                arrow.setEnchantmentEffectsFromEntity(skel, 1.0F);
+                EnchantmentHelper.onProjectileSpawned(sl, skel.getMainHandItem(), arrow, item -> {});
                 arrow.shoot(dx, dy + horizDist * 0.12D, dz, 2.2F, 0.0F);
                 PowerTypes.setPlaneOfExisting(arrow, (byte) 13);
                 skel.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F);

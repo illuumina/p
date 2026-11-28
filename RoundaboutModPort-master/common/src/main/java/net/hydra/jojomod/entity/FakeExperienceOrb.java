@@ -1,5 +1,8 @@
 package net.hydra.jojomod.entity;
 
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantedItemInUse;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -237,9 +240,9 @@ public class FakeExperienceOrb  extends Entity {
     }
 
     private int repairPlayerItems(Player $$0, int $$1) {
-        Map.Entry<EquipmentSlot, ItemStack> $$2 = EnchantmentHelper.getRandomItemWith(Enchantments.MENDING, $$0, ItemStack::isDamaged);
-        if ($$2 != null) {
-            ItemStack $$3 = $$2.getValue();
+        Optional<EnchantedItemInUse> $$2 = EnchantmentHelper.getRandomItemWith(EnchantmentEffectComponents.REPAIR_WITH_XP, $$0, ItemStack::isDamaged);
+        if ($$2.isPresent()) {
+            ItemStack $$3 = $$2.get().itemStack();
             int $$4 = Math.min(this.xpToDurability(this.value), $$3.getDamageValue());
             $$3.setDamageValue($$3.getDamageValue() - $$4);
             int $$5 = $$1 - this.durabilityToXp($$4);

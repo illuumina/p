@@ -2666,14 +2666,6 @@ public abstract class StandUserEntity extends Entity implements StandUser {
         }
     }
 
-    // Zombies are undead
-    @Inject(method = "getMobType", at = @At(value = "HEAD"), cancellable = true, require = 0)
-    public void roundabout$getMobType(CallbackInfoReturnable<MobType> cir) {
-        if (FateTypes.isZombie(rdbt$this())) {
-            cir.setReturnValue(MobType.UNDEAD);
-        }
-    }
-
     // Zombies still should have the limited underwater penalty
     @Inject(method = "canBreatheUnderwater", at = @At(value = "HEAD"), cancellable = true, require = 0)
     public void roundabout$canBreatheUnderwater(CallbackInfoReturnable<Boolean> cir) {
@@ -6504,8 +6496,8 @@ public abstract class StandUserEntity extends Entity implements StandUser {
                         (!$$0P || !((Player) ((LivingEntity) (Object) this)).getAbilities().invulnerable);
                 if ($$3) {
 
-                    int $$1 = EnchantmentHelper.getRespiration(((LivingEntity) (Object) this));
-                    air = $$1 > 0 && this.random.nextInt($$1 + 1) > 0 ? air : air - 1;
+                    double $$1 = ((LivingEntity) (Object) this).getAttributeValue(Attributes.OXYGEN_BONUS);
+                    air = $$1 > 0.0 && this.random.nextDouble() >= 1.0 / ($$1 + 1.0) ? air : air - 1;
                     if (air <= 0) {
                         air = 0;
                     }
@@ -6525,8 +6517,8 @@ public abstract class StandUserEntity extends Entity implements StandUser {
         byte curse = this.roundabout$getLocacacaCurse();
         if (curse > -1) {
             if (curse == LocacacaCurseIndex.CHEST) {
-                int $$1 = EnchantmentHelper.getRespiration(((LivingEntity) (Object) this));
-                $$1 = $$1 > 0 && this.random.nextInt($$1 + 1) > 0 ? $$0 : $$0 - 4;
+                double $$1d = ((LivingEntity) (Object) this).getAttributeValue(Attributes.OXYGEN_BONUS);
+                int $$1 = $$1d > 0.0 && this.random.nextDouble() >= 1.0 / ($$1d + 1.0) ? $$0 : $$0 - 4;
                 if ($$1 < -20) {
                     $$1 = -20;
                 }

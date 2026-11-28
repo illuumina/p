@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.gold_experience;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.stand.powers.PowersGoldExperience;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -26,7 +27,7 @@ public abstract class GEBowItemMixin {
                 arrowEntity.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
 
                 // infinity dupe with tree imbue prevention hopefully maybe
-                if (!player.getAbilities().instabuild && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.INFINITY_ARROWS, bow) > 0) {
+                if (!player.getAbilities().instabuild && EnchUtil.level(bow, Enchantments.INFINITY) > 0) {
                     ammoStack.shrink(1);
                     if (ammoStack.isEmpty()) {
                         player.getInventory().removeItem(ammoStack);

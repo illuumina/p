@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.EnchUtil;
 import com.google.common.collect.Lists;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import net.hydra.jojomod.Roundabout;
@@ -166,8 +167,7 @@ public class IronBallEntity extends AbstractArrow {
                 }
 
                 if (!this.level().isClientSide && entity2 instanceof LivingEntity) {
-                    EnchantmentHelper.doPostHurtEffects(livingEntity, entity2);
-                    EnchantmentHelper.doPostDamageEffects((LivingEntity)entity2, livingEntity);
+                    EnchUtil.postAttack(livingEntity, entity2);
                 }
 
                 this.doPostHurtEffects(livingEntity);

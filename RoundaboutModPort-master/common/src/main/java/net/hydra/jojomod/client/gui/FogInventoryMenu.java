@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.gui;
 
+import net.hydra.jojomod.util.EnchUtil;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -71,7 +72,7 @@ public class FogInventoryMenu extends RecipeBookMenu<CraftingContainer> {
                 @Override
                 public boolean mayPickup(Player p) {
                     ItemStack stack = this.getItem();
-                    return !stack.isEmpty() && !p.isCreative() && EnchantmentHelper.hasBindingCurse(stack) ? false : super.mayPickup(p);
+                    return !stack.isEmpty() && !p.isCreative() && EnchUtil.hasBindingCurse(stack) ? false : super.mayPickup(p);
                 }
 
                 @Override

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.access.IAbstractArrowAccess;
 import net.hydra.jojomod.access.IEnderMan;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -453,8 +454,7 @@ public class RattDartEntity extends AbstractArrow {
                 applyEffect($$7);
                 $$1.setDeltaMovement($$1.getDeltaMovement().multiply(0.4,0.4,0.4));
                 if ($$4 instanceof LivingEntity) {
-                    EnchantmentHelper.doPostHurtEffects($$7, $$4);
-                    EnchantmentHelper.doPostDamageEffects((LivingEntity) $$4, $$7);
+                    EnchUtil.postAttack($$7, $$4);
                 }
 
                 this.doPostHurtEffects($$7);

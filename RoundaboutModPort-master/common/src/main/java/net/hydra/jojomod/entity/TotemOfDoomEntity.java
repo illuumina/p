@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.entity.corpses.FallenMob;
 import net.hydra.jojomod.entity.stand.StandEntity;
@@ -125,8 +126,8 @@ public class TotemOfDoomEntity extends Entity implements ItemSupplier {
                             ItemStack off = LV.getOffhandItem();
 
                             // checks if the player is holding a trident, and if the trident has riptide. pretty simple
-                            boolean isRiptideTrident = (main.getItem() instanceof TridentItem && EnchantmentHelper.getRiptide(main) > 0)
-                                    || (off.getItem() instanceof TridentItem && EnchantmentHelper.getRiptide(off) > 0);
+                            boolean isRiptideTrident = (main.getItem() instanceof TridentItem && EnchUtil.riptide(main) > 0)
+                                    || (off.getItem() instanceof TridentItem && EnchUtil.riptide(off) > 0);
 
                             if (isRiptideTrident) {
                                 ((StandUser) LV).roundabout$stopAutoSpinAttack();

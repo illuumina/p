@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.ISuperThrownAbstractArrow;
@@ -52,7 +53,7 @@ public class BladedBowlerHatEntity extends AbstractArrow {
 
     public void setItem(ItemStack stack){
         this.bowlerHatItem = stack == null ? ItemStack.EMPTY : stack.copy();
-        this.entityData.set(ID_LOYALTY, (byte) EnchantmentHelper.getLoyalty(this.bowlerHatItem));
+        this.entityData.set(ID_LOYALTY, (byte) EnchUtil.loyalty(this.bowlerHatItem));
         this.entityData.set(ID_FOIL, this.bowlerHatItem.hasFoil());
     }
 
@@ -64,13 +65,13 @@ public class BladedBowlerHatEntity extends AbstractArrow {
             super(ModEntities.BLADED_BOWLER_HAT, livingEntity, level);
             bowlerHatItem = itemStack;
             this.bowlerHatItem = itemStack.copy();
-            this.entityData.set(ID_LOYALTY, (byte) EnchantmentHelper.getLoyalty(itemStack));
+            this.entityData.set(ID_LOYALTY, (byte) EnchUtil.loyalty(itemStack));
             this.entityData.set(ID_FOIL, itemStack.hasFoil());
         }
     public BladedBowlerHatEntity(Level $$0, LivingEntity $$1, ItemStack $$2, double p_36862_, double p_36863_, double p_36864_) {
         super(ModEntities.BLADED_BOWLER_HAT, p_36862_, p_36863_, p_36864_, $$0);
         this.bowlerHatItem = $$2.copy();
-        this.entityData.set(ID_LOYALTY, (byte) EnchantmentHelper.getLoyalty($$2));
+        this.entityData.set(ID_LOYALTY, (byte) EnchUtil.loyalty($$2));
         this.entityData.set(ID_FOIL, $$2.hasFoil());
     }
 
@@ -336,8 +337,7 @@ public class BladedBowlerHatEntity extends AbstractArrow {
 
                 if ($$1 instanceof LivingEntity $$7) {
                     if ($$4 instanceof LivingEntity) {
-                        EnchantmentHelper.doPostHurtEffects($$7, $$4);
-                        EnchantmentHelper.doPostDamageEffects((LivingEntity)$$4, $$7);
+                        EnchUtil.postAttack($$7, $$4);
                     }
 
                     this.doPostHurtEffects($$7);
@@ -389,7 +389,7 @@ public class BladedBowlerHatEntity extends AbstractArrow {
         }
 
         public boolean isChanneling() {
-            return EnchantmentHelper.hasChanneling(this.bowlerHatItem);
+            return EnchUtil.hasChanneling(this.bowlerHatItem);
         }
 
         @Override
@@ -412,7 +412,7 @@ public class BladedBowlerHatEntity extends AbstractArrow {
             }
 
             this.dealtDamage = $$0.getBoolean("DealtDamage");
-            this.entityData.set(ID_LOYALTY, (byte)EnchantmentHelper.getLoyalty(this.bowlerHatItem));
+            this.entityData.set(ID_LOYALTY, (byte)EnchUtil.loyalty(this.bowlerHatItem));
         }
 
         @Override

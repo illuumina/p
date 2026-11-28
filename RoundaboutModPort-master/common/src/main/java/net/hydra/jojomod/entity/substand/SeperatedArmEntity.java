@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.substand;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Fireworks;
 import net.hydra.jojomod.util.ItemDamage;
@@ -753,7 +754,7 @@ public class SeperatedArmEntity extends StandEntity {
                         ;
                     }
                     if ($$1 instanceof LivingEntity $$3) {
-                        int f = EnchantmentHelper.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION, $$3);
+                        int f = EnchUtil.level($$3, Enchantments.PROJECTILE_PROTECTION);
                         $$2 = (float) ($$2 * (1 - (f * 0.03)));
 
                     }
@@ -780,8 +781,7 @@ public class SeperatedArmEntity extends StandEntity {
                         if ($$1 instanceof LivingEntity $$7) {
                             $$1.setDeltaMovement($$1.getDeltaMovement().multiply(0.4, 0.4, 0.4));
                             if ($$4 instanceof LivingEntity) {
-                                EnchantmentHelper.doPostHurtEffects($$7, $$4);
-                                EnchantmentHelper.doPostDamageEffects((LivingEntity) $$4, $$7);
+                                EnchUtil.postAttack($$7, $$4);
                             }
 
                         }

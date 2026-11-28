@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.block.ModBlocks;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -22,7 +23,6 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -124,9 +124,9 @@ public class GlaiveItem extends SwordItem {
                 float power = (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE);
                 float $$2;
                 if (target instanceof LivingEntity) {
-                    $$2 = EnchantmentHelper.getDamageBonus($$0, ((LivingEntity) target).getMobType());
+                    $$2 = EnchUtil.damageBonus($$0, target);
                 } else {
-                    $$2 = EnchantmentHelper.getDamageBonus($$0, MobType.UNDEFINED);
+                    $$2 = EnchUtil.damageBonus($$0, target);
                 }
                 power += $$2;
                 power += this.chargeDamage;

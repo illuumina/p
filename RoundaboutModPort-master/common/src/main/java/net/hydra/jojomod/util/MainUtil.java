@@ -1,5 +1,6 @@
 package net.hydra.jojomod.util;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import net.hydra.jojomod.item.component.StandProgress;
 import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
@@ -2571,8 +2572,7 @@ public class MainUtil {
                             if (value instanceof Player) {
                                 np *= 0.31F;
                             }
-                            int f = EnchantmentHelper.getEnchantmentLevel(Enchantments.FIRE_PROTECTION,
-                                    (LivingEntity) value);
+                            int f = EnchUtil.level((LivingEntity) value, Enchantments.FIRE_PROTECTION);
                             np = (float) (np * (1 - (f * 0.045)));
                         }
                         if (value instanceof LivingEntity

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.world.item.Item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -35,7 +36,7 @@ public class StoneMaskBlockItem extends BlockItem {
         ItemStack $$4 = $$2.getItemInHand($$3);
         EquipmentSlot $$5 = getEquipmentSlot();
         ItemStack $$6 = $$2.getItemBySlot($$5);
-        if (!EnchantmentHelper.hasBindingCurse($$6) && !ItemStack.matches($$4, $$6)) {
+        if (!EnchUtil.hasBindingCurse($$6) && !ItemStack.matches($$4, $$6)) {
             if (!$$1.isClientSide()) {
                 $$2.awardStat(Stats.ITEM_USED.get($$0));
             }

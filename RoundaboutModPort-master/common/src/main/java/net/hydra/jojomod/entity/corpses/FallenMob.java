@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.corpses;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IMob;
@@ -351,10 +352,10 @@ public class FallenMob extends PathfinderMob implements NeutralMob, net.hydra.jo
         float $$1 = (float)this.getAttributeValue(Attributes.ATTACK_DAMAGE);
         float $$2 = (float)this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
         if ($$0 instanceof LivingEntity) {
-            $$2 += (float)EnchantmentHelper.getKnockbackBonus(this);
+            $$2 += EnchUtil.knockbackBonus(this, $$0);
         }
 
-        int $$3 = EnchantmentHelper.getFireAspect(this);
+        int $$3 = EnchUtil.fireAspect(this);
         if ($$3 > 0) {
             $$0.igniteForSeconds($$3 * 4);
         }
@@ -383,7 +384,7 @@ public class FallenMob extends PathfinderMob implements NeutralMob, net.hydra.jo
                     ((IMob)this).roundabout$maybeDisableShield($$5, this.getMainHandItem(), $$5.isUsingItem() ? $$5.getUseItem() : ItemStack.EMPTY);
                 }
 
-                this.doEnchantDamageEffects(this, $$0);
+                EnchUtil.postAttack($$0, this);
                 this.setLastHurtMob($$0);
             }
 
@@ -413,7 +414,7 @@ public class FallenMob extends PathfinderMob implements NeutralMob, net.hydra.jo
                         }
                 }
 
-                this.doEnchantDamageEffects(this, $$0);
+                EnchUtil.postAttack($$0, this);
                 this.setLastHurtMob($$0);
             }
             return $$4;

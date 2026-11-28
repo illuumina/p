@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.gravity;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.core.Holder;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IGravityLivingEntity;
@@ -225,7 +226,7 @@ public abstract class GravityLivingEntityMixin extends Entity implements IGravit
                 double $$4 = rdbt$assertDazed(RotationUtil.vecWorldToPlayer(position(), gravityDirection).y);
                 float $$5 = this.isSprinting() ? 0.9F : this.getWaterSlowDown();
                 float $$6 = 0.02F;
-                float $$7 = (float)EnchantmentHelper.getDepthStrider(rdbt$this());
+                float $$7 = (float) (rdbt$this().getAttributeValue(Attributes.WATER_MOVEMENT_EFFICIENCY) * 3.0);
                 if ($$7 > 3.0F) {
                     $$7 = 3.0F;
                 }

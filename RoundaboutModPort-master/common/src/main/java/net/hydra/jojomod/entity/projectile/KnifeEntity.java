@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.EnchUtil;
 import com.google.common.collect.Sets;
 import net.hydra.jojomod.access.IAbstractArrowAccess;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -203,11 +204,11 @@ public class KnifeEntity extends AbstractArrow {
         }
 
         if ($$1 instanceof LivingEntity $$3) {
-            int f = EnchantmentHelper.getEnchantmentLevel(Enchantments.PROJECTILE_PROTECTION, $$3);
+            int f = EnchUtil.level($$3, Enchantments.PROJECTILE_PROTECTION);
             $$2 = (float) ($$2 * (1-(f*0.03)));
 
 
-            $$2 += EnchantmentHelper.getDamageBonus(this.knifeItem, $$3.getMobType());
+            $$2 += EnchUtil.damageBonus(this.knifeItem, $$3);
         }
 
         Entity $$4 = this.getOwner();
@@ -235,8 +236,7 @@ public class KnifeEntity extends AbstractArrow {
             if ($$1 instanceof LivingEntity $$7) {
                 $$1.setDeltaMovement($$1.getDeltaMovement().multiply(0.4,0.4,0.4));
                 if ($$4 instanceof LivingEntity) {
-                    EnchantmentHelper.doPostHurtEffects($$7, $$4);
-                    EnchantmentHelper.doPostDamageEffects((LivingEntity) $$4, $$7);
+                    EnchUtil.postAttack($$7, $$4);
                 }
 
                 this.doPostHurtEffects($$7);

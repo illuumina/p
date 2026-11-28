@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.block.StreetSignBlock;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.core.component.DataComponents;
@@ -1725,10 +1726,10 @@ public class PowersKingNothing extends NewDashPreset {
             damage = (float) stand.getAttributeValue(Attributes.ATTACK_DAMAGE) - 1;
         }
         if (ent instanceof LivingEntity) {
-            damage += EnchantmentHelper.getDamageBonus(stack, ((LivingEntity) ent).getMobType());
+            damage += EnchUtil.damageBonus(stack, ent);
         }
         else {
-            damage += EnchantmentHelper.getDamageBonus(stack, MobType.UNDEFINED);
+            damage += EnchUtil.damageBonus(stack, ent);
         }
         return damage;
     }
@@ -1757,7 +1758,7 @@ public class PowersKingNothing extends NewDashPreset {
         if (bleedTicks > 0) {
             MainUtil.makeBleed(target, bleedLevel, bleedTicks, stand);
         }
-        int ench = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, weapon);
+        int ench = EnchUtil.level(weapon, Enchantments.FIRE_ASPECT);
         if (ench >= 1) {
             target.igniteForSeconds(ench * 4);
         }

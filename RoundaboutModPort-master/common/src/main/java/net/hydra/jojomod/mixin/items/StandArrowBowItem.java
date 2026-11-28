@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.items;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.entity.projectile.StandArrowEntity;
 import net.hydra.jojomod.item.RoundaboutArrowItem;
 import net.minecraft.sounds.SoundEvents;
@@ -42,17 +43,17 @@ public class StandArrowBowItem {
                                 $$11.setCritArrow(true);
                             }
 
-                            int $$12 = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.POWER_ARROWS, $$0);
+                            int $$12 = EnchUtil.level($$0, Enchantments.POWER);
                             if ($$12 > 0) {
                                 $$11.setBaseDamage($$11.getBaseDamage() + (double)$$12 * 0.5 + 0.5);
                             }
 
-                            int $$13 = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.PUNCH_ARROWS, $$0);
+                            int $$13 = EnchUtil.level($$0, Enchantments.PUNCH);
                             if ($$13 > 0) {
                                 $$11.setKnockback($$13);
                             }
 
-                            if (EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FLAMING_ARROWS, $$0) > 0) {
+                            if (EnchUtil.level($$0, Enchantments.FLAME) > 0) {
                                 $$11.igniteForSeconds(100);
                             }
 

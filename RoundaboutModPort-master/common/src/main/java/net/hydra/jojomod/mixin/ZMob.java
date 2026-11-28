@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.Dynamic;
@@ -338,11 +339,11 @@ public abstract class ZMob extends LivingEntity implements IMob {
                     $$2 = (float)this.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
                 }
                 if ($$0 instanceof LivingEntity) {
-                    $$1 += EnchantmentHelper.getDamageBonus(this.getMainHandItem(), ((LivingEntity)$$0).getMobType());
-                    $$2 += (float)EnchantmentHelper.getKnockbackBonus(this);
+                    $$1 += EnchUtil.damageBonus(this.getMainHandItem(), $$0);
+                    $$2 += EnchUtil.knockbackBonus(this, $$0);
                 }
 
-                int $$3 = EnchantmentHelper.getFireAspect(this);
+                int $$3 = EnchUtil.fireAspect(this);
                 if ($$3 > 0) {
                     $$0.igniteForSeconds($$3 * 4);
                 }
@@ -363,7 +364,7 @@ public abstract class ZMob extends LivingEntity implements IMob {
                         this.maybeDisableShield($$5, this.getMainHandItem(), $$5.isUsingItem() ? $$5.getUseItem() : ItemStack.EMPTY);
                     }
 
-                    this.doEnchantDamageEffects(this, $$0);
+                    EnchUtil.postAttack($$0, this);
                     this.setLastHurtMob($$0);
                 }
 

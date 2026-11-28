@@ -1,5 +1,6 @@
 package net.hydra.jojomod.item;
 
+import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.sounds.SoundEvents;
@@ -37,7 +38,7 @@ public class IronBallCrossbowItem extends CrossbowItem {
     }
 
     private static boolean tryLoadProjectiles(LivingEntity $$0, ItemStack $$1) {
-        int $$2 = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MULTISHOT, $$1);
+        int $$2 = EnchUtil.level($$1, Enchantments.MULTISHOT);
         int $$3 = $$2 == 0 ? 1 : 3;
         boolean $$4 = $$0 instanceof Player && ((Player)$$0).getAbilities().instabuild;
         ItemStack $$5 = $$0.getProjectile($$1);
