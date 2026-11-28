@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.hydra.jojomod.block.StreetSignBlock;
@@ -2033,7 +2034,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     public void roundabout$cancelConsumableItem(LivingEntity entity) {
         ItemStack itemStack = entity.getUseItem();
         Item item = itemStack.getItem();
-        if (item.isEdible() || item instanceof PotionItem) {
+        if (FoodUtil.isEdible(item) || item instanceof PotionItem) {
             entity.releaseUsingItem();
             if (entity instanceof Player) {
                 ((Player) entity).stopUsingItem();

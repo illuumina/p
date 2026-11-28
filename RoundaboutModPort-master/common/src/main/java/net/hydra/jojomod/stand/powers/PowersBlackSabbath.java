@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.core.Holder;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import net.hydra.jojomod.Roundabout;
@@ -59,7 +60,7 @@ import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.entity.raid.Raider;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.hydra.jojomod.util.PotionUtil;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -1232,10 +1233,10 @@ if(this.getStandEntity(self) != null && this.getStandEntity(self) instanceof Bla
                                     stack = new ItemStack(Items.ARROW);
                                     stack.setCount(64);
                                 } else if (self instanceof Stray){
-                                    Potion $$7 = Potions.STRONG_SLOWNESS;
+                                    Holder<Potion> $$7 = Potions.STRONG_SLOWNESS;
                                     stack = new ItemStack(Items.TIPPED_ARROW);
                                     stack.setCount(64);
-                                    PotionUtils.setPotion(stack, $$7);
+                                    PotionUtil.setPotion(stack, $$7);
                                 }else if (self instanceof WitherSkeleton){
                                     stack = new ItemStack(Items.STONE_SWORD);
                                 }else if (self instanceof Piglin || self instanceof ZombifiedPiglin){
@@ -1245,19 +1246,19 @@ if(this.getStandEntity(self) != null && this.getStandEntity(self) instanceof Bla
                                     int weapon = weaponRandom.nextInt(0, 3);
                                     switch (weapon){
                                         case 0 -> {
-                                            Potion $$7 = Potions.STRONG_HARMING;
+                                            Holder<Potion> $$7 = Potions.STRONG_HARMING;
                                             stack = new ItemStack(Items.POTION);
-                                            PotionUtils.setPotion(stack, $$7);
+                                            PotionUtil.setPotion(stack, $$7);
                                         }
                                         case 1 -> {
-                                            Potion $$7 = Potions.STRONG_SLOWNESS;
+                                            Holder<Potion> $$7 = Potions.STRONG_SLOWNESS;
                                             stack = new ItemStack(Items.POTION);
-                                            PotionUtils.setPotion(stack, $$7);
+                                            PotionUtil.setPotion(stack, $$7);
                                         }
                                         case 2 -> {
-                                            Potion $$7 = Potions.STRONG_POISON;
+                                            Holder<Potion> $$7 = Potions.STRONG_POISON;
                                             stack = new ItemStack(Items.POTION);
-                                            PotionUtils.setPotion(stack, $$7);
+                                            PotionUtil.setPotion(stack, $$7);
                                         }
                                     }
                                 }else if (self instanceof Evoker){
@@ -1296,21 +1297,21 @@ if(this.getStandEntity(self) != null && this.getStandEntity(self) instanceof Bla
                                             stack.setCount(16);
                                         }
                                         case 6 -> {
-                                            Potion $$7 = Potions.STRONG_HARMING;
+                                            Holder<Potion> $$7 = Potions.STRONG_HARMING;
                                             stack = new ItemStack(Items.TIPPED_ARROW);
                                             stack.setCount(64);
-                                            PotionUtils.setPotion(stack, $$7);
+                                            PotionUtil.setPotion(stack, $$7);
                                         }
                                         case 7 -> {
-                                            Potion $$7 = Potions.LONG_INVISIBILITY;
+                                            Holder<Potion> $$7 = Potions.LONG_INVISIBILITY;
                                             stack = new ItemStack(Items.POTION);
-                                            PotionUtils.setPotion(stack, $$7);
+                                            PotionUtil.setPotion(stack, $$7);
                                         }
                                     }
                                 }else if (self instanceof Creeper){
-                                Potion $$7 = Potions.LONG_SLOWNESS;
+                                Holder<Potion> $$7 = Potions.LONG_SLOWNESS;
                                 stack = new ItemStack(Items.POTION);
-                                PotionUtils.setPotion(stack, $$7);
+                                PotionUtil.setPotion(stack, $$7);
                             }else if (self instanceof Drowned){
                                     stack = new ItemStack(Items.TRIDENT);
                                 }

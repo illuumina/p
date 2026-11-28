@@ -413,4 +413,9 @@ public class FalconEntity extends ShoulderRidingEntity implements VariantHolder<
 
         }
     }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return false;
+    }
 }

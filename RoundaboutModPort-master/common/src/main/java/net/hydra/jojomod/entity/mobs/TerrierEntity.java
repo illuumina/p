@@ -1,5 +1,7 @@
 package net.hydra.jojomod.entity.mobs;
 
+import net.hydra.jojomod.util.FoodUtil;
+import net.minecraft.tags.ItemTags;
 import net.hydra.jojomod.entity.ModEntities;
 import net.hydra.jojomod.entity.goals.TerrierBegGoal;
 import net.hydra.jojomod.item.ModItems;
@@ -48,7 +50,7 @@ public class TerrierEntity extends Wolf {
     @Override
     public boolean isFood(ItemStack stack) {
         Item item = stack.getItem();
-        return item.isEdible() && (Objects.requireNonNull(item.getFoodProperties()).isMeat() || stack.is(ModItems.COFFEE_GUM));
+        return FoodUtil.isEdible(item) && (stack.is(ItemTags.MEAT) || stack.is(ModItems.COFFEE_GUM));
     }
 
     @Override

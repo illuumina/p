@@ -1,5 +1,6 @@
 package net.hydra.jojomod.fates.powers;
 
+import net.hydra.jojomod.util.FoodUtil;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.hydra.jojomod.Roundabout;
@@ -1491,7 +1492,7 @@ public class AbilityScapeBasis {
     public void cancelConsumableItem(LivingEntity entity){
         ItemStack itemStack = entity.getUseItem();
         Item item = itemStack.getItem();
-        if (item.isEdible() || item instanceof PotionItem) {
+        if (FoodUtil.isEdible(item) || item instanceof PotionItem) {
             entity.releaseUsingItem();
             if (entity instanceof Player) {
                 entity.stopUsingItem();
@@ -3353,7 +3354,7 @@ public class AbilityScapeBasis {
         return canCombatModeUse(stack.getItem());
     }
     public boolean canCombatModeUse(Item item) {
-        return item.isEdible() || item instanceof HarpoonItem || item instanceof TridentItem
+        return FoodUtil.isEdible(item) || item instanceof HarpoonItem || item instanceof TridentItem
                 || item instanceof KnifeItem;
     }
     public float getBrawlPunchAngle(){

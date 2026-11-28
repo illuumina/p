@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.models.stand.renderers;
 
+import net.hydra.jojomod.util.FoodUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.hydra.jojomod.client.models.stand.BlackSabbathModel;
@@ -32,9 +33,9 @@ public class BlackSabbathItemRenderer <T extends BlackSabbathEntity, M extends S
         int slider = blackSabbathEntity.slider();
         int id = blackSabbathEntity.getGrabbing();
          if(!it.isEmpty() && !blackSabbathEntity.getNotRenderItem() && !(it.getItem() instanceof BlockItem && !((it.is(Items.HOPPER)) || it.is(Items.BELL) ||
-                 (it.getItem().getFoodProperties() != null && it.isEdible() && !it.is(Items.CAKE)))) && blackSabbathEntity.getGrabbing() != 0){
+                 (FoodUtil.getFoodProperties(it.getItem()) != null && FoodUtil.isEdible(it) && !it.is(Items.CAKE)))) && blackSabbathEntity.getGrabbing() != 0){
              boolean flag2 = it.getItem() instanceof ShearsItem && !(blackSabbathEntity.level().getEntity(id) instanceof Sheep) || it.getItem() instanceof RoundaboutArrowItem || it.getItem() instanceof SacrificialDaggerItem || it.getItem() instanceof SwordItem || it.getItem() instanceof GlaiveItem || it.getItem() instanceof HoeItem || it.getItem() instanceof PickaxeItem || it.getItem() instanceof AxeItem || it.getItem() instanceof ShovelItem || it.getItem() instanceof ShearsItem || it.getItem() instanceof BrushItem || it.getItem() instanceof WarhammerItem;
-             boolean flag3 =  it.getItem().getFoodProperties() != null && it.isEdible() && !it.is(Items.CAKE) || it.getItem() instanceof ShearsItem && blackSabbathEntity.level().getEntity(id) instanceof Sheep || it.getItem() instanceof PotionItem || it.getItem() instanceof MilkBucketItem || it.getItem() instanceof BottleItem || it.getItem() instanceof ElytraItem || it.getItem() instanceof ArmorItem || it.getItem() instanceof BucketItem || it.is(Items.HOPPER) || blackSabbathEntity.level().getEntity(id) instanceof Animal an && an.isFood(it)/*|| it.is(Items.BELL)*/;
+             boolean flag3 =  FoodUtil.getFoodProperties(it.getItem()) != null && FoodUtil.isEdible(it) && !it.is(Items.CAKE) || it.getItem() instanceof ShearsItem && blackSabbathEntity.level().getEntity(id) instanceof Sheep || it.getItem() instanceof PotionItem || it.getItem() instanceof MilkBucketItem || it.getItem() instanceof BottleItem || it.getItem() instanceof ElytraItem || it.getItem() instanceof ArmorItem || it.getItem() instanceof BucketItem || it.is(Items.HOPPER) || blackSabbathEntity.level().getEntity(id) instanceof Animal an && an.isFood(it)/*|| it.is(Items.BELL)*/;
              boolean flag4 = it.getItem() instanceof InstrumentItem && it.is(Items.GOAT_HORN);
             poseStack.pushPose();
             if(!flag1 && !flag2) {

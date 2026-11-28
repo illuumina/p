@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.mobs;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.access.IGravityEntity;
 import net.hydra.jojomod.block.ModBlocks;
 import net.hydra.jojomod.entity.ModEntities;
@@ -434,7 +435,7 @@ public class StrayCatEntity extends TamableAnimal implements RangedAttackMob {
                     $$2.shrink(1);
                 }
 
-                this.heal((float)$$3.getFoodProperties().getNutrition());
+                this.heal((float)FoodUtil.getFoodProperties($$3).nutrition());
                 return InteractionResult.SUCCESS;
             } else {
                 if (this.getPotted() && $$0.isCrouching()) {

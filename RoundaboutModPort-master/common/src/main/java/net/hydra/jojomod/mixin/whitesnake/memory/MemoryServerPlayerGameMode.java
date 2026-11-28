@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.whitesnake.memory;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
 import net.hydra.jojomod.access.DiscBearer;
 import net.hydra.jojomod.item.MemoryDiscItem;
@@ -46,7 +47,7 @@ public abstract class MemoryServerPlayerGameMode {
                 cir.setReturnValue(InteractionResult.FAIL);
                 return;
             }
-            if (stack.isEdible() && powers.isAutoMode()) {
+            if (FoodUtil.isEdible(stack) && powers.isAutoMode()) {
                 cir.setReturnValue(InteractionResult.FAIL);
                 return;
             }

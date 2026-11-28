@@ -40,7 +40,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
-import net.minecraft.world.item.alchemy.PotionUtils;
+import net.hydra.jojomod.util.PotionUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.MangrovePropaguleBlock;
@@ -1255,7 +1255,7 @@ public class JJFProjectileEntity extends ThrowableItemProjectile {
     }
 
     private void applyDirectPotion(LivingEntity target, double strength) {
-        for (MobEffectInstance effect : PotionUtils.getMobEffects(getItem())) {
+        for (MobEffectInstance effect : PotionUtil.getMobEffects(getItem())) {
             if (effect.getEffect().value().isInstantenous()) {
                 effect.getEffect().value().applyInstantenousEffect(
                         getOwner(),
@@ -1306,7 +1306,7 @@ public class JJFProjectileEntity extends ThrowableItemProjectile {
 
             double strength = 1.0D - distance / radius;
 
-            for (MobEffectInstance effect : PotionUtils.getMobEffects(getItem())) {
+            for (MobEffectInstance effect : PotionUtil.getMobEffects(getItem())) {
                 if (effect.getEffect().value().isInstantenous()) {
                     effect.getEffect().value().applyInstantenousEffect(
                             getOwner(),
@@ -1369,7 +1369,7 @@ public class JJFProjectileEntity extends ThrowableItemProjectile {
         cloud.setRadiusPerTick(-3.0F / 160.0F);
         cloud.setParticle(ParticleTypes.ENTITY_EFFECT);
 
-        for (MobEffectInstance effect : PotionUtils.getMobEffects(getItem())) {
+        for (MobEffectInstance effect : PotionUtil.getMobEffects(getItem())) {
             int duration = Math.max(20, effect.getDuration() / 4);
 
             cloud.addEffect(

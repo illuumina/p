@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.whitesnake.memory;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.event.powers.whitesnake.disc.DiscItemData;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.PowersWhitesnake;
@@ -31,7 +32,7 @@ public abstract class MinecraftMemoryControlMixin {
         if (player != null
                 && ((StandUser) player).roundabout$getStandPowers() instanceof PowersWhitesnake powers
                 && powers.isAutoMode()
-                && (player.getMainHandItem().isEdible() || player.getOffhandItem().isEdible())) {
+                && (FoodUtil.isEdible(player.getMainHandItem()) || FoodUtil.isEdible(player.getOffhandItem()))) {
             ci.cancel();
             return;
         }

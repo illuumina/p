@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.substand;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.RoundaboutLoadServer;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -79,8 +80,8 @@ public class MoldSporesEntity extends StandEntity {
 
 
         if((StandUU.roundabout$getStandPowers() instanceof PowersGreenDay PGD)){
-            if (user.isUsingItem() && user.getMainHandItem().getItem().getFoodProperties() != null) {
-                if (user.isUsingItem() && user.getMainHandItem().getItem().getFoodProperties().getNutrition() > 0) {
+            if (user.isUsingItem() && FoodUtil.getFoodProperties(user.getMainHandItem().getItem()) != null) {
+                if (user.isUsingItem() && FoodUtil.getFoodProperties(user.getMainHandItem().getItem()).nutrition() > 0) {
                     if (ClientNetworking.getAppropriateConfig().greenDaySettings.eatingCancelsMold) {
                         this.discard();
                         PGD.setCooldown(PowerIndex.SKILL_4, ClientNetworking.getAppropriateConfig().greenDaySettings.moldSpreadForceCooldown);

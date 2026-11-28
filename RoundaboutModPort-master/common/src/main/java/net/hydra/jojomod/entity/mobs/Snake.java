@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.mobs;
 
+import net.minecraft.world.item.ItemStack;
 import net.hydra.jojomod.entity.goals.NightAggroGoal;
 import net.hydra.jojomod.sound.ModSounds;
 import net.minecraft.core.BlockPos;
@@ -270,5 +271,10 @@ public class Snake extends Animal implements NeutralMob  {
     @Override
     public @Nullable AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob ageableMob) {
         return null;
+    }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return false;
     }
 }

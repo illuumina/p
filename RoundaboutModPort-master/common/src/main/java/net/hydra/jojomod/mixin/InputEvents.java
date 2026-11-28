@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.*;
 import net.hydra.jojomod.block.FogBlock;
@@ -925,7 +926,7 @@ public abstract class InputEvents implements IInputEvents {
                             ItemStack $$1 = this.player.getItemInHand($$0);
                 if ((((IPlayerEntity)player).roundabout$getDodgeTime() > -1 ||
                                     ((StandUser)player).roundabout$getLeapTicks() > -1) &&
-                                    ($$1.getItem().isEdible()
+                                    (FoodUtil.isEdible($$1.getItem())
                                             || ($$1.getItem() instanceof PotionItem))){
                     ci.cancel();
                                 return;
@@ -987,7 +988,7 @@ public abstract class InputEvents implements IInputEvents {
 
                                                 if ((((IPlayerEntity) player).roundabout$getDodgeTime() > -1 ||
                                                         ((StandUser) player).roundabout$getLeapTicks() > -1) &&
-                                                        ($$1.getItem().isEdible()
+                                                        (FoodUtil.isEdible($$1.getItem())
                                                                 || ($$1.getItem() instanceof PotionItem))) {
                                                     return;
                                                 }

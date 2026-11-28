@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.util.FoodUtil;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.access.IClientEntity;
 import net.hydra.jojomod.access.IGravityEntity;
@@ -447,7 +448,7 @@ public class PowersWhitesnake extends BlockGrabPreset {
         }
         if (autoMode) prepareStandForRemoteControl(stand);
         if (autoMode && self instanceof Player player && player.isUsingItem()
-                && player.getUseItem().isEdible()) {
+                && FoodUtil.isEdible(player.getUseItem())) {
             player.stopUsingItem();
         }
         clearAutoModeTargets();

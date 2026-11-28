@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.util.FoodUtil;
 import com.google.common.collect.Lists;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.*;
@@ -2236,7 +2237,7 @@ public class PowersKingCrimson extends BlockGrabPreset {
 
             Item item = stack.getItem();
 
-            if (item.getFoodProperties() != null || item instanceof BowlFoodItem || item instanceof PotionItem
+            if (FoodUtil.getFoodProperties(item) != null || item instanceof BowlFoodItem || item instanceof PotionItem
                     || item instanceof MilkBucketItem || item instanceof SpyglassItem || item instanceof ChorusFruitItem) {
                 // Force the normal vanilla completion logic
                 ((StandUser) player).rdbt$completeUsingItem();

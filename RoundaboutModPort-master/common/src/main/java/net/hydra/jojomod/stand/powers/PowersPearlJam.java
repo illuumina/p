@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.core.Holder;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -290,7 +291,7 @@ public class PowersPearlJam extends NewDashPreset {
 
     public boolean foodEnergize(){
         ItemStack itemStack = user.getItemInHand(InteractionHand.MAIN_HAND);
-        if ((itemStack.isEdible() || itemStack.getItem().getName(itemStack).getString().equals("Water Bottle")) && !(itemStack.has(ModDataComponents.PEARL_JAM_FOOD) && itemStack.has(ModDataComponents.PEARL_JAM_FOOD))){
+        if ((FoodUtil.isEdible(itemStack) || itemStack.getItem().getName(itemStack).getString().equals("Water Bottle")) && !(itemStack.has(ModDataComponents.PEARL_JAM_FOOD) && itemStack.has(ModDataComponents.PEARL_JAM_FOOD))){
             this.setActivePower(PowerIndex.POWER_1);
             this.setCooldown(PowerIndex.POWER_1, ClientNetworking.getAppropriateConfig().pearlJamSettings.foodEnergizeCooldown);
             foodEntity = user.drop(itemStack, false, true);

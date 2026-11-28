@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.fates;
 
+import net.hydra.jojomod.util.FoodUtil;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.event.ModEffects;
 import net.hydra.jojomod.event.index.FateTypes;
@@ -56,7 +57,7 @@ public abstract class FateFoodDataMixin implements AccessFateFoodData {
                 return;
             }
             if (FateTypes.hasBloodHunger(rdbt$player)){
-                if ($$0.isEdible()) {
+                if (FoodUtil.isEdible($$0)) {
                     this.eat(MainUtil.getBloodAmount($$1), MainUtil.getSaturationAmount($$1));
                 }
                 ci.cancel();
