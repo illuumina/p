@@ -3250,7 +3250,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
             }
 
             if (livingEntity instanceof Mob mob && !(mob instanceof GEFoxEntity) && this.self.level() instanceof ServerLevel serverLevel) {
-                mob.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.MOB_SUMMONED, null, null);
+                mob.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
             }
 
             grantResolve(ResolveSource.ANIMAL_CREATION, ResolveSource.ANIMAL_CREATION.amount);

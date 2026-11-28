@@ -86,7 +86,7 @@ Build/metadata: Java 21 toolchain/release, Gradle 8.10.2, Loom 1.7, `minecraft_v
 
 ## 13_overrides.py: changed method signatures
 
-Covers use duration, renderer rotations, eye height and dimensions, projectile gravity, portals, spawning and loot hooks,
+Covers block interaction, use duration, renderer rotations, eye height and dimensions, projectile gravity, portals, spawning and loot hooks,
 attribute modifiers, water breathing, mob types and screen backgrounds.
 
 To test in game:

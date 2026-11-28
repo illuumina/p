@@ -71,7 +71,11 @@ public class CultivationPotBlock extends Block implements BonemealableBlock {
         return this.content == Blocks.AIR;
     }
     @Override
-    public InteractionResult use(BlockState state, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, BlockState state, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use(state, $$1, $$2, $$3, $$4, $$5));
+    }
+
+    private InteractionResult roundabout$use(BlockState state, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
         if ($$3.isCrouching() || state.getBlock().equals(ModBlocks.CULTIVATION_POT)){
             ItemStack $$6 = $$3.getItemInHand($$4);
             Item $$7 = $$6.getItem();

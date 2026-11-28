@@ -115,7 +115,11 @@ public class InvisiBlock extends BaseEntityBlock {
         return false;
     }
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use(state, level, pos, player, hand, hit));
+    }
+
+    private InteractionResult roundabout$use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack $$6 = player.getItemInHand(hand);
         if (!getIsTNT(level,pos) && !$$6.is(Items.FLINT_AND_STEEL) && !$$6.is(Items.FIRE_CHARGE)) {
             if (!level.isClientSide && player != null && (((IEntityAndData) player).roundabout$getTrueInvisibility() <= -1 ||

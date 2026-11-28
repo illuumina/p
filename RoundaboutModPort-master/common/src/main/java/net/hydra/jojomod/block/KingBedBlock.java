@@ -45,7 +45,8 @@ public class KingBedBlock extends BedBlock {
         return !$$0.isClientSide() ? createTickerHelper($$2, ModBlocks.KING_BED_BLOCK_ENTITY, KingBedBlockEntity::tickThis) : null;
     }
 
-    public InteractionResult use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    @Override
+    protected InteractionResult useWithoutItem(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, BlockHitResult $$5) {
         if ($$1.isClientSide) {
             return InteractionResult.CONSUME;
         } else {

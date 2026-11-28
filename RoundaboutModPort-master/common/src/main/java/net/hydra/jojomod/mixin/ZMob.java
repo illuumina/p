@@ -372,7 +372,7 @@ public abstract class ZMob extends LivingEntity implements IMob {
     }
 
     @Inject(method = "finalizeSpawn", at = @At(value = "HEAD"))
-    private void roundabout$finalizeSpawn(ServerLevelAccessor $$0, DifficultyInstance $$1, MobSpawnType $$2, SpawnGroupData $$3, CompoundTag $$4, CallbackInfoReturnable<SpawnGroupData> cir) {
+    private void roundabout$finalizeSpawn(ServerLevelAccessor $$0, DifficultyInstance $$1, MobSpawnType $$2, SpawnGroupData $$3, CallbackInfoReturnable<SpawnGroupData> cir) {
         RandomSource $$5 = $$0.getRandom();
 
 
@@ -397,7 +397,7 @@ public abstract class ZMob extends LivingEntity implements IMob {
                     backup.moveTo(this.getX() + offsetX, this.getY(), this.getZ(), this.getYRot(), 0);
                     backup.finalizeSpawn($$0,
                             $$0.getCurrentDifficultyAt(backup.blockPosition()),
-                            MobSpawnType.MOB_SUMMONED, null, null);
+                            MobSpawnType.MOB_SUMMONED, null);
                     $$0.addFreshEntity(backup);
                 }
             }

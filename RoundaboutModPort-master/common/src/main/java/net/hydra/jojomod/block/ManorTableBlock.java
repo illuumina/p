@@ -90,7 +90,11 @@ public class ManorTableBlock extends CrossCollisionBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use($$0, $$1, $$2, $$3, $$4, $$5));
+    }
+
+    private InteractionResult roundabout$use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
         if ($$1.isClientSide) {
             ItemStack $$6 = $$3.getItemInHand($$4);
             return $$6.is(Items.LEAD) ? InteractionResult.SUCCESS : InteractionResult.PASS;

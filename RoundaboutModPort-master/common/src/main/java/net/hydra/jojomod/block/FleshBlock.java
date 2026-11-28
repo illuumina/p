@@ -186,7 +186,7 @@ public class FleshBlock
     }
 
     @Override
-    public InteractionResult use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    protected InteractionResult useWithoutItem(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, BlockHitResult $$5) {
         StandPowers powers = ((StandUser)  $$3 ).roundabout$getStandPowers();
         if (powers instanceof PowersRatt) {
             if ($$3.getMainHandItem().is(Items.AIR)) {

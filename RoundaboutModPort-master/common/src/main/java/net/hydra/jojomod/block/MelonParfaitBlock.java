@@ -68,7 +68,7 @@ public class MelonParfaitBlock extends Block {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand $$4, BlockHitResult $$5) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult $$5) {
         int eating_stage = state.getValue(EATING_STAGE);
         if (!level.isClientSide()) {
             if (eating_stage < 3) {

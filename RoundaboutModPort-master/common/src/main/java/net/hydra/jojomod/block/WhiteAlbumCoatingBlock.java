@@ -186,12 +186,11 @@ public class WhiteAlbumCoatingBlock
     }
 
     @Override
-    public InteractionResult use(BlockState state,
-                                 Level level,
-                                 BlockPos pos,
-                                 Player player,
-                                 InteractionHand hand,
-                                 BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use(state, level, pos, player, hand, hit));
+    }
+
+    private InteractionResult roundabout$use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 
         ItemStack stack = player.getItemInHand(hand);
 
@@ -223,6 +222,6 @@ public class WhiteAlbumCoatingBlock
 
         }
 
-        return super.use(state, level, pos, player, hand, hit);
+        return InteractionResult.PASS;
     }
 }

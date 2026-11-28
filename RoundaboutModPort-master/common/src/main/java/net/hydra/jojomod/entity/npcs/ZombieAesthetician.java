@@ -234,7 +234,7 @@ public class ZombieAesthetician extends Zombie {
             villager.setGossips(this.gossips);
         }
 
-        villager.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(villager.blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData) null, (CompoundTag) null);
+        villager.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(villager.blockPosition()), MobSpawnType.CONVERSION, (SpawnGroupData) null);
         villager.refreshBrain(serverLevel);
         if (this.conversionStarter != null) {
             Player player = serverLevel.getPlayerByUUID(this.conversionStarter);

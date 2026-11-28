@@ -259,7 +259,7 @@ public class FancyLighterBlock extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    protected InteractionResult useWithoutItem(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, BlockHitResult $$5) {
             if ($$1.getBlockEntity($$2) instanceof FancyLighterBlockEntity FE) {
                 if(!$$1.isClientSide()) {
                     System.out.println(FE.getOwner());

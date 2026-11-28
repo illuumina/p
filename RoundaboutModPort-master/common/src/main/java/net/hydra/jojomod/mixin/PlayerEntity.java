@@ -1701,7 +1701,7 @@ public abstract class PlayerEntity extends LivingEntity implements IPlayerEntity
                 return;
             }
             if ($$0.requiresCorrectToolForDrops() && MainUtil.confirmIsOre($$0) &&
-            wi.isCorrectToolForDrops($$0)){
+            wi.isCorrectToolForDrops(this.inventory.getSelected(), $$0)){
                 cir.setReturnValue(true);
                 return;
             } else {

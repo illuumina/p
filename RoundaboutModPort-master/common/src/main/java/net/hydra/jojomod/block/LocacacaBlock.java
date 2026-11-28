@@ -95,7 +95,11 @@ public class LocacacaBlock extends BushBlock
 
     @SuppressWarnings("deprecation")
     @Override
-    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use(blockState, level, blockPos, player, interactionHand, blockHitResult));
+    }
+
+    private InteractionResult roundabout$use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         boolean bl;
         int i = blockState.getValue(AGE);
         boolean bl2 = bl = i == 4;
@@ -111,7 +115,7 @@ public class LocacacaBlock extends BushBlock
             level.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, blockState2));
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+        return InteractionResult.PASS;
     }
 
     @Override

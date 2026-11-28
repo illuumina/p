@@ -175,12 +175,16 @@ public class GasolineBlock extends Block implements BucketPickup {
 
     @SuppressWarnings("deprecation")
     @Override
-    public InteractionResult use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use($$0, $$1, $$2, $$3, $$4, $$5));
+    }
+
+    private InteractionResult roundabout$use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
         ItemStack $$6 = $$3.getItemInHand($$4);
         if (!($$6.is(Items.FLINT_AND_STEEL) && !$$3.getCooldowns().isOnCooldown(Items.FLINT_AND_STEEL))
                 &&
                 !($$6.is(Items.FIRE_CHARGE) && !$$3.getCooldowns().isOnCooldown(Items.FIRE_CHARGE))) {
-            return super.use($$0, $$1, $$2, $$3, $$4, $$5);
+            return InteractionResult.PASS;
         } else {
             if (!$$1.isClientSide) {
                 MainUtil.gasExplode($$0, (ServerLevel) $$1, $$2, 0, 2, 4, MainUtil.gasDamageMultiplier()*14);

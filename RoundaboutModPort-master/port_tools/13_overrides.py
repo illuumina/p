@@ -84,7 +84,7 @@ sub("stand/powers/PowersWhiteAlbum.java", "$$0.getUseDuration(this.self.getUseIt
 
 # ---------------------------------------------------------------- setupRotations(..., float scale)
 for p in files():
-    if not p.startswith("client/models/") or "setupRotations" not in read(p) or "RoadRoller" in p:
+    if not p.startswith("client/models/") or "setupRotations" not in read(p):
         continue
     s = read(p)
     s = re.sub(r"(void\s+setupRotations\((?:\s*" + PARAM + r"\s*,){4}\s*" + PARAM + r")\s*\)", r"\1, float $$scale)", s)
@@ -304,5 +304,88 @@ for p in files():
         s = (s[:end] + "\n    @Override\n    public void renderBackground(GuiGraphics $$g, int $$mouseX, int $$mouseY, float $$partialTick) {\n"
              "        // drawn explicitly from render()\n    }\n" + s[end:])
     write(p, s)
+
+# ---------------------------------------------------------------- call sites of the changed methods
+def split_args(s, start):
+    """Top-level argument spans of a call whose "(" is at start; returns (spans, index of ")")."""
+    depth, last, spans = 0, start + 1, []
+    for i in range(start, len(s)):
+        if s[i] in "([{":
+            depth += 1
+        elif s[i] in ")]}":
+            depth -= 1
+            if not depth:
+                return spans + [(last, i)], i
+        elif s[i] == "," and depth == 1:
+            spans.append((last, i))
+            last = i + 1
+    raise ValueError("unbalanced")
+
+for p in files():
+    s = read(p)
+    for m in reversed(list(re.finditer(r"\.finalizeSpawn\(", s))):
+        spans, close = split_args(s, m.end() - 1)
+        if len(spans) == 5:
+            s = s[:spans[3][1]] + s[close:]
+    if p.startswith("mixin/") and 'method = "finalizeSpawn"' in s:
+        s = re.sub(r"(SpawnGroupData [\w$]+), CompoundTag [\w$]+, (CallbackInfoReturnable)", r"\1, \2", s)
+    write(p, s)
+if "wi.isCorrectToolForDrops($$0)" in read("mixin/PlayerEntity.java"):
+    sub("mixin/PlayerEntity.java", "wi.isCorrectToolForDrops($$0)", "wi.isCorrectToolForDrops(this.inventory.getSelected(), $$0)")
+p = "stand/powers/PowersLyinEyes.java"
+s = read(p)
+s = re.sub(r'UUID\.fromString\("d8f3b2a0[^"]*"\),\s*"Lyin Eyes Range Boost",',
+           'net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("roundabout", "lyin_eyes_range_boost"),', s)
+s = s.replace("hasModifier(DETECTION_BOOST)", "hasModifier(DETECTION_BOOST.id())")
+write(p, s)
+
+# ---------------------------------------------------------------- block interaction
+# use() split into useWithoutItem() and useItemOn(). Blocks that read the held item keep their body behind useItemOn.
+BP = r"BlockState ([\w$]+),\s*Level ([\w$]+),\s*BlockPos ([\w$]+),\s*Player ([\w$]+),\s*InteractionHand ([\w$]+),\s*BlockHitResult\s+([\w$]+)"
+for p in files():
+    if not p.startswith("block/"):
+        continue
+    s = read(p)
+    m = re.search(r"(?:@Override\s+)?public InteractionResult use\(\s*" + BP + r"\s*\)\s*\{", s)
+    if not m:
+        continue
+    state, level, pos, player, hand, hit = m.groups()
+    end = block_end(s, m.end() - 1)
+    body = s[m.end():end]
+    body = re.sub(r"super\.use\([^;]*\);", "InteractionResult.PASS;", body)
+    if not re.search(r"(?<![\w$.])" + re.escape(hand) + r"(?![\w$])", body):
+        new = (f"@Override\n    protected InteractionResult useWithoutItem(BlockState {state}, Level {level}, BlockPos {pos}, "
+               f"Player {player}, BlockHitResult {hit}) {{{body}}}")
+    else:
+        new = (f"@Override\n    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, "
+               f"BlockState {state}, Level {level}, BlockPos {pos}, Player {player}, InteractionHand {hand}, BlockHitResult {hit}) {{\n"
+               f"        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use({state}, {level}, {pos}, {player}, {hand}, {hit}));\n"
+               f"    }}\n\n    private InteractionResult roundabout$use(BlockState {state}, Level {level}, BlockPos {pos}, "
+               f"Player {player}, InteractionHand {hand}, BlockHitResult {hit}) {{{body}}}")
+    write(p, s[:m.start()] + new + s[end + 1:])
+helper = os.path.join(J, "util/BlockUse.java")
+if not os.path.exists(helper):
+    with open(helper, "w", encoding="utf-8") as f:
+        f.write("""package net.hydra.jojomod.util;
+
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+
+public final class BlockUse {
+    private BlockUse() {}
+
+    /** Maps a 1.20-style block use result onto what useItemOn returns. PASS lets the empty-hand and item logic run. */
+    public static ItemInteractionResult withItem(InteractionResult result) {
+        return switch (result) {
+            case SUCCESS, SUCCESS_NO_ITEM_USED -> ItemInteractionResult.SUCCESS;
+            case CONSUME -> ItemInteractionResult.CONSUME;
+            case CONSUME_PARTIAL -> ItemInteractionResult.CONSUME_PARTIAL;
+            case PASS -> ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            case FAIL -> ItemInteractionResult.FAIL;
+        };
+    }
+}
+""")
+    changed.add("util/BlockUse.java")
 
 print(f"13_overrides: {len(changed)} files changed")

@@ -178,7 +178,8 @@ public class RoundaboutDoor extends Block {
         }
     }
 
-    public InteractionResult use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    @Override
+    protected InteractionResult useWithoutItem(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, BlockHitResult $$5) {
         if (!this.type.canOpenByHand()) {
             return InteractionResult.PASS;
         } else {

@@ -128,7 +128,7 @@ public class GamblingTableBlock extends HorizontalDirectionalBlock implements En
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
             BlockPos masterPos = getMasterPos(pos, state.getValue(FACING), state.getValue(PART));
             BlockEntity blockEntity = level.getBlockEntity(masterPos);

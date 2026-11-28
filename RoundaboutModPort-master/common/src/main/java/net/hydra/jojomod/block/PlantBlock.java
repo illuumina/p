@@ -75,7 +75,11 @@ public class PlantBlock
     }
 
     @Override
-    public InteractionResult use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack $$held, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
+        return net.hydra.jojomod.util.BlockUse.withItem(roundabout$use(blockState, level, blockPos, player, interactionHand, blockHitResult));
+    }
+
+    private InteractionResult roundabout$use(BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
         int i = blockState.getValue(AGE);
         boolean bl = i == 2;
 
@@ -91,7 +95,7 @@ public class PlantBlock
             level.gameEvent(GameEvent.BLOCK_CHANGE, blockPos, GameEvent.Context.of(player, blockState2));
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        return super.use(blockState, level, blockPos, player, interactionHand, blockHitResult);
+        return InteractionResult.PASS;
     }
 
     @Override

@@ -99,7 +99,7 @@ public class StereoBlock extends JukeboxBlock {
         return $$1.getValue(HAS_RECORD) ? createTickerHelper($$2, ModBlocks.STEREO_BLOCK_ENTITY, StereoBlockEntity::playRecordTick) : null;
     }
     @Override
-    public InteractionResult use(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, InteractionHand $$4, BlockHitResult $$5) {
+    protected InteractionResult useWithoutItem(BlockState $$0, Level $$1, BlockPos $$2, Player $$3, BlockHitResult $$5) {
         if ($$0.getValue(HAS_RECORD) && $$1.getBlockEntity($$2) instanceof StereoBlockEntity $$6) {
 
             $$6.popOutRecord();
