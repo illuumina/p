@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin;
 
+import net.hydra.jojomod.util.BufferUtil;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -521,7 +522,7 @@ public abstract class ZLevelRenderer implements ILevelRenderer {
                     RenderSystem.depthMask(false);
                     RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
                     Tesselator tess = Tesselator.getInstance();
-                    BufferBuilder bufferBuilder = tess.getBuilder();
+                    BufferBuilder bufferBuilder = null;
                     RenderSystem.setShaderTexture(0, StandIcons.SKYBOX[0]);
 
                     for (int integer = 0; integer < 6; ++integer) {
@@ -565,12 +566,12 @@ public abstract class ZLevelRenderer implements ILevelRenderer {
                         }
 
                         Matrix4f stack = $$0.last().pose();
-                        bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+                        bufferBuilder = tess.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
                         bufferBuilder.addVertex(stack, -100.0F, -100.0F, -100.0F).setUv(0.0F, 0.0F).setColor(1F, 1F, 1F, alpha);
                         bufferBuilder.addVertex(stack, -100.0F, -100.0F, 100.0F).setUv(0.0F, 1).setColor(1F, 1F, 1F, alpha);
                         bufferBuilder.addVertex(stack, 100.0F, -100.0F, 100.0F).setUv(1, 1).setColor(1F, 1F, 1F, alpha);
                         bufferBuilder.addVertex(stack, 100.0F, -100.0F, -100.0F).setUv(1, 0.0F).setColor(1F, 1F, 1F, alpha);
-                        BufferUploader.drawWithShader(bufferBuilder.end());
+                        BufferUtil.drawWithShader(bufferBuilder);
                         $$0.popPose();
                     }
 
@@ -592,7 +593,7 @@ public abstract class ZLevelRenderer implements ILevelRenderer {
                         RenderSystem.depthMask(false);
                         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
                         Tesselator tess = Tesselator.getInstance();
-                        BufferBuilder bufferBuilder = tess.getBuilder();
+                        BufferBuilder bufferBuilder = null;
                         RenderSystem.setShaderTexture(0, StandIcons.RTZ_SKYBOX[0]);
 
                         for (int integer = 0; integer < 6; ++integer) {
@@ -636,12 +637,12 @@ public abstract class ZLevelRenderer implements ILevelRenderer {
                             }
 
                             Matrix4f stack = $$0.last().pose();
-                            bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+                            bufferBuilder = tess.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
                             bufferBuilder.addVertex(stack, -100.0F, -100.0F, -100.0F).setUv(0.0F, 0.0F).setColor(1F, 1F, 1F, alpha);
                             bufferBuilder.addVertex(stack, -100.0F, -100.0F, 100.0F).setUv(0.0F, 1).setColor(1F, 1F, 1F, alpha);
                             bufferBuilder.addVertex(stack, 100.0F, -100.0F, 100.0F).setUv(1, 1).setColor(1F, 1F, 1F, alpha);
                             bufferBuilder.addVertex(stack, 100.0F, -100.0F, -100.0F).setUv(1, 0.0F).setColor(1F, 1F, 1F, alpha);
-                            BufferUploader.drawWithShader(bufferBuilder.end());
+                            BufferUtil.drawWithShader(bufferBuilder);
                             $$0.popPose();
                         }
 
@@ -673,12 +674,12 @@ public abstract class ZLevelRenderer implements ILevelRenderer {
                             }
 
                             Matrix4f stack = $$0.last().pose();
-                            bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+                            bufferBuilder = tess.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
                             bufferBuilder.addVertex(stack, -98.0F, -98.0F, -98.0F).setUv(0.0F, 0.0F).setColor(1F, 1F, 1F, alpha);
                             bufferBuilder.addVertex(stack, -98.0F, -98.0F, 98.0F).setUv(0.0F, 1).setColor(1F, 1F, 1F, alpha);
                             bufferBuilder.addVertex(stack, 98.0F, -98.0F, 98.0F).setUv(1, 1).setColor(1F, 1F, 1F, alpha);
                             bufferBuilder.addVertex(stack, 98.0F, -98.0F, -98.0F).setUv(1, 0.0F).setColor(1F, 1F, 1F, alpha);
-                            BufferUploader.drawWithShader(bufferBuilder.end());
+                            BufferUtil.drawWithShader(bufferBuilder);
                             $$0.popPose();
                         }
 

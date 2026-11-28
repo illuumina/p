@@ -42,7 +42,7 @@ public final class BitesTheDustIndicatorRenderer {
         matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F));
 
         // Draw flat quad here
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_PLANTED)).color(1.0f, 1.0f, 1.0f, 1.0f);
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_PLANTED));
         Matrix4f matrix = matrixStack.last().pose();
         Matrix3f normal = matrixStack.last().normal();
 
@@ -67,7 +67,7 @@ public final class BitesTheDustIndicatorRenderer {
         matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F));
 
         // Draw flat quad here
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_TARGET)).color(1.0f, 1.0f, 1.0f, 1.0f);
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_TARGET));
         Matrix4f matrix = matrixStack.last().pose();
         Matrix3f normal = matrixStack.last().normal();
 

@@ -68,7 +68,7 @@ public class StrayCatAirBubbleRenderer extends EntityRenderer<StrayCatAirBubble>
 
 
             // Draw flat quad here
-            VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity))).color(1.0f, 1.0f, 1.0f, transparency);
+            VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity)));
             Matrix4f matrix = poseStack.last().pose();
             Vector3f normal = Minecraft.getInstance().gameRenderer.getMainCamera().getLookVector();
             normal.normalize();

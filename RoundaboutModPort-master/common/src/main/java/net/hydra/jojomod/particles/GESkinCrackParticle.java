@@ -1,5 +1,6 @@
 package net.hydra.jojomod.particles;
 
+import net.hydra.jojomod.util.BufferUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -66,10 +67,9 @@ public class GESkinCrackParticle extends SingleQuadParticle {
         RenderSystem.setShaderTexture(0, this.skinTexture);
 
         Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder builder = tesselator.getBuilder();
-        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
         super.render(builder, camera, partialTicks);
-        tesselator.end();
+        BufferUtil.drawWithShader(builder);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client.models.mobs.renderers;
 
+import net.hydra.jojomod.util.ColorUtil;
 import net.hydra.jojomod.client.models.layers.ModEntityRendererClient;
 import net.hydra.jojomod.client.models.mobs.ButterflyModel;
 import net.hydra.jojomod.client.models.mobs.layers.ButterflyColorLayer;
@@ -48,7 +49,7 @@ public class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel<But
             }
             @Override
             public float[] getColor(Butterfly entity) {
-                return entity.getBodyColor().getTextureDiffuseColors();
+                return ColorUtil.dyeColors(entity.getBodyColor());
             }
         }));
 
@@ -59,7 +60,7 @@ public class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel<But
             }
             @Override
             public float[] getColor(Butterfly entity) {
-                return entity.getInnerWingColor().getTextureDiffuseColors();
+                return ColorUtil.dyeColors(entity.getInnerWingColor());
             }
         }));
 
@@ -70,7 +71,7 @@ public class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel<But
             }
             @Override
             public float[] getColor(Butterfly entity) {
-                return entity.getOuterWingColor().getTextureDiffuseColors();
+                return ColorUtil.dyeColors(entity.getOuterWingColor());
             }
         }));
     }

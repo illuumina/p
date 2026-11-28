@@ -19,4 +19,10 @@ public final class ColorUtil {
         int i = (int) (v * 255.0F + 0.5F);
         return i < 0 ? 0 : Math.min(i, 255);
     }
+
+    /** DyeColor#getTextureDiffuseColors (float[3]) was removed; this rebuilds it from the ARGB int. */
+    public static float[] dyeColors(net.minecraft.world.item.DyeColor color) {
+        int c = color.getTextureDiffuseColor();
+        return new float[]{red(c), green(c), blue(c)};
+    }
 }

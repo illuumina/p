@@ -1,6 +1,5 @@
 package net.zetalasis.client.shader;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.server.packs.resources.ResourceProvider;
 import org.jetbrains.annotations.Nullable;
@@ -13,7 +12,7 @@ public class RCoreShader {
     private final ShaderInstance program;
 
     public RCoreShader(ResourceProvider provider, String name) throws IOException {
-        this.program = new ShaderInstance(provider, name, DefaultVertexFormat.POSITION_COLOR_TEX);
+        this.program = new ShaderInstance(provider, name, RCoreVertexFormats.POSITION_COLOR_TEX);
     }
 
     public ShaderInstance getProgram()

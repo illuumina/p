@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.jumpin_jack_flash;
 
+import net.hydra.jojomod.util.BufferUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.BufferUploader;
@@ -83,8 +84,7 @@ public class AirPressureHudMixin {
         RenderSystem.setShaderTexture(0, TEXTURE);
         RenderSystem.disableDepthTest();
         RenderSystem.disableCull();
-        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-        buffer.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX_COLOR);
+        BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX_COLOR);
         Matrix4f matrix = graphics.pose().last().pose();
         float maxAngle = pressure * (float) (Math.PI * 2.0D);
         int count = Math.max(1, Mth.ceil(pressure * SEGMENTS));
@@ -112,7 +112,7 @@ public class AirPressureHudMixin {
             jjf$perimeterVertex(buffer, matrix, end, red, green, blue);
         }
 
-        BufferUploader.drawWithShader(buffer.end());
+        BufferUtil.drawWithShader(buffer);
         RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
     }

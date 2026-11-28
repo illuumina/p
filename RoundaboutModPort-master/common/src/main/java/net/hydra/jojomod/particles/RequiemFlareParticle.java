@@ -1,5 +1,6 @@
 package net.hydra.jojomod.particles;
 
+import net.hydra.jojomod.util.BufferUtil;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -92,10 +93,9 @@ public class RequiemFlareParticle extends TextureSheetParticle {
         RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
 
         Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder builder = tesselator.getBuilder();
-        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
         super.render(builder, camera, partialTicks);
-        tesselator.end();
+        BufferUtil.drawWithShader(builder);
 
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(true);

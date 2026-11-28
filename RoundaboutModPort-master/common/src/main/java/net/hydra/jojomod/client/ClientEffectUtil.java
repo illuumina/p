@@ -1,5 +1,6 @@
 package net.hydra.jojomod.client;
 
+import net.hydra.jojomod.util.BufferUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -243,8 +244,7 @@ public class ClientEffectUtil {
         RenderSystem.lineWidth(5F);
 
         Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder bufferBuilder = tesselator.getBuilder();
-        bufferBuilder.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
+        BufferBuilder bufferBuilder = tesselator.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
 
         for (BlockPos pos : blockPositions) {
             float x0 = pos.getX();
@@ -294,7 +294,7 @@ public class ClientEffectUtil {
             bufferBuilder.addVertex(matrix, x0, y1, z1).setColor(r, g, b, a);
         }
 
-        tesselator.end();
+        BufferUtil.drawWithShader(bufferBuilder);
 
         // Restore OpenGL state
         RenderSystem.lineWidth(1.0F);

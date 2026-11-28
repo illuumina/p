@@ -1,5 +1,7 @@
 package net.hydra.jojomod.mixin.time_stop;
 
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -76,7 +78,7 @@ public class TimeStopParticleEngine {
     @Final
     private TextureManager textureManager;
     @Inject(method = "render", at = @At(value = "HEAD"), cancellable = true)
-    private void doNotDeltaTickParticlesWhenTimeIsStopped(PoseStack $$0, MultiBufferSource.BufferSource $$1, LightTexture $$2, Camera $$3, float $$4, CallbackInfo ci) {
+    private void doNotDeltaTickParticlesWhenTimeIsStopped(LightTexture $$2, Camera $$3, float $$4, CallbackInfo ci) {
         if (!ClientUtil.canSilverChariotControlModeSeeParticles()) {
             ci.cancel();
             return;
@@ -90,18 +92,16 @@ public class TimeStopParticleEngine {
         if (!((TimeStop) level).getTimeStoppingEntities().isEmpty()) {
             $$2.turnOnLightLayer();
             RenderSystem.enableDepthTest();
-            PoseStack $$5 = RenderSystem.getModelViewStack();
-            ClientUtil.pushPoseAndCooperate($$5,17);
-            $$5.mulPoseMatrix($$0.last().pose());
-            RenderSystem.applyModelViewMatrix();
 
             for (ParticleRenderType $$6 : RENDER_ORDER) {
                 Iterable<Particle> $$7 = this.particles.get($$6);
                 if ($$7 != null) {
                     RenderSystem.setShader(GameRenderer::getParticleShader);
                     Tesselator $$8 = Tesselator.getInstance();
-                    BufferBuilder $$9 = $$8.getBuilder();
-                    $$6.begin($$9, this.textureManager);
+                    BufferBuilder $$9 = $$6.begin($$8, this.textureManager);
+                    if ($$9 == null) {
+                        continue;
+                    }
 
                     for (Particle $$10 : $$7) {
                         try {
@@ -128,12 +128,13 @@ public class TimeStopParticleEngine {
                         }
                     }
 
-                    $$6.end($$8);
+                    MeshData $$14 = $$9.build();
+                    if ($$14 != null) {
+                        BufferUploader.drawWithShader($$14);
+                    }
                 }
             }
 
-            ClientUtil.popPoseAndCooperate($$5,17);
-            RenderSystem.applyModelViewMatrix();
             RenderSystem.depthMask(true);
             RenderSystem.disableBlend();
             //These are true when ts is happening and in the original particle engine

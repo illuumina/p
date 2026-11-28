@@ -327,7 +327,7 @@ public class PowerInventoryScreen
     public static void renderEntityInInventory2(GuiGraphics $$0, int $$1, int $$2, int $$3, Quaternionf $$4, @Nullable Quaternionf $$5, LivingEntity $$6) {
         $$0.pose().pushPose();
         $$0.pose().translate((double)$$1, (double)$$2, 50.0);
-        $$0.pose().mulPoseMatrix(new Matrix4f().scaling((float)$$3, (float)$$3, (float)(-$$3)));
+        $$0.pose().mulPose(new Matrix4f().scaling((float)$$3, (float)$$3, (float)(-$$3)));
         $$0.pose().mulPose($$4);
         Lighting.setupForEntityInInventory();
         EntityRenderDispatcher $$7 = Minecraft.getInstance().getEntityRenderDispatcher();
@@ -700,7 +700,7 @@ public class PowerInventoryScreen
     public static void renderEntityInInventory(GuiGraphics $$0, int $$1, int $$2, int $$3, Quaternionf $$4, @Nullable Quaternionf $$5, LivingEntity $$6) {
         $$0.pose().pushPose();
         $$0.pose().translate((double)$$1, (double)$$2, 50.0);
-        $$0.pose().mulPoseMatrix(new Matrix4f().scaling((float)$$3, (float)$$3, (float)(-$$3)));
+        $$0.pose().mulPose(new Matrix4f().scaling((float)$$3, (float)$$3, (float)(-$$3)));
         $$0.pose().mulPose($$4);
         Lighting.setupForEntityInInventory();
         EntityRenderDispatcher $$7 = Minecraft.getInstance().getEntityRenderDispatcher();

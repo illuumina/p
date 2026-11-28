@@ -1,5 +1,6 @@
 package net.hydra.jojomod.mixin.achtung;
 
+import net.hydra.jojomod.util.ColorUtil;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -113,7 +114,7 @@ public class AchtungBannerRendererMixin {
 
             for (int $$9 = 0; $$9 < 17 && $$9 < $$7.size(); $$9++) {
                 Pair<Holder<BannerPattern>, DyeColor> $$10 = $$7.get($$9);
-                float[] $$11 = $$10.getSecond().getTextureDiffuseColors();
+                float[] $$11 = ColorUtil.dyeColors($$10.getSecond());
                 $$10.getFirst()
                         .unwrapKey()
                         .map($$1x -> $$6 ? Sheets.getBannerMaterial((ResourceKey<BannerPattern>)$$1x) : Sheets.getShieldMaterial((ResourceKey<BannerPattern>)$$1x))
