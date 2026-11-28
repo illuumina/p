@@ -19,14 +19,14 @@ public final class PotionUtil {
         return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
     }
 
-    /** The stack's potion, or Potions.EMPTY if it has none. */
+    /** The stack's potion. 1.21 has no Potions.EMPTY, so a stack without one reads as water (no effects). Use isPotion to test for a specific potion. */
     public static Holder<Potion> getPotion(ItemStack stack) {
-        return getContents(stack).potion().orElse(Potions.EMPTY);
+        return getContents(stack).potion().orElse(Potions.WATER);
     }
 
-    /** Holders are compared by registry key, so this is safe for holders from different sources. */
+    /** Holders are compared by registry key, so this is safe for holders from different sources. A stack with no potion matches nothing. */
     public static boolean isPotion(ItemStack stack, Holder<Potion> potion) {
-        return getPotion(stack).unwrapKey().equals(potion.unwrapKey());
+        return getContents(stack).potion().map(held -> held.unwrapKey().equals(potion.unwrapKey())).orElse(false);
     }
 
     /** Sets the stack's potion (keeping nothing else) and returns the same stack. */

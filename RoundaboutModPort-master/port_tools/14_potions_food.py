@@ -35,14 +35,14 @@ public final class PotionUtil {
         return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
     }
 
-    /** The stack's potion, or Potions.EMPTY if it has none. */
+    /** The stack's potion. 1.21 has no Potions.EMPTY, so a stack without one reads as water (no effects). Use isPotion to test for a specific potion. */
     public static Holder<Potion> getPotion(ItemStack stack) {
-        return getContents(stack).potion().orElse(Potions.EMPTY);
+        return getContents(stack).potion().orElse(Potions.WATER);
     }
 
-    /** Holders are compared by registry key, so this is safe for holders from different sources. */
+    /** Holders are compared by registry key, so this is safe for holders from different sources. A stack with no potion matches nothing. */
     public static boolean isPotion(ItemStack stack, Holder<Potion> potion) {
-        return getPotion(stack).unwrapKey().equals(potion.unwrapKey());
+        return getContents(stack).potion().map(held -> held.unwrapKey().equals(potion.unwrapKey())).orElse(false);
     }
 
     /** Sets the stack's potion (keeping nothing else) and returns the same stack. */
@@ -162,6 +162,13 @@ s = re.sub(r"\n    /\*\*Shadows, ignore.*?\n}\s*$", "\n}\n", s, flags=re.S)
 s = s.replace("import org.spongepowered.asm.mixin.Shadow;\n", "")
 s = add_import(s, "net.hydra.jojomod.util.FoodUtil")
 write("mixin/effects/hex/HexItem.java", s)
+
+# BowlFoodItem is gone (stews are plain items with the food component), so FoodUtil already covers them
+p = "stand/powers/PowersKingCrimson.java"
+s = read(p)
+s = s.replace("FoodUtil.getFoodProperties(item) != null || item instanceof BowlFoodItem || item instanceof PotionItem",
+              "FoodUtil.getFoodProperties(item) != null || item instanceof PotionItem")
+write(p, s)
 
 # Animal#isFood(ItemStack) is abstract now.  Both mobs used the old default (false) and feed through their own code.
 for p, cls in (("entity/mobs/FalconEntity.java", "FalconEntity"), ("entity/mobs/Snake.java", "Snake")):

@@ -2237,7 +2237,7 @@ public class PowersKingCrimson extends BlockGrabPreset {
 
             Item item = stack.getItem();
 
-            if (FoodUtil.getFoodProperties(item) != null || item instanceof BowlFoodItem || item instanceof PotionItem
+            if (FoodUtil.getFoodProperties(item) != null || item instanceof PotionItem
                     || item instanceof MilkBucketItem || item instanceof SpyglassItem || item instanceof ChorusFruitItem) {
                 // Force the normal vanilla completion logic
                 ((StandUser) player).rdbt$completeUsingItem();
