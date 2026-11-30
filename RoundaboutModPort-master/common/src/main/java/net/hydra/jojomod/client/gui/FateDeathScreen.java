@@ -116,7 +116,7 @@ public class FateDeathScreen extends Screen {
             this.minecraft.level.disconnect();
         }
 
-        this.minecraft.clearLevel(new GenericDirtMessageScreen(Component.translatable("menu.savingLevel")));
+        this.minecraft.disconnect(new GenericMessageScreen(Component.translatable("menu.savingLevel")));
         this.minecraft.setScreen(new TitleScreen());
     }
 
@@ -139,12 +139,10 @@ public class FateDeathScreen extends Screen {
 
         super.render($$0, $$1, $$2, $$3);
         if (this.exitToTitleButton != null && this.minecraft.getReportingContext().hasDraftReport()) {
-            $$0.blit(
-                    AbstractWidget.WIDGETS_LOCATION,
+            $$0.blitSprite(
+                    net.minecraft.resources.ResourceLocation.withDefaultNamespace("icon/draft_report"),
                     this.exitToTitleButton.getX() + this.exitToTitleButton.getWidth() - 17,
                     this.exitToTitleButton.getY() + 3,
-                    182,
-                    24,
                     15,
                     15
             );

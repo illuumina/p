@@ -1,13 +1,13 @@
 package net.hydra.jojomod.particles;
 
-import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 public class ColorParticleOptions implements ParticleOptions {
     private final ParticleType<ColorParticleOptions> type;
@@ -33,46 +33,25 @@ public class ColorParticleOptions implements ParticleOptions {
     public float getG() { return g; }
     public float getB() { return b; }
 
-    public static Codec<ColorParticleOptions> codec(ParticleType<ColorParticleOptions> type) {
-        return RecordCodecBuilder.create(instance -> instance.group(
+    public static MapCodec<ColorParticleOptions> codec(ParticleType<ColorParticleOptions> type) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Codec.FLOAT.fieldOf("r").forGetter(o -> o.r),
                 Codec.FLOAT.fieldOf("g").forGetter(o -> o.g),
                 Codec.FLOAT.fieldOf("b").forGetter(o -> o.b)
         ).apply(instance, (r, g, b) -> new ColorParticleOptions(type, r, g, b)));
     }
 
-    public static final Deserializer<ColorParticleOptions> DESERIALIZER = new Deserializer<>() {
-        @Override
-        public ColorParticleOptions fromCommand(ParticleType<ColorParticleOptions> type, StringReader reader) throws CommandSyntaxException {
-            reader.expect(' ');
-            float r = (float) reader.readDouble();
-            reader.expect(' ');
-            float g = (float) reader.readDouble();
-            reader.expect(' ');
-            float b = (float) reader.readDouble();
-            return new ColorParticleOptions(type, r, g, b);
-        }
-
-        @Override
-        public ColorParticleOptions fromNetwork(ParticleType<ColorParticleOptions> type, FriendlyByteBuf buffer) {
-            return new ColorParticleOptions(type, buffer.readFloat(), buffer.readFloat(), buffer.readFloat());
-        }
-    };
+    public static StreamCodec<RegistryFriendlyByteBuf, ColorParticleOptions> streamCodec(ParticleType<ColorParticleOptions> type) {
+        return StreamCodec.composite(
+                ByteBufCodecs.FLOAT, o -> o.r,
+                ByteBufCodecs.FLOAT, o -> o.g,
+                ByteBufCodecs.FLOAT, o -> o.b,
+                (r, g, b) -> new ColorParticleOptions(type, r, g, b)
+        );
+    }
 
     @Override
     public ParticleType<?> getType() {
         return type;
-    }
-
-    @Override
-    public void writeToNetwork(FriendlyByteBuf buffer) {
-        buffer.writeFloat(r);
-        buffer.writeFloat(g);
-        buffer.writeFloat(b);
-    }
-
-    @Override
-    public String writeToString() {
-        return String.format("%s %.2f %.2f %.2f", BuiltInRegistries.PARTICLE_TYPE.getKey(type), r, g, b);
     }
 }

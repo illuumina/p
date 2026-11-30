@@ -19,7 +19,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.CreativeInventoryListener;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
-import net.minecraft.client.searchtree.SearchRegistry;
 import net.minecraft.client.searchtree.SearchTree;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -116,7 +115,6 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
                 );
             }
 
-                this.searchBox.tick();
         }
     }
 
@@ -126,7 +124,7 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
             return;
         }
         if (this.isCreativeSlot($$0)) {
-            this.searchBox.moveCursorToEnd();
+            this.searchBox.moveCursorToEnd(false);
             this.searchBox.setHighlightPos(0);
         }
 
@@ -385,10 +383,10 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
             SearchTree<ItemStack> $$1;
             if ($$0.startsWith("#")) {
                 $$0 = $$0.substring(1);
-                $$1 = this.minecraft.getSearchTree(SearchRegistry.CREATIVE_TAGS);
+                $$1 = this.minecraft.player.connection.searchTrees().creativeTagSearch();
                 this.updateVisibleTags($$0);
             } else {
-                $$1 = this.minecraft.getSearchTree(SearchRegistry.CREATIVE_NAMES);
+                $$1 = this.minecraft.player.connection.searchTrees().creativeNameSearch();
             }
 
 
@@ -642,7 +640,7 @@ public class FogInventoryScreen extends EffectRenderingInventoryScreen<FogInvent
         boolean $$3 = true;
         TooltipFlag.Default $$4 = this.minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL;
         TooltipFlag $$5 = $$1 ? $$4.asCreative() : $$4;
-        List<Component> $$6 = $$0.getTooltipLines(this.minecraft.player, $$5);
+        List<Component> $$6 = $$0.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.of(this.minecraft.level), this.minecraft.player, $$5);
         if ($$2 && $$1) {
             return $$6;
         } else {

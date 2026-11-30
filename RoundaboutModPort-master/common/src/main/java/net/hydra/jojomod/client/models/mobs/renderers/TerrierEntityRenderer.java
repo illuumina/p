@@ -26,12 +26,12 @@ public class TerrierEntityRenderer extends MobRenderer<Wolf, WolfModel<Wolf>> {
     public void render(Wolf wolfEntity, float f, float g, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider, int i) {
         if (wolfEntity.isWet()) {
             float h = wolfEntity.getWetShade(g);
-            (this.model).setColor(h, h, h);
+            (this.model).setColor(net.minecraft.util.FastColor.ARGB32.colorFromFloat(1.0F, h, h, h));
         }
         matrixStack.scale(0.8f,0.8f,0.8f);
         super.render(wolfEntity, f, g, matrixStack, vertexConsumerProvider, i);
         if (wolfEntity.isWet()) {
-            (this.model).setColor(1.0f, 1.0f, 1.0f);
+            (this.model).setColor(-1);
         }
     }
     @Override

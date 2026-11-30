@@ -147,7 +147,7 @@ public class FabricParticles {
     public static final SimpleParticleType GOLDEN_CLOUD = FabricParticleTypes.simple();
     public static final SimpleParticleType GOLDEN_CLOUD_SMALL = FabricParticleTypes.simple();
     public static final ParticleType<GESkinCrackParticleOptions> GE_SKIN_CRACK =
-            FabricParticleTypes.complex(GESkinCrackParticleOptions.DESERIALIZER);
+            FabricParticleTypes.complex(GESkinCrackParticleOptions.CODEC, GESkinCrackParticleOptions.STREAM_CODEC);
     public static final SimpleParticleType REQUIEM_FLARE = FabricParticleTypes.simple();
 
     public static final SimpleParticleType RAIN_BUBBLE = FabricParticleTypes.simple();
@@ -434,11 +434,6 @@ public class FabricParticles {
     }
 
     public static @NotNull ParticleType<ColorParticleOptions> createColorParticleType(boolean alwaysSpawn) {
-        return new ParticleType<>(alwaysSpawn, ColorParticleOptions.DESERIALIZER) {
-            @Override
-            public Codec<ColorParticleOptions> codec() {
-                return ColorParticleOptions.codec(this);
-            }
-        };
+        return FabricParticleTypes.complex(alwaysSpawn, ColorParticleOptions::codec, ColorParticleOptions::streamCodec);
     }
 }

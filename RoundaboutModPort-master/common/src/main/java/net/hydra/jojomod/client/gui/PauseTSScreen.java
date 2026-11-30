@@ -14,6 +14,8 @@ import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.gui.screens.achievement.StatsScreen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
+import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.gui.screens.social.SocialInteractionsScreen;
 import net.minecraft.network.chat.Component;
 
@@ -36,6 +38,7 @@ public class PauseTSScreen extends Screen {
     private static final Component PLAYER_REPORTING = Component.translatable("menu.playerReporting");
     private static final Component RETURN_TO_MENU = Component.translatable("menu.returnToMenu");
     private static final Component DISCONNECT = Component.translatable("menu.disconnect");
+    private static final net.minecraft.resources.ResourceLocation DRAFT_REPORT_SPRITE = net.minecraft.resources.ResourceLocation.withDefaultNamespace("icon/draft_report");
     private static final Component SAVING_LEVEL = Component.translatable("menu.savingLevel");
     private static final Component GAME = Component.translatable("menu.game");
     private static final Component PAUSED = Component.translatable("roundabout.menu.ts_paused");
@@ -98,12 +101,13 @@ public class PauseTSScreen extends Screen {
 
     private void onDisconnect() {
         boolean flag = this.minecraft.isLocalServer();
-        boolean flag1 = this.minecraft.isConnectedToRealms();
+        ServerData serverData = this.minecraft.getCurrentServer();
+        boolean flag1 = serverData != null && serverData.isRealm();
         this.minecraft.level.disconnect();
         if (flag) {
-            this.minecraft.clearLevel(new GenericDirtMessageScreen(SAVING_LEVEL));
+            this.minecraft.disconnect(new GenericMessageScreen(SAVING_LEVEL));
         } else {
-            this.minecraft.clearLevel();
+            this.minecraft.disconnect();
         }
 
         TitleScreen titlescreen = new TitleScreen();
@@ -132,7 +136,7 @@ public class PauseTSScreen extends Screen {
 
         super.render(p_281899_, p_281431_, p_283183_, p_281435_);
         if (this.showPauseMenu && this.minecraft != null && this.minecraft.getReportingContext().hasDraftReport() && this.disconnectButton != null) {
-            p_281899_.blit(AbstractWidget.WIDGETS_LOCATION, this.disconnectButton.getX() + this.disconnectButton.getWidth() - 17, this.disconnectButton.getY() + 3, 182, 24, 15, 15);
+            p_281899_.blitSprite(DRAFT_REPORT_SPRITE, this.disconnectButton.getX() + this.disconnectButton.getWidth() - 17, this.disconnectButton.getY() + 3, 15, 15);
         }
 
     }

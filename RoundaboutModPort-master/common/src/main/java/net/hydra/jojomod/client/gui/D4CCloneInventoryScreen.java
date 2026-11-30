@@ -35,7 +35,8 @@ public class D4CCloneInventoryScreen extends AbstractContainerScreen<D4CCloneInv
 
         p_282553_.blit(HORSE_INVENTORY_LOCATION, i + 79, j + 17, 0, this.imageHeight, horse.getInventoryColumns() * 18, 54);
 
-        InventoryScreen.renderEntityInInventoryFollowsMouse(p_282553_, i + 51, j + 60, 17, (float)(i + 51) - this.xMouse, (float)(j + 75 - 50) - this.yMouse, this.horse);
+        int entityCenterY = (int)((j + 60) - 17 * this.horse.getBbHeight() / 2.0F);
+        InventoryScreen.renderEntityInInventoryFollowsMouse(p_282553_, i + 51, entityCenterY, i + 51, entityCenterY, 17, 0.0F, this.xMouse, this.yMouse, this.horse);
     }
 
     public void render(GuiGraphics p_281697_, int p_282103_, int p_283529_, float p_283079_) {

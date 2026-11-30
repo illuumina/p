@@ -20,7 +20,8 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -80,8 +81,7 @@ public class BannerFlagModel extends PsuedoHierarchicalModel {
                                         MultiBufferSource $$3, int $$4, int $$5, float scale) {
         if (stack.getItem() instanceof BannerItem bi && bi.getBlock() instanceof BannerBlock bb) {
             long $$9 = $$9 = $$0.getGameTime();
-            List<Pair<Holder<BannerPattern>, DyeColor>> $$6 = rdbt$createPatterns(bi.getColor(),
-                    rdbt$getItemPatterns(stack));
+            BannerPatternLayers $$6 = stack.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
             float $$7 = 0.6666667F;
 
             $$2.pushPose();
@@ -94,40 +94,13 @@ public class BannerFlagModel extends PsuedoHierarchicalModel {
             this.flag.y = -32.0F;
             this.flag.yScale = scale;
 
-            renderPatterns($$2, $$3, $$4, $$5, this.flag, ModelBakery.BANNER_BASE, true, $$6);
+            renderPatterns($$2, $$3, $$4, $$5, this.flag, ModelBakery.BANNER_BASE, true, bi.getColor(), $$6);
             $$2.popPose();
             $$2.popPose();
         }
-    }
-    @Unique
-    @Nullable
-    private static ListTag rdbt$getItemPatterns(ItemStack $$0) {
-        ListTag $$1 = null;
-        CompoundTag $$2 = BlockItem.getBlockEntityData($$0);
-        if ($$2 != null && $$2.contains("Patterns", 9)) {
-            $$1 = $$2.getList("Patterns", 10).copy();
-        }
-
-        return $$1;
-    }
-    private static List<Pair<Holder<BannerPattern>, DyeColor>> rdbt$createPatterns(DyeColor $$0, @Nullable ListTag $$1) {
-        List<Pair<Holder<BannerPattern>, DyeColor>> $$2 = Lists.newArrayList();
-        $$2.add(Pair.of(BuiltInRegistries.BANNER_PATTERN.getHolderOrThrow(BannerPatterns.BASE), $$0));
-        if ($$1 != null) {
-            for (int $$3 = 0; $$3 < $$1.size(); $$3++) {
-                CompoundTag $$4 = $$1.getCompound($$3);
-                Holder<BannerPattern> $$5 = BannerPattern.byHash($$4.getString("Pattern"));
-                if ($$5 != null) {
-                    int $$6 = $$4.getInt("Color");
-                    $$2.add(Pair.of($$5, DyeColor.byId($$6)));
-                }
-            }
-        }
-
-        return $$2;
     }
     public void render(BannerBlockEntity $$0, float $$1, PoseStack $$2, MultiBufferSource $$3, int $$4, int $$5) {
-        List<Pair<Holder<BannerPattern>, DyeColor>> $$6 = $$0.getPatterns();
+        BannerPatternLayers $$6 = $$0.getPatterns();
         float $$7 = 0.6666667F;
         boolean $$8 = $$0.getLevel() == null;
         $$2.pushPose();
@@ -162,15 +135,15 @@ public class BannerFlagModel extends PsuedoHierarchicalModel {
         float $$16 = ((float)Math.floorMod((long)($$15.getX() * 7 + $$15.getY() * 9 + $$15.getZ() * 13) + $$9, 100L) + $$1) / 100.0F;
         this.flag.xRot = (-0.0125F + 0.01F * Mth.cos((float) (Math.PI * 2) * $$16)) * (float) Math.PI;
         this.flag.y = -32.0F;
-        renderPatterns($$2, $$3, $$4, $$5, this.flag, ModelBakery.BANNER_BASE, true, $$6);
+        renderPatterns($$2, $$3, $$4, $$5, this.flag, ModelBakery.BANNER_BASE, true, $$0.getBaseColor(), $$6);
         $$2.popPose();
         $$2.popPose();
     }
 
     public static void renderPatterns(
-            PoseStack $$0, MultiBufferSource $$1, int $$2, int $$3, ModelPart $$4, Material $$5, boolean $$6, List<Pair<Holder<BannerPattern>, DyeColor>> $$7
+            PoseStack $$0, MultiBufferSource $$1, int $$2, int $$3, ModelPart $$4, Material $$5, boolean $$6, DyeColor $$7, BannerPatternLayers $$8
     ) {
-        renderPatterns($$0, $$1, $$2, $$3, $$4, $$5, $$6, $$7, false);
+        renderPatterns($$0, $$1, $$2, $$3, $$4, $$5, $$6, $$7, $$8, false);
     }
 
     public static void renderPatterns(
@@ -181,19 +154,22 @@ public class BannerFlagModel extends PsuedoHierarchicalModel {
             ModelPart $$4,
             Material $$5,
             boolean $$6,
-            List<Pair<Holder<BannerPattern>, DyeColor>> $$7,
-            boolean $$8
+            DyeColor $$7,
+            BannerPatternLayers $$8,
+            boolean $$9
     ) {
-        $$4.render($$0, $$5.buffer($$1, RenderType::entitySolid, $$8), $$2, $$3);
+        $$4.render($$0, $$5.buffer($$1, RenderType::entitySolid, $$9), $$2, $$3);
+        renderPatternLayer($$0, $$1, $$2, $$3, $$4, $$6 ? ModelBakery.BANNER_BASE : ModelBakery.SHIELD_BASE, $$7);
 
-        for (int $$9 = 0; $$9 < 17 && $$9 < $$7.size(); $$9++) {
-            Pair<Holder<BannerPattern>, DyeColor> $$10 = $$7.get($$9);
-            float[] $$11 = $$10.getSecond().getTextureDiffuseColors();
-            $$10.getFirst()
-                    .unwrapKey()
-                    .map($$1x -> $$6 ? Sheets.getBannerMaterial((ResourceKey<BannerPattern>)$$1x) : Sheets.getShieldMaterial((ResourceKey<BannerPattern>)$$1x))
-                    .ifPresent($$6x -> $$4.render($$0, $$6x.buffer($$1, RenderType::entityNoOutline), $$2, $$3, $$11[0], $$11[1], $$11[2], 1.0F));
+        for (int $$10 = 0; $$10 < 16 && $$10 < $$8.layers().size(); $$10++) {
+            BannerPatternLayers.Layer $$11 = $$8.layers().get($$10);
+            Material $$12 = $$6 ? Sheets.getBannerMaterial($$11.pattern()) : Sheets.getShieldMaterial($$11.pattern());
+            renderPatternLayer($$0, $$1, $$2, $$3, $$4, $$12, $$11.color());
         }
+    }
+
+    private static void renderPatternLayer(PoseStack $$0, MultiBufferSource $$1, int $$2, int $$3, ModelPart $$4, Material $$5, DyeColor $$6) {
+        $$4.render($$0, $$5.buffer($$1, RenderType::entityNoOutline), $$2, $$3, $$6.getTextureDiffuseColor());
     }
 
     @Override

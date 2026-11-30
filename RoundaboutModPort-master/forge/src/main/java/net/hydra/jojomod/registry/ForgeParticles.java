@@ -495,19 +495,29 @@ public class ForgeParticles {
     );
 
     public static @NotNull ParticleType<ColorParticleOptions> createColorParticleType(boolean alwaysSpawn) {
-        return new ParticleType<>(alwaysSpawn, ColorParticleOptions.DESERIALIZER) {
+        return new ParticleType<>(alwaysSpawn) {
             @Override
-            public com.mojang.serialization.Codec<ColorParticleOptions> codec() {
+            public com.mojang.serialization.MapCodec<ColorParticleOptions> codec() {
                 return ColorParticleOptions.codec(this);
+            }
+
+            @Override
+            public net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, ColorParticleOptions> streamCodec() {
+                return ColorParticleOptions.streamCodec(this);
             }
         };
     }
 
     public static @NotNull ParticleType<GESkinCrackParticleOptions> createGESkinCrackParticleType(boolean alwaysSpawn) {
-        return new ParticleType<>(alwaysSpawn, GESkinCrackParticleOptions.DESERIALIZER) {
+        return new ParticleType<>(alwaysSpawn) {
             @Override
-            public com.mojang.serialization.Codec<GESkinCrackParticleOptions> codec() {
+            public com.mojang.serialization.MapCodec<GESkinCrackParticleOptions> codec() {
                 return GESkinCrackParticleOptions.CODEC;
+            }
+
+            @Override
+            public net.minecraft.network.codec.StreamCodec<? super net.minecraft.network.RegistryFriendlyByteBuf, GESkinCrackParticleOptions> streamCodec() {
+                return GESkinCrackParticleOptions.STREAM_CODEC;
             }
         };
     }

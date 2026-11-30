@@ -1367,7 +1367,7 @@ public class JJFProjectileEntity extends ThrowableItemProjectile {
         cloud.setDuration(160);
         cloud.setWaitTime(0);
         cloud.setRadiusPerTick(-3.0F / 160.0F);
-        cloud.setParticle(ParticleTypes.ENTITY_EFFECT);
+        cloud.setParticle(net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, -1));
 
         for (MobEffectInstance effect : PotionUtil.getMobEffects(getItem())) {
             int duration = Math.max(20, effect.getDuration() / 4);

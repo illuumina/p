@@ -13,11 +13,13 @@ import net.minecraft.world.entity.player.StackedContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.Equipable;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 
-public class FogInventoryMenu extends RecipeBookMenu<CraftingContainer> {
+public class FogInventoryMenu extends RecipeBookMenu<CraftingInput, CraftingRecipe> {
     public static final int CONTAINER_ID = 42357;
     public static final int RESULT_SLOT = 0;
     public static final int CRAFT_SLOT_START = 1;
@@ -66,7 +68,7 @@ public class FogInventoryMenu extends RecipeBookMenu<CraftingContainer> {
 
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return slot == Mob.getEquipmentSlotForItem(stack);
+                    return slot == player.getEquipmentSlotForItem(stack);
                 }
 
                 @Override
@@ -102,10 +104,7 @@ public class FogInventoryMenu extends RecipeBookMenu<CraftingContainer> {
     }
 
     static void onEquipItem(Player p, EquipmentSlot slot, ItemStack newStack, ItemStack oldStack) {
-        Equipable toEquip = Equipable.get(newStack);
-        if (toEquip != null) {
-            p.onEquipItem(slot, oldStack, newStack);
-        }
+        p.onEquipItem(slot, oldStack, newStack);
     }
 
     public static boolean isHotbarSlot(int $$0) {
@@ -124,8 +123,8 @@ public class FogInventoryMenu extends RecipeBookMenu<CraftingContainer> {
     }
 
     @Override
-    public boolean recipeMatches(Recipe<? super CraftingContainer> $$0) {
-        return $$0.matches(this.craftSlots, this.owner.level());
+    public boolean recipeMatches(RecipeHolder<CraftingRecipe> $$0) {
+        return $$0.value().matches(this.craftSlots.asCraftInput(), this.owner.level());
     }
 
     @Override
@@ -145,7 +144,7 @@ public class FogInventoryMenu extends RecipeBookMenu<CraftingContainer> {
         if (slot.hasItem()) {
             ItemStack slotStack = slot.getItem();
             stack = slotStack.copy();
-            EquipmentSlot equipmentSlot = Mob.getEquipmentSlotForItem(stack);
+            EquipmentSlot equipmentSlot = player.getEquipmentSlotForItem(stack);
 
             if (slotIndex == 0) {
                 if (!this.moveItemStackTo(slotStack, 9, 45, true)) {

@@ -27,7 +27,7 @@ public class ButterflyColorLayer<T extends Butterfly, M extends EntityModel<T>> 
                 this.getParentModel(), this.getParentModel(),
                 texture, poseStack, buffer, packedLight, entity,
                 limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, partialTick,
-                rgb[0], rgb[1], rgb[2]
+                net.minecraft.util.FastColor.ARGB32.colorFromFloat(1.0F, rgb[0], rgb[1], rgb[2])
         );
     }
 }

@@ -30,7 +30,9 @@ public class DiverDownCraftingScreen extends CraftingScreen {
 
         this.addRenderableWidget(new ImageButton(
                 this.leftPos + 5,
-                this.height / 2 - 49, 20, 18, 0, 168, 19, TEXTURE,
+                this.height / 2 - 49, 20, 18,
+                // sprites are unused: renderWidget below draws the button from TEXTURE
+                new net.minecraft.client.gui.components.WidgetSprites(TEXTURE, TEXTURE),
                 (button) -> {
                     this.getRecipeBookComponent().toggleVisibility();
                     this.leftPos = this.getRecipeBookComponent().updateScreenPosition(this.width, this.imageWidth);
