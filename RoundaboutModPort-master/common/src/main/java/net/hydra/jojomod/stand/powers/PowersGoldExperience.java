@@ -1,5 +1,7 @@
 package net.hydra.jojomod.stand.powers;
 
+import net.minecraft.core.component.DataComponents;
+import net.hydra.jojomod.util.BlockTypeUtil;
 import net.hydra.jojomod.item.component.ModDataComponents;
 import net.minecraft.world.item.component.CustomData;
 import net.hydra.jojomod.util.ItemDamage;
@@ -1345,14 +1347,14 @@ public class PowersGoldExperience extends BlockGrabPreset {
             if (spawnEgg.useOn(new DirectionalPlaceContext(level, spawnPos, Direction.UP, eggStack, Direction.UP)) != InteractionResult.FAIL) {
                 return;
             }
-        } else if (sourceStack.getItem() instanceof RecordItem) {
+        } else if (sourceStack.has(DataComponents.JUKEBOX_PLAYABLE)) {
             BlockPos[] checks = new BlockPos[]{blockPos, blockPos.below()};
             for (BlockPos checkPos : checks) {
                 BlockEntity be = level.getBlockEntity(checkPos);
-                if (be instanceof JukeboxBlockEntity je && je.getFirstItem().isEmpty()) {
+                if (be instanceof JukeboxBlockEntity je && je.getTheItem().isEmpty()) {
                     je.setItem(0, sourceStack.copy());
                     return;
-                } else if (be instanceof StereoBlockEntity se && se.getFirstItem().isEmpty()) {
+                } else if (be instanceof StereoBlockEntity se && se.getTheItem().isEmpty()) {
                     se.setItem(0, sourceStack.copy());
                     return;
                 }
@@ -2439,7 +2441,7 @@ public class PowersGoldExperience extends BlockGrabPreset {
         if (block instanceof SweetBerryBushBlock) {
             return state.getValue(SweetBerryBushBlock.AGE) >= 3;
         }
-        return block instanceof StemGrownBlock; // pumpkin and melon
+        return BlockTypeUtil.isGourd(block); // pumpkin and melon
     }
 
     public static boolean isRightClickHarvestable(BlockState state) {

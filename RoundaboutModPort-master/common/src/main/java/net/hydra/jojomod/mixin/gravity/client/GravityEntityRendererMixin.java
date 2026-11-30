@@ -46,7 +46,7 @@ public abstract class GravityEntityRendererMixin<T extends Entity>  {
         double $$5 = this.entityRenderDispatcher.distanceToSqr($$0);
         if (!($$5 > 4096.0)) {
             boolean $$6 = !$$0.isDiscrete();
-            float $$7 = $$0.getNameTagOffsetY();
+            float $$7 = ($$0.getBbHeight() + 0.5F);
             int $$8 = "deadmau5".equals($$1.getString()) ? -10 : 0;
             ClientUtil.pushPoseAndCooperate($$2,9);
             $$2.translate(0.0F, $$7, 0.0F);

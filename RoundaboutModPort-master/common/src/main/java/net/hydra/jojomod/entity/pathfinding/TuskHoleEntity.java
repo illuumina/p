@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.pathfinding;
 
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IGravityEntity;
 import net.hydra.jojomod.entity.ModEntities;
@@ -74,7 +75,7 @@ public class TuskHoleEntity extends GroundPathfindingStandAttackEntity {
     public TuskHoleEntity(Level $$1, LivingEntity user) {
         super(ModEntities.TUSK_HOLE, $$1);
         this.setUser(user);
-        this.setMaxUpStep(1);
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1);
     }
 
 

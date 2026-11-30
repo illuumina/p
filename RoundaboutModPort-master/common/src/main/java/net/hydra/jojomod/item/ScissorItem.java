@@ -35,7 +35,7 @@ public class ScissorItem extends TieredItem {
 
     public ScissorItem(Tier $$0, float $$1, float $$2, Item.Properties $$3) {
         super($$0, $$3);
-        $$3.defaultDurability(238);
+        $$3.durability(238);
         this.attackDamage = $$1 + $$0.getAttackDamageBonus();
         ItemAttributeModifiers.Builder $$4 = ItemAttributeModifiers.builder();
         $$4.add(

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.stand;
 
+import net.hydra.jojomod.util.BlockTypeUtil;
 import net.hydra.jojomod.Roundabout;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.*;
@@ -244,7 +245,7 @@ public class KingNothingEntity extends FollowingStandEntity {
                                     $$2.getCollisionShape(this.level(), $$1x).move($$1x.getX(),
                                             $$1x.getY(), $$1x.getZ()), Shapes.create($$1),
                                     BooleanOp.AND)
-                                    || ($$2.getBlock() instanceof GlassBlock);
+                                    || (BlockTypeUtil.isGlass($$2.getBlock()));
                         }
                 );
     }
@@ -263,7 +264,7 @@ public class KingNothingEntity extends FollowingStandEntity {
                                     $$2.getCollisionShape(this.level(), $$1x).move((double)$$1x.getX(), (double)$$1x.getY(), (double)$$1x.getZ()),
                                     Shapes.create($$1),
                                     BooleanOp.AND)
-                                    || ($$2.getBlock() instanceof GlassBlock);
+                                    || (BlockTypeUtil.isGlass($$2.getBlock()));
                         }
                 );
     }

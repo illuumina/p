@@ -1,5 +1,6 @@
 package net.hydra.jojomod.stand.powers.presets;
 
+import net.hydra.jojomod.util.BlockTypeUtil;
 import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.access.IBoatItemAccess;
@@ -1107,7 +1108,7 @@ public class BlockGrabPreset extends NewPunchingStand {
                                     this.getSelf().level().getBlockState(this.grabBlock.south()).is(state.getBlock()) ||
                                     this.getSelf().level().getBlockState(this.grabBlock.east()).is(state.getBlock()) ||
                                     this.getSelf().level().getBlockState(this.grabBlock.west()).is(state.getBlock()) && !state.is(Blocks.PUMPKIN)
-                                            && !(state.getBlock() instanceof StemGrownBlock) && !(state.getBlock() instanceof GlassBlock))) {
+                                            && !(BlockTypeUtil.isGourd(state.getBlock())) && !(BlockTypeUtil.isGlass(state.getBlock())))) {
 
                                 if (!this.getSelf().level().isClientSide) {
 

@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.BlockTypeUtil;
 import net.hydra.jojomod.client.ClientNetworking;
 import net.hydra.jojomod.client.models.projectile.PWMeteorModel;
 import net.hydra.jojomod.entity.FireProjectile;
@@ -435,7 +436,7 @@ public class PWMeteorEntity extends AbstractHurtingProjectile implements Unburna
             if (this.level().getGameRules().getBoolean(ModGamerules.ROUNDABOUT_STAND_GRIEFING)) {
                 BlockPos pos = hit.getBlockPos();
                 BlockState state = this.level().getBlockState(pos);
-                if (state.getBlock() instanceof net.minecraft.world.level.block.AbstractGlassBlock) {
+                if (BlockTypeUtil.isGlass(state.getBlock())) {
                     this.level().destroyBlock(pos, true);
                 }
             }

@@ -57,8 +57,8 @@ public class StereoBlockEntity extends BlockEntity implements Clearable, Contain
     @Override
     protected void saveAdditional(CompoundTag $$0, HolderLookup.Provider registries) {
         super.saveAdditional($$0, registries);
-        if (!this.getFirstItem().isEmpty()) {
-            $$0.put("RecordItem", this.getFirstItem().save(registries, new CompoundTag()));
+        if (!this.getTheItem().isEmpty()) {
+            $$0.put("RecordItem", this.getTheItem().save(registries, new CompoundTag()));
         }
 
         $$0.putBoolean("IsPlaying", this.isPlaying);
@@ -67,7 +67,7 @@ public class StereoBlockEntity extends BlockEntity implements Clearable, Contain
     }
 
     public boolean isRecordPlaying() {
-        return !this.getFirstItem().isEmpty() && this.isPlaying;
+        return !this.getTheItem().isEmpty() && this.isPlaying;
     }
 
     private void setHasRecordBlockState(@Nullable Entity $$0, boolean $$1) {
@@ -82,7 +82,7 @@ public class StereoBlockEntity extends BlockEntity implements Clearable, Contain
         this.recordStartedTick = this.tickCount;
         this.isPlaying = true;
         this.level.updateNeighborsAt(this.getBlockPos(), this.getBlockState().getBlock());
-        this.level.levelEvent(null, 1010, this.getBlockPos(), Item.getId(this.getFirstItem().getItem()));
+        this.level.levelEvent(null, 1010, this.getBlockPos(), Item.getId(this.getTheItem().getItem()));
         this.setChanged();
     }
 
@@ -96,7 +96,7 @@ public class StereoBlockEntity extends BlockEntity implements Clearable, Contain
 
     private void tick(Level $$0, BlockPos $$1, BlockState $$2) {
         this.ticksSinceLastEvent++;
-        if (this.isRecordPlaying() && this.getFirstItem().getItem() instanceof RecordItem $$3) {
+        if (this.isRecordPlaying() && this.getTheItem().getItem() instanceof RecordItem $$3) {
             if (this.shouldRecordStopPlaying($$3)) {
                 this.stopPlaying();
             } else if (this.shouldSendJukeboxPlayingEvent()) {
@@ -174,7 +174,7 @@ public class StereoBlockEntity extends BlockEntity implements Clearable, Contain
     public void popOutRecord() {
         if (this.level != null && !this.level.isClientSide) {
             BlockPos $$0 = this.getBlockPos();
-            ItemStack $$1 = this.getFirstItem();
+            ItemStack $$1 = this.getTheItem();
             if (!$$1.isEmpty()) {
                 this.removeFirstItem();
                 Vec3 $$2 = Vec3.atLowerCornerWithOffset($$0, 0.5, 0.4, 0.5).offsetRandom(this.level.random, 0.4F);

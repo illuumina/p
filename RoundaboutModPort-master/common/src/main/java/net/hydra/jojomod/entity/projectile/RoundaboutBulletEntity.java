@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.BlockTypeUtil;
 import net.hydra.jojomod.access.IAbstractArrowAccess;
 import net.hydra.jojomod.access.IEnderMan;
 import net.hydra.jojomod.access.IProjectileAccess;
@@ -458,7 +459,7 @@ public class RoundaboutBulletEntity extends AbstractArrow {
         this.setDeltaMovement(Vec3.ZERO);
         if (!level().isClientSide) {
             Block blkk = this.level().getBlockState($$0.getBlockPos()).getBlock();
-            if (blkk instanceof AbstractGlassBlock || blkk instanceof StainedGlassPaneBlock
+            if (BlockTypeUtil.isGlass(blkk) || blkk instanceof StainedGlassPaneBlock
                     || blkk.defaultBlockState().is(Blocks.GLASS_PANE)){
                 if (this.level().removeBlock($$0.getBlockPos(),false)){
                     blockBreakParticles(blkk,

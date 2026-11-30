@@ -31,7 +31,7 @@ public class AxolotlMinion extends BaseMinion  implements LerpingModel, net.hydr
         this.setPathfindingMalus(PathType.WATER, 0.0F);
         this.moveControl = new SmoothSwimmingMoveControl(this, 85, 10, 0.1F, 0.5F, false);
         this.lookControl = new SmoothSwimmingLookControl(this, 20);
-        this.setMaxUpStep(1.0F);
+        this.getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0F);
     }
 
     private final Map<String, Vector3f> modelRotationValues = Maps.newHashMap();

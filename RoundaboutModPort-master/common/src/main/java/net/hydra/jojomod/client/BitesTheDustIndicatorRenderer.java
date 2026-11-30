@@ -33,7 +33,7 @@ public final class BitesTheDustIndicatorRenderer {
     public static void renderHost(LivingEntity LE, PoseStack matrixStack, MultiBufferSource bufferSource, EntityRenderDispatcher renderDispatcher) {
         matrixStack.pushPose();
 
-        float height = (LE.getNameTagOffsetY() + 0.275F);
+        float height = ((LE.getBbHeight() + 0.5F) + 0.275F);
 
         // Orient the texture
         matrixStack.scale(1, 1, 1);
@@ -58,7 +58,7 @@ public final class BitesTheDustIndicatorRenderer {
     public static void renderTarget(LivingEntity LE, PoseStack matrixStack, MultiBufferSource bufferSource, EntityRenderDispatcher renderDispatcher) {
         matrixStack.pushPose();
 
-        float height = (LE.getNameTagOffsetY() + 0.275F);
+        float height = ((LE.getBbHeight() + 0.5F) + 0.275F);
 
         // Orient the texture
         matrixStack.scale(1, 1, 1);

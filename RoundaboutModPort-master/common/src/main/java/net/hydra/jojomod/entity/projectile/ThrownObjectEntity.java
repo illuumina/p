@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.BlockTypeUtil;
 import net.hydra.jojomod.util.EnchUtil;
 import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.util.ItemDamage;
@@ -555,7 +556,7 @@ public class ThrownObjectEntity extends ThrowableItemProjectile {
                     }
                 } else if (this.getItem().is(Items.BRICK) || this.getItem().is(Items.NETHER_BRICK)) {
                     Block blkk = this.level().getBlockState($$0.getBlockPos()).getBlock();
-                    if (this.places && (blkk instanceof AbstractGlassBlock || blkk instanceof StainedGlassPaneBlock
+                    if (this.places && (BlockTypeUtil.isGlass(blkk) || blkk instanceof StainedGlassPaneBlock
                             || blkk.defaultBlockState().is(Blocks.GLASS_PANE))){
                         if (this.level().removeBlock($$0.getBlockPos(),false)){
                             blockBreakParticles(blkk,
@@ -591,9 +592,9 @@ public class ThrownObjectEntity extends ThrowableItemProjectile {
                     }
                 } else if (this.getItem().getItem() instanceof RecordItem se) {
                     BlockEntity blke = this.level().getBlockEntity($$0.getBlockPos());
-                    if (blke instanceof JukeboxBlockEntity je && je.getFirstItem().isEmpty()) {
+                    if (blke instanceof JukeboxBlockEntity je && je.getTheItem().isEmpty()) {
                         je.setItem(0,this.getItem());
-                    } else if (blke instanceof StereoBlockEntity je && je.getFirstItem().isEmpty()) {
+                    } else if (blke instanceof StereoBlockEntity je && je.getTheItem().isEmpty()) {
                         je.setItem(0,this.getItem());
                     } else {
                         dropItem(pos);
@@ -681,7 +682,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
         float damage = 1;
         if (this.getItem().getItem() instanceof BlockItem){
             float DT =((BlockItem)this.getItem().getItem()).getBlock().defaultDestroyTime();
-            if ((((BlockItem) this.getItem().getItem()).getBlock()) instanceof AbstractGlassBlock ||
+            if (BlockTypeUtil.isGlass((((BlockItem) this.getItem().getItem()).getBlock())) ||
                     (((BlockItem) this.getItem().getItem()).getBlock()) instanceof StainedGlassPaneBlock ||
                     this.getItem().is(Items.GLASS_PANE)) {
                 damage = 12;
@@ -948,7 +949,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
 
                 if (this.getItem().getItem() instanceof BlockItem && MainUtil.isThrownBlockItem(this.getItem().getItem())) {
                     Block blk = ((BlockItem) this.getItem().getItem()).getBlock();
-                    if (blk instanceof CactusBlock || blk instanceof AbstractGlassBlock ||
+                    if (blk instanceof CactusBlock || BlockTypeUtil.isGlass(blk) ||
                             blk instanceof StainedGlassPaneBlock || blk instanceof BarbedWireBlock
                             || blk instanceof BarbedWireBundleBlock || this.getItem().is(Items.GLASS_PANE)) {
                         MainUtil.makeBleed($$1, 0, 300, this);
@@ -1034,7 +1035,7 @@ private void bridgePlace(BlockHitResult $$0,Player P) {
 
     private boolean handleDiscImpact(EntityHitResult hit) {
         ItemStack stack = getItem();
-        boolean musicDisc = stack.getItem() instanceof RecordItem && canImplantMusicDisc();
+        boolean musicDisc = stack.has(DataComponents.JUKEBOX_PLAYABLE) && canImplantMusicDisc();
         if (!(stack.getItem() instanceof AbstractBodyDiscItem)
                 && !(stack.getItem() instanceof CommandDiscItem)
                 && !musicDisc) {

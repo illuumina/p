@@ -132,7 +132,7 @@ public class StereoBlock extends JukeboxBlock {
 
     @Override
     public int getAnalogOutputSignal(BlockState $$0, Level $$1, BlockPos $$2) {
-        if ($$1.getBlockEntity($$2) instanceof StereoBlockEntity $$3 && $$3.getFirstItem().getItem() instanceof RecordItem $$4) {
+        if ($$1.getBlockEntity($$2) instanceof StereoBlockEntity $$3 && $$3.getTheItem().getItem() instanceof RecordItem $$4) {
             return $$4.getAnalogOutput();
         }
 

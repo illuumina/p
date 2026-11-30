@@ -33,7 +33,7 @@ public class BowlerHatItem extends TieredItem {
 
     public BowlerHatItem(Tier tier, float attackDamage, float attackSpeed, Item.Properties properties) {
         super(tier, properties);
-        properties.defaultDurability(238);
+        properties.durability(238);
         this.attackDamage = 0;
         ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
         this.defaultModifiers = builder.build();

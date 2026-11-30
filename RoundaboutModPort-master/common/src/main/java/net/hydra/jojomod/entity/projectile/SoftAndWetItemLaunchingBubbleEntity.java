@@ -1,5 +1,6 @@
 package net.hydra.jojomod.entity.projectile;
 
+import net.hydra.jojomod.util.BlockTypeUtil;
 import net.hydra.jojomod.access.IEnderMan;
 import net.hydra.jojomod.block.FogBlock;
 import net.hydra.jojomod.client.ClientNetworking;
@@ -178,7 +179,7 @@ public class SoftAndWetItemLaunchingBubbleEntity extends SoftAndWetBubbleEntity{
                 if (bs.getBlock() instanceof TntBlock tnt){
                         this.level().setBlock($$0.getBlockPos(), Blocks.AIR.defaultBlockState(), 3);
                         wasExploded(this.level(),$$0.getBlockPos());
-                } else if (bs.getBlock() instanceof AbstractGlassBlock || bs.getBlock() instanceof StainedGlassPaneBlock
+                } else if (BlockTypeUtil.isGlass(bs.getBlock()) || bs.getBlock() instanceof StainedGlassPaneBlock
                         || bs.getBlock().defaultBlockState().is(Blocks.GLASS_PANE) || bs.is(BlockTags.LEAVES)
                         || bs.is(BlockTags.ICE)){
                     this.level().setBlock($$0.getBlockPos(), Blocks.AIR.defaultBlockState(), 3);

@@ -34,7 +34,7 @@ public class SacrificialDaggerItem extends TieredItem {
 
     public SacrificialDaggerItem(Tier $$0, float $$1, float $$2, Properties $$3) {
         super($$0, $$3);
-        $$3.defaultDurability(40);
+        $$3.durability(40);
         this.attackDamage = $$1 + $$0.getAttackDamageBonus();
         ItemAttributeModifiers.Builder $$4 = ItemAttributeModifiers.builder();
         $$4.add(

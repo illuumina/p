@@ -1,5 +1,6 @@
 package net.hydra.jojomod.event.powers.whitesnake;
 
+import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.access.WhitesnakeInventoryAccess;
 import net.hydra.jojomod.entity.stand.StandEntity;
@@ -21,7 +22,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.RecordItem;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
@@ -69,7 +69,7 @@ public final class WhitesnakeControlInventory {
         if (stack.getItem() instanceof StandDiscItem
                 || stack.getItem() instanceof AbstractBodyDiscItem
                 || stack.getItem() instanceof CommandDiscItem
-                || stack.getItem() instanceof RecordItem) return true;
+                || stack.has(DataComponents.JUKEBOX_PLAYABLE)) return true;
         String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         return path.endsWith("disc") || path.contains("disc_");
     }

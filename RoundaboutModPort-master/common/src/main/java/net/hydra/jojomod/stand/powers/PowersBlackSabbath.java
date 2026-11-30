@@ -1115,7 +1115,7 @@ if(this.getStandEntity(self) != null && this.getStandEntity(self) instanceof Bla
             Vec3 candidate = new Vec3(x, y, z);
             BlockPos bpos = BlockPos.containing(x, y, z);
             var blockState = this.self.level().getBlockState(bpos);
-            AABB yesbox = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), Mth.floor(lent.getY()), lent.getZ());
+            AABB yesbox = ModEntities.BLACK_SABBATH.getDimensions().makeBoundingBox(lent.getX(), Mth.floor(lent.getY()), lent.getZ());
             AABB testBox = yesbox.move(
                     candidate.x - lent.getX(),
                     candidate.y - lent.getY(),
@@ -1136,7 +1136,7 @@ if(this.getStandEntity(self) != null && this.getStandEntity(self) instanceof Bla
                         Vec3 candidate3 = new Vec3(x3, y3, z3);
                         BlockPos bpos3 = BlockPos.containing(x3, y3, z3);
                         var blockState3 = this.self.level().getBlockState(bpos3);
-                        AABB yesbox3 = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), Mth.floor(lent.getY()), lent.getZ());
+                        AABB yesbox3 = ModEntities.BLACK_SABBATH.getDimensions().makeBoundingBox(lent.getX(), Mth.floor(lent.getY()), lent.getZ());
                         AABB testBox3 = yesbox3.move(
                                 candidate3.x - lent.getX(),
                                 candidate3.y - lent.getY(),
@@ -1155,7 +1155,7 @@ if(this.getStandEntity(self) != null && this.getStandEntity(self) instanceof Bla
                                     Vec3 candidate2 = new Vec3(x2, y2, z2);
                                     BlockPos bpos2 = BlockPos.containing(x, y2, z);
                                     var blockState2 = this.self.level().getBlockState(bpos2);
-                                    AABB yesbox2 = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), lent.getY(), lent.getZ());
+                                    AABB yesbox2 = ModEntities.BLACK_SABBATH.getDimensions().makeBoundingBox(lent.getX(), lent.getY(), lent.getZ());
                                     AABB testBox2 = yesbox2.move(
                                             candidate2.x - lent.getX(),
                                             candidate2.y - lent.getY(),

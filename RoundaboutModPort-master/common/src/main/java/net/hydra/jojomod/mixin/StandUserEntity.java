@@ -4209,7 +4209,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
             }
         }
 
-        if ($$0.getEntity() instanceof Player pe && !$$0.isIndirect()
+        if ($$0.getEntity() instanceof Player pe && $$0.isDirect()
                 && !$$0.is(DamageTypes.THORNS) && !$$0.is(ModDamageTypes.CORPSE) &&
                 !$$0.is(ModDamageTypes.CORPSE_EXPLOSION) &&
                 !$$0.is(ModDamageTypes.CORPSE_ARROW)) {

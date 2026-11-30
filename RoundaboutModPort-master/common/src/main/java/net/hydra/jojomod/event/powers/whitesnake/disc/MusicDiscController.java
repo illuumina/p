@@ -1,5 +1,6 @@
 package net.hydra.jojomod.event.powers.whitesnake.disc;
 
+import net.minecraft.core.component.DataComponents;
 import net.hydra.jojomod.access.DiscBearer;
 import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.stand.powers.PowersWhitesnake;
@@ -27,7 +28,7 @@ public final class MusicDiscController {
     }
 
     public static boolean implant(ItemStack stack, LivingEntity target, LivingEntity thrower) {
-        if (!(stack.getItem() instanceof RecordItem)
+        if (!(stack.has(DataComponents.JUKEBOX_PLAYABLE))
                 || WhitesnakeDiscUtil.isDiscBlacklisted(target)) return false;
         if (target.level().isClientSide()) return true;
         DiscBearer bearer = (DiscBearer) target;
@@ -44,7 +45,7 @@ public final class MusicDiscController {
     public static void tick(LivingEntity bearerEntity) {
         if (bearerEntity.level().isClientSide()) return;
         ItemStack stack = ((DiscBearer) bearerEntity).roundabout$getMusicDisc();
-        if (stack.isEmpty() || !(stack.getItem() instanceof RecordItem)) {
+        if (stack.isEmpty() || !(stack.has(DataComponents.JUKEBOX_PLAYABLE))) {
             if (PLAYING.containsKey(bearerEntity)) stop(bearerEntity);
             return;
         }
