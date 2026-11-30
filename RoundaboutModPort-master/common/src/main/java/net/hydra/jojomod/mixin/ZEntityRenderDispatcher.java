@@ -178,7 +178,6 @@ public abstract class ZEntityRenderDispatcher {
         byte bt = ((StandUser) $$2).roundabout$getOnStandFire();
         if (bt > 0) {
             ClientUtil.pushPoseAndCooperate($$0,14);
-            BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
             RenderSystem.depthMask(true);
             //this only applies on stand fire
             RenderSystem.enableBlend();
@@ -206,7 +205,6 @@ public abstract class ZEntityRenderDispatcher {
             int $$11 = 0;
             VertexConsumer vertexConsumer;
 
-            RenderSystem.setShader(GameRenderer::getPositionColorTexShader);
             if (bt == StandFireType.BLUE.id){
                 vertexConsumer = $$1.getBuffer(RenderType.entityTranslucent(Roundabout.location("textures/block/stand_fire_blue_0.png")));
             } else if (bt == StandFireType.PURPLE.id){
@@ -223,7 +221,6 @@ public abstract class ZEntityRenderDispatcher {
 
             for (PoseStack.Pose matrices = $$0.last(); $$8 > 0.0F; $$11++) {
 
-                RenderSystem.setShader(GameRenderer::getPositionColorTexShader);
                 if (bt == StandFireType.BLUE.id){
                     RenderSystem.setShaderTexture(0, Roundabout.location("textures/block/stand_fire_blue_0.png"));
                 } else if (bt == StandFireType.PURPLE.id){
@@ -238,13 +235,11 @@ public abstract class ZEntityRenderDispatcher {
                     RenderSystem.setShaderTexture(0, Roundabout.location("textures/block/stand_fire_0.png"));
                 }
 
-                bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX);
                 fireVertex(vertexConsumer, matrices, $$6 - 0.0F, 0.0F - $$9, $$10, u0, v1);
                 fireVertex(vertexConsumer, matrices,-$$6 - 0.0F, 0.0F - $$9, $$10, u1, v1);
                 fireVertex(vertexConsumer, matrices, -$$6 - 0.0F, 1.4F - $$9, $$10, u1, v0);
                 fireVertex(vertexConsumer, matrices, $$6 - 0.0F, 1.4F - $$9, $$10, u0, v0);
 
-                BufferUploader.drawWithShader(bufferbuilder.end());
 
                 $$8 -= 0.45F;
                 $$9 -= 0.45F;

@@ -775,18 +775,23 @@ public abstract class ZPlayerRender<T extends LivingEntity, M extends EntityMode
         ClientUtil.pushPoseAndCooperate($$2,16);
         if ($$5 < 100.0) {
             Scoreboard $$6 = $$0.getScoreboard();
-            Objective $$7 = $$6.getDisplayObjective(2);
+            Objective $$7 = $$6.getDisplayObjective(net.minecraft.world.scores.DisplaySlot.BELOW_NAME);
             if ($$7 != null) {
-                Score $$8 = $$6.getOrCreatePlayerScore($$0.getScoreboardName(), $$7);
+                net.minecraft.world.scores.ReadOnlyScoreInfo $$8 = $$6.getPlayerScoreInfo($$0, $$7);
+                Component $$9 = net.minecraft.world.scores.ReadOnlyScoreInfo.safeFormatValue($$8, $$7.numberFormatOrDefault(net.minecraft.network.chat.numbers.StyledFormat.NO_STYLE));
                 super.renderNameTag(
-                        $$0, Component.literal(Integer.toString($$8.getScore())).append(CommonComponents.SPACE).append($$7.getDisplayName()), $$2, $$3, $$4
+                        $$0, Component.empty().append($$9).append(CommonComponents.SPACE).append($$7.getDisplayName()), $$2, $$3, $$4, roundabout$nameTagPartialTick()
                 );
                 $$2.translate(0.0F, 9.0F * 1.15F * 0.025F, 0.0F);
             }
         }
 
-        super.renderNameTag($$0, $$1, $$2, $$3, $$4);
+        super.renderNameTag($$0, $$1, $$2, $$3, $$4, roundabout$nameTagPartialTick());
         ClientUtil.popPoseAndCooperate($$2,16);
+    }
+    @Unique
+    private static float roundabout$nameTagPartialTick() {
+        return Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
     }
     @Inject(method = "renderNameTag(Lnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/network/chat/Component;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V", at = @At(value = "HEAD"),cancellable = true)
     private void roundabout$renderNameTag(AbstractClientPlayer $$0, Component $$1, PoseStack $$2, MultiBufferSource $$3, int $$4, CallbackInfo ci) {
@@ -1108,13 +1113,13 @@ public abstract class ZPlayerRender<T extends LivingEntity, M extends EntityMode
                 ClientNetworking.getAppropriateConfig() != null && ClientNetworking.getAppropriateConfig().nameTagSettings != null &&
                 ClientNetworking.getAppropriateConfig().nameTagSettings.bypassAllNametagHidesInCreativeMode) {
             if (this.shouldShowName($$0)) {
-                this.renderNameTag($$0, $$0.getDisplayName(), $$3, $$4, $$5);
+                this.renderNameTag($$0, $$0.getDisplayName(), $$3, $$4, $$5, roundabout$nameTagPartialTick());
             }
         } else {
             if (ClientNetworking.getAppropriateConfig() != null && ClientNetworking.getAppropriateConfig().nameTagSettings != null) {
                 if (ClientNetworking.getAppropriateConfig().nameTagSettings.renderNameTagsWhenJusticeMorphed) {
                     if (this.shouldShowName($$0)) {
-                        this.renderNameTag($$0, $$0.getDisplayName(), $$3, $$4, $$5);
+                        this.renderNameTag($$0, $$0.getDisplayName(), $$3, $$4, $$5, roundabout$nameTagPartialTick());
                     }
                 }
             }
@@ -1284,7 +1289,7 @@ public abstract class ZPlayerRender<T extends LivingEntity, M extends EntityMode
                                 ClientNetworking.getAppropriateConfig() != null && ClientNetworking.getAppropriateConfig().nameTagSettings != null &&
                                 ClientNetworking.getAppropriateConfig().nameTagSettings.bypassAllNametagHidesInCreativeMode) {
                             if (this.shouldShowName($$0)) {
-                                this.renderNameTag($$0, $$0.getDisplayName(), $$3, $$4, $$5);
+                                this.renderNameTag($$0, $$0.getDisplayName(), $$3, $$4, $$5, roundabout$nameTagPartialTick());
                             }
                         } else {
                             if (ClientNetworking.getAppropriateConfig() != null && ClientNetworking.getAppropriateConfig().nameTagSettings != null) {
