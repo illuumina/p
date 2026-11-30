@@ -1,0 +1,2290 @@
+Downloading https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.10.2!
+
+Here are the highlights of this release:
+ - Support for Java 23
+ - Faster configuration cache
+ - Better configuration cache reports
+
+For more details see https://docs.gradle.org/8.10.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors
+> Task :buildSrc:generateExternalPluginSpecBuilders
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins
+> Task :buildSrc:compilePluginsBlocks
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors
+> Task :buildSrc:generateScriptPluginAdapters
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources
+> Task :buildSrc:compileKotlin
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:classes
+> Task :buildSrc:jar
+
+> Configure project :common
+SpongePowered Vanilla 'GRADLE' Toolset Version '0.2.1-SNAPSHOT'
+Targeting Minecraft '1.21.1' on a 'JOINED' platform
+
+> Configure project :fabric
+Fabric Loom: 1.7.4
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Using of the official minecraft mappings is at your own risk!
+Please make sure to read and understand the following license:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# (c) 2020 Microsoft Corporation. These mappings are provided "as-is" and you bear the risk of using them. You may copy and use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft makes no warranties, express or implied, with respect to the mappings provided here.  Use and modification of this document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License Agreement available at https://account.mojang.com/documents/minecraft_eula.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+:remapping 50 mods from modImplementation (java-api)
+Preparing Minecraft: Java Edition CLIENT version 1.21.1
+Preparing Minecraft: Java Edition SERVER version 1.21.1
+Successfully prepared Minecraft: Java Edition SERVER version 1.21.1
+Successfully prepared Minecraft: Java Edition CLIENT version 1.21.1
+Preparing Minecraft: Java Edition JOINED version 1.21.1
+Successfully prepared Minecraft: Java Edition JOINED version 1.21.1
+
+> Task :common:compileJava
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedItemEntity.java:29: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/WhitesnakeControlInventory.java:24: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/disc/MusicDiscController.java:14: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/WhitesnakeDisguiseService.java:4: error: cannot find symbol
+import com.mojang.authlib.Agent;
+                         ^
+  symbol:   class Agent
+  location: package com.mojang.authlib
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/DiverDownDisguiseService.java:3: error: cannot find symbol
+import com.mojang.authlib.Agent;
+                         ^
+  symbol:   class Agent
+  location: package com.mojang.authlib
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:11: error: interface expected here
+public enum SnakeSkinBootsItem implements ArmorMaterial {
+                                          ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/EmperorBulletEntity.java:3: error: cannot find symbol
+import com.mojang.authlib.yggdrasil.response.User;
+                                            ^
+  symbol:   class User
+  location: package com.mojang.authlib.yggdrasil.response
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BadCompanyBulletEntity.java:30: error: cannot find symbol
+import net.minecraft.world.level.block.AbstractGlassBlock;
+                                      ^
+  symbol:   class AbstractGlassBlock
+  location: package net.minecraft.world.level.block
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersWhitesnake.java:81: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModFeatures.java:7: error: cannot find symbol
+import net.minecraft.data.worldgen.BootstapContext;
+                                  ^
+  symbol:   class BootstapContext
+  location: package net.minecraft.data.worldgen
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:19: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ChessPieceBlock.java:11: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlock.java:9: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:112: error: cannot find symbol
+    private boolean shouldRecordStopPlaying(RecordItem $$0) {
+                                            ^
+  symbol:   class RecordItem
+  location: class StereoBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoTreeGrower.java:8: error: cannot find symbol
+import net.minecraft.world.level.block.grower.AbstractTreeGrower;
+                                             ^
+  symbol:   class AbstractTreeGrower
+  location: package net.minecraft.world.level.block.grower
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoTreeGrower.java:13: error: cannot find symbol
+public class GinkgoTreeGrower extends AbstractTreeGrower {
+                                      ^
+  symbol: class AbstractTreeGrower
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoPressurePlateBlock.java:10: error: cannot find symbol
+            Sensitivity sensitivity,
+            ^
+  symbol:   class Sensitivity
+  location: class GinkgoPressurePlateBlock
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityCamelMixin.java:19: error: cannot find symbol
+public abstract class GravityCamelMixin  extends AbstractHorse implements PlayerRideableJumping, RiderShieldingMount, Saddleable {
+                                                                                                 ^
+  symbol: class RiderShieldingMount
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/magicians_red/MagiciansRedAbstractFurnaceBlockEntityMixin.java:10: error: cannot find symbol
+import net.minecraft.world.inventory.RecipeHolder;
+                                    ^
+  symbol:   class RecipeHolder
+  location: package net.minecraft.world.inventory
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/magicians_red/MagiciansRedAbstractFurnaceBlockEntityMixin.java:27: error: cannot find symbol
+        WorldlyContainer, RecipeHolder, StackedContentsCompatible, IAbstractFurnaceBlockEntity {
+                          ^
+  symbol: class RecipeHolder
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/items/StereoRecordItem.java:11: error: cannot find symbol
+import net.minecraft.world.item.RecordItem;
+                               ^
+  symbol:   class RecordItem
+  location: package net.minecraft.world.item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/networking/ZServerGamePacketListenerImpl.java:16: error: cannot find symbol
+import net.minecraft.network.protocol.game.ServerboundCustomPayloadPacket;
+                                          ^
+  symbol:   class ServerboundCustomPayloadPacket
+  location: package net.minecraft.network.protocol.game
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/networking/ZServerGamePacketListenerImpl.java:65: error: cannot find symbol
+    private void roundabout$handlePayload(ServerboundCustomPayloadPacket packet, CallbackInfo ci)
+                                          ^
+  symbol:   class ServerboundCustomPayloadPacket
+  location: class ZServerGamePacketListenerImpl
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/networking/ZClientGamePacketListener.java:10: error: cannot find symbol
+import net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket;
+                                          ^
+  symbol:   class ClientboundCustomPayloadPacket
+  location: package net.minecraft.network.protocol.game
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/networking/ZClientGamePacketListener.java:26: error: cannot find symbol
+    private void stopErrorLogging(ClientboundCustomPayloadPacket packet, CallbackInfo ci)
+                                  ^
+  symbol:   class ClientboundCustomPayloadPacket
+  location: class ZClientGamePacketListener
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/InputEvents.java:1240: error: cannot find symbol
+    @Shadow @Final private Timer timer;
+                           ^
+  symbol:   class Timer
+  location: class InputEvents
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/access/AccessAbstractFurnaceMenu.java:14: error: wrong number of type arguments; required 2
+public abstract class AccessAbstractFurnaceMenu extends RecipeBookMenu<Container> implements IAbstractFurnaceMenu {
+                                                                      ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:15: error: cannot find symbol
+import net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket;
+                                          ^
+  symbol:   class ClientboundCustomPayloadPacket
+  location: package net.minecraft.network.protocol.game
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:16: error: cannot find symbol
+import net.minecraft.network.protocol.game.ServerboundCustomPayloadPacket;
+                                          ^
+  symbol:   class ServerboundCustomPayloadPacket
+  location: package net.minecraft.network.protocol.game
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/items/StereoRecordItem.java:22: error: cannot find symbol
+@Mixin(RecordItem.class)
+       ^
+  symbol: class RecordItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/PotionUtil.java:24: error: cannot find symbol
+        return getContents(stack).potion().orElse(Potions.EMPTY);
+                                                         ^
+  symbol:   variable EMPTY
+  location: class Potions
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/MainUtil.java:1032: error: cannot find symbol
+                CompoundTag compoundtag = BlockItem.getBlockEntityData(itemstack);
+                                                   ^
+  symbol:   method getBlockEntityData(ItemStack)
+  location: class BlockItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/MainUtil.java:1117: error: cannot find symbol
+                    ent.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
+                       ^
+  symbol:   method setItemSlot(EquipmentSlot,ItemStack)
+  location: variable ent of type Entity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/MainUtil.java:4925: error: isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) has protected access in BlockBehaviour
+                && state.getBlock().isCollisionShapeFullBlock(state, user.level(), blockPos)
+                                   ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/SoftAndWetPlunderBubbleEntity.java:633: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/visages/CloneEntity.java:65: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKillerQueen.java:1243: error: cannot find symbol
+            if (stack.getItem().canBeDepleted() || (stack.getItem() instanceof BlockItem BI && BI.getBlock() instanceof ShulkerBoxBlock)) {
+                               ^
+  symbol:   method canBeDepleted()
+  location: class Item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKillerQueen.java:2759: error: method setTame in class TamableAnimal cannot be applied to given types;
+                    stray.setTame(true);
+                         ^
+  required: boolean,boolean
+  found:    boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKillerQueen.java:4697: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
+                return SoundEvents.GENERIC_EXPLODE;
+                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKillerQueen.java:4712: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
+            return SoundEvents.GENERIC_EXPLODE;
+                              ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersDiverDown.java:4771: error: incompatible types: RecipeHolder<CraftingRecipe> cannot be converted to CraftingRecipe
+            for (CraftingRecipe recipe : recipeManager.getAllRecipesFor(RecipeType.CRAFTING)) {
+                                                                       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersDiverDown.java:4826: error: incompatible types: RecipeHolder<CraftingRecipe> cannot be converted to CraftingRecipe
+        for (CraftingRecipe recipe : recipeManager.getAllRecipesFor(RecipeType.CRAFTING)) {
+                                                                   ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/substand/SheerHeartAttackEntity.java:81: error: cannot find symbol
+		this.setMaxUpStep(1.4F);
+		    ^
+  symbol: method setMaxUpStep(float)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/substand/SheerHeartAttackEntity.java:953: error: method isPathfindable in class BlockStateBase cannot be applied to given types;
+				if (BS.isPathfindable(this.level(), this.blockTarget, PathComputationType.LAND)) {
+				      ^
+  required: PathComputationType
+  found:    Level,BlockPos,PathComputationType
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/substand/SheerHeartAttackEntity.java:1246: error: method does not override or implement a method from a supertype
+	@Override public boolean canBeLeashed(Player p_21418_) { return false;}
+	^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedItemEntity.java:234: error: cannot find symbol
+                    if (this.getItem().getItem() instanceof RecordItem && state.hasBlockEntity()) {
+                                                            ^
+  symbol:   class RecordItem
+  location: class BombPlantedItemEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedItemEntity.java:237: error: cannot find symbol
+                        if (BE instanceof JukeboxBlockEntity je && je.getFirstItem().isEmpty()) {
+                                                                     ^
+  symbol:   method getFirstItem()
+  location: variable je of type JukeboxBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedItemEntity.java:249: error: cannot find symbol
+                                if (BE instanceof StereoBlockEntity je && je.getFirstItem().isEmpty()) {
+                                                                            ^
+  symbol:   method getFirstItem()
+  location: variable je of type StereoBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedItemEntity.java:300: error: getBlockPosBelowThatAffectsMyMovement() in BombPlantedItemEntity cannot override getBlockPosBelowThatAffectsMyMovement() in Entity
+    protected BlockPos getBlockPosBelowThatAffectsMyMovement() {
+                       ^
+  attempting to assign weaker access privileges; was public
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedItemEntity.java:316: error: cannot find symbol
+        return this.getItem().getItem().isFireResistant() || super.fireImmune();
+                                       ^
+  symbol:   method isFireResistant()
+  location: class Item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedItemEntity.java:325: error: cannot find symbol
+        } else if (!this.getItem().getItem().canBeHurtBy($$0)) {
+                                            ^
+  symbol:   method canBeHurtBy(DamageSource)
+  location: class Item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/WanderingTrades.java:22: error: incompatible types: ItemStack cannot be converted to ItemCost
+                new ItemStack(Items.EMERALD, cf.wanderingTraderSettings.beetleArrowCost),
+                ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/WanderingTrades.java:26: error: incompatible types: ItemStack cannot be converted to ItemCost
+                    new ItemStack(Items.EMERALD,cf.wanderingTraderSettings.brokenArrowCost),
+                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/WanderingTrades.java:30: error: incompatible types: ItemStack cannot be converted to ItemCost
+                new ItemStack(Items.EMERALD, cf.wanderingTraderSettings.anubisTradeCost),
+                ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/WanderingTrades.java:34: error: incompatible types: ItemStack cannot be converted to ItemCost
+                new ItemStack(Items.EMERALD, cf.wanderingTraderSettings.maskTradeCost),
+                ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:42: error: cannot find symbol
+            if (level.getServer().getLootData().getLootTable(source).equals(table)) {
+                                 ^
+  symbol:   method getLootData()
+  location: class MinecraftServer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:58: error: constructor LootAdder in class LootAdder cannot be applied to given types;
+    public static LootAdder SHIPWRECK_LOCA = new LootAdder(LootPool.lootPool()
+                                             ^
+  required: LootPool,Field,ResourceLocation[]
+  found:    LootPool,<null>,ResourceKey<LootTable>
+  reason: varargs mismatch; ResourceKey<LootTable> cannot be converted to ResourceLocation
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:67: error: constructor LootAdder in class LootAdder cannot be applied to given types;
+    public static LootAdder SHIPWRECK_MASK = new LootAdder(LootPool.lootPool()
+                                             ^
+  required: LootPool,Field,ResourceLocation[]
+  found:    LootPool,<null>,ResourceKey<LootTable>,ResourceKey<LootTable>
+  reason: varargs mismatch; ResourceKey<LootTable> cannot be converted to ResourceLocation
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:77: error: constructor LootAdder in class LootAdder cannot be applied to given types;
+    public static LootAdder MANSION_TEMPLE_LOCA = new LootAdder(LootPool.lootPool()
+                                                  ^
+  required: LootPool,Field,ResourceLocation[]
+  found:    LootPool,<null>,ResourceKey<LootTable>,ResourceKey<LootTable>
+  reason: varargs mismatch; ResourceKey<LootTable> cannot be converted to ResourceLocation
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:87: error: constructor LootAdder in class LootAdder cannot be applied to given types;
+    public static LootAdder VILLAGE_COFFEE_GUM = new LootAdder(LootPool.lootPool()
+                                                 ^
+  required: LootPool,Field,ResourceLocation[]
+  found:    LootPool,<null>,ResourceKey<LootTable>,ResourceKey<LootTable>
+  reason: varargs mismatch; ResourceKey<LootTable> cannot be converted to ResourceLocation
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:97: error: constructor LootAdder in class LootAdder cannot be applied to given types;
+    public static LootAdder BLACKSMITH_LUCK_TEMPLATE = new LootAdder(LootPool.lootPool()
+                                                       ^
+  required: LootPool,Field,ResourceLocation[]
+  found:    LootPool,<null>,ResourceKey<LootTable>
+  reason: varargs mismatch; ResourceKey<LootTable> cannot be converted to ResourceLocation
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:106: error: constructor LootAdder in class LootAdder cannot be applied to given types;
+    public static LootAdder FORTRESS_BASTION_HARPOON = new LootAdder(LootPool.lootPool()
+                                                       ^
+  required: LootPool,Field,ResourceLocation[]
+  found:    LootPool,<null>,ResourceKey<LootTable>,ResourceKey<LootTable>
+  reason: varargs mismatch; ResourceKey<LootTable> cannot be converted to ResourceLocation
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/util/loot/LootAdder.java:116: error: constructor LootAdder in class LootAdder cannot be applied to given types;
+    public static LootAdder STRONGHOLD_TOTEM_OF_DOOM = new LootAdder(LootPool.lootPool()
+                                                       ^
+  required: LootPool,Field,ResourceLocation[]
+  found:    LootPool,<null>,ResourceKey<LootTable>,ResourceKey<LootTable>,ResourceKey<LootTable>
+  reason: varargs mismatch; ResourceKey<LootTable> cannot be converted to ResourceLocation
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/index/PowerTypes.java:386: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
+                                SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 1.0F, 1F);
+                                           ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenMob.java:106: error: getTeam() in FallenMob cannot override getTeam() in Entity
+    public Team getTeam() {
+                ^
+  return type Team is not compatible with PlayerTeam
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenMob.java:105: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenMob.java:174: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenMob.java:177: error: cannot find symbol
+            return super.getMyRidingOffset()+0.2F;
+                        ^
+  symbol: method getMyRidingOffset()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenMob.java:179: error: cannot find symbol
+        return super.getMyRidingOffset();
+                    ^
+  symbol: method getMyRidingOffset()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/SoftExplosion.java:72: error: no suitable constructor found for Explosion(Level,Entity,DamageSource,ExplosionDamageCalculator,double,double,double,float,boolean,BlockInteraction)
+        super($$0, $$1, $$2, $$3, $$4, $$5, $$6, $$7, $$8, $$9);
+        ^
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,List<BlockPos>,BlockInteraction,ParticleOptions,ParticleOptions,Holder<SoundEvent>) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,boolean,BlockInteraction,List<BlockPos>) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,boolean,BlockInteraction) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,DamageSource,ExplosionDamageCalculator,double,double,double,float,boolean,BlockInteraction,ParticleOptions,ParticleOptions,Holder<SoundEvent>) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/WhitesnakeControlInventory.java:72: error: cannot find symbol
+                || stack.getItem() instanceof RecordItem) return true;
+                                              ^
+  symbol:   class RecordItem
+  location: class WhitesnakeControlInventory
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/WhitesnakeEntity.java:552: error: cannot find symbol
+                if (source.getEntity() instanceof Mob attacker && !source.isIndirect()) {
+                                                                         ^
+  symbol:   method isIndirect()
+  location: variable source of type DamageSource
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/disc/MusicDiscController.java:30: error: cannot find symbol
+        if (!(stack.getItem() instanceof RecordItem)
+                                         ^
+  symbol:   class RecordItem
+  location: class MusicDiscController
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/disc/MusicDiscController.java:47: error: cannot find symbol
+        if (stack.isEmpty() || !(stack.getItem() instanceof RecordItem)) {
+                                                            ^
+  symbol:   class RecordItem
+  location: class MusicDiscController
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/disc/MusicDiscController.java:75: error: cannot find symbol
+        if (!(entity.level() instanceof ServerLevel server) || !(stack.getItem() instanceof RecordItem record)) return;
+                                                                                            ^
+  symbol:   class RecordItem
+  location: class MusicDiscController
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/WhitesnakeDisguiseService.java:61: error: cannot find symbol
+        server.getProfileRepository().findProfilesByNames(new String[]{name}, Agent.MINECRAFT,
+                                                                              ^
+  symbol:   variable Agent
+  location: class WhitesnakeDisguiseService
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/WhitesnakeDisguiseService.java:62: error: <anonymous net.hydra.jojomod.event.powers.whitesnake.WhitesnakeDisguiseService$1> is not abstract and does not override abstract method onProfileLookupFailed(String,Exception) in ProfileLookupCallback
+                new ProfileLookupCallback() {
+                                            ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/whitesnake/WhitesnakeDisguiseService.java:68: error: method does not override or implement a method from a supertype
+                    @Override
+                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/JJFProjectileEntity.java:119: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/JJFProjectileEntity.java:124: error: method ignoreExplosion in class Entity cannot be applied to given types;
+        return super.ignoreExplosion();
+                    ^
+  required: Explosion
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/JJFProjectileEntity.java:905: error: cannot find symbol
+        } else if (ammo.is(Items.SCUTE)) {
+                                ^
+  symbol:   variable SCUTE
+  location: class Items
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/JJFProjectileEntity.java:1636: error: cannot find symbol
+            state.use(
+                 ^
+  symbol:   method use(Level,Player,InteractionHand,BlockHitResult)
+  location: variable state of type BlockState
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/jumpingJackFlash/LauncherAmmoSync.java:41: error: cannot find symbol
+        buffer.writeItem(snapshot.icon());
+              ^
+  symbol:   method writeItem(ItemStack)
+  location: variable buffer of type FriendlyByteBuf
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/jumpingJackFlash/LauncherAmmoSync.java:46: error: cannot find symbol
+        ItemStack icon = buffer.readItem();
+                               ^
+  symbol:   method readItem()
+  location: variable buffer of type FriendlyByteBuf
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/DiverDownDisguiseService.java:53: error: cannot find symbol
+        server.getProfileRepository().findProfilesByNames(new String[]{name}, Agent.MINECRAFT,
+                                                                              ^
+  symbol:   variable Agent
+  location: class DiverDownDisguiseService
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/DiverDownDisguiseService.java:54: error: <anonymous net.hydra.jojomod.event.powers.DiverDownDisguiseService$1> is not abstract and does not override abstract method onProfileLookupFailed(String,Exception) in ProfileLookupCallback
+                new ProfileLookupCallback() {
+                                            ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/event/powers/DiverDownDisguiseService.java:60: error: method does not override or implement a method from a supertype
+                    @Override
+                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/visages/JojoNPC.java:468: error: method writeInventoryToTag in interface InventoryCarrier cannot be applied to given types;
+        this.writeInventoryToTag(p_35481_);
+            ^
+  required: CompoundTag,Provider
+  found:    CompoundTag
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/RoundaboutArrowItem.java:17: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SacrificialDaggerItem.java:37: error: cannot find symbol
+        $$3.defaultDurability(40);
+           ^
+  symbol:   method defaultDurability(int)
+  location: variable $$3 of type Properties
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SacrificialDaggerItem.java:132: error: cannot find symbol
+                && !$$2.is(Blocks.GRASS)
+                                 ^
+  symbol:   variable GRASS
+  location: class Blocks
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/ExecutionerAxeItem.java:7: error: constructor AxeItem in class AxeItem cannot be applied to given types;
+        super($$0, $$1, $$2, $$3);
+        ^
+  required: Tier,Properties
+  found:    Tier,float,float,Properties
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RoundaboutBulletEntity.java:46: error: RoundaboutBulletEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class RoundaboutBulletEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RoundaboutBulletEntity.java:57: error: no suitable constructor found for AbstractArrow(EntityType<RoundaboutBulletEntity>,LivingEntity,Level)
+        super(ModEntities.ROUNDABOUT_BULLET_ENTITY, livingEntity, level);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RoundaboutBulletEntity.java:61: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.ROUNDABOUT_BULLET_ENTITY, p_36862_, p_36863_, p_36864_, $$0);
+                                                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RoundaboutBulletEntity.java:346: error: cannot find symbol
+        this.setPierceLevel((byte)0);
+            ^
+  symbol: method setPierceLevel(byte)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RoundaboutBulletEntity.java:348: error: cannot find symbol
+        this.setShotFromCrossbow(false);
+            ^
+  symbol: method setShotFromCrossbow(boolean)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RoundaboutBulletEntity.java:461: error: cannot find symbol
+            if (blkk instanceof AbstractGlassBlock || blkk instanceof StainedGlassPaneBlock
+                                ^
+  symbol:   class AbstractGlassBlock
+  location: class RoundaboutBulletEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:13: error: incompatible types: Holder<SoundEvent> cannot be converted to SoundEvent
+            SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, () -> Ingredient.of(ModItems.SNAKE_SKIN));
+                       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:35: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:45: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:50: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:53: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:56: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:59: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:62: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/SnakeSkinBootsItem.java:65: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/GlaiveItem.java:43: error: constructor SwordItem in class SwordItem cannot be applied to given types;
+        super($$0, (int) $$1, $$2, $$3);
+        ^
+  required: Tier,Properties
+  found:    Tier,int,float,Properties
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/GlaiveItem.java:48: error: constructor SwordItem in class SwordItem cannot be applied to given types;
+        super($$0, $$1, $$2, $$3);
+        ^
+  required: Tier,Properties
+  found:    Tier,int,float,Properties
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/StrayCatItem.java:203: error: method setTame in class TamableAnimal cannot be applied to given types;
+                    stray.setTame(true);
+                         ^
+  required: boolean,boolean
+  found:    boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/mobs/StrayCatEntity.java:54: error: cannot find symbol
+        this.setMaxUpStep(0.0F);
+            ^
+  symbol: method setMaxUpStep(float)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/BowlerHatItem.java:36: error: cannot find symbol
+        properties.defaultDurability(238);
+                  ^
+  symbol:   method defaultDurability(int)
+  location: variable properties of type Properties
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/WarhammerItem.java:35: error: constructor DiggerItem in class DiggerItem cannot be applied to given types;
+        super($$1, $$2, $$0, BlockTags.MINEABLE_WITH_PICKAXE, $$3);
+        ^
+  required: Tier,TagKey<Block>,Properties
+  found:    float,float,Tier,TagKey<Block>,Properties
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/MemoryChessPieceItem.java:55: error: cannot find symbol
+        super($$0,$$1.defaultDurability(3));
+                     ^
+  symbol:   method defaultDurability(int)
+  location: variable $$1 of type Properties
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/MemoryChessPieceItem.java:257: error: method getExperienceReward in class LivingEntity cannot be applied to given types;
+                    tag.putInt("experience",livingEntity.getExperienceReward());
+                                                        ^
+  required: ServerLevel,Entity
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/LuckyLipstickItem.java:21: error: cannot find symbol
+        super($$0.defaultDurability(6));
+                 ^
+  symbol:   method defaultDurability(int)
+  location: variable $$0 of type Properties
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/IronBallCrossbowItem.java:24: error: cannot find symbol
+            setCharged($$0, true);
+            ^
+  symbol:   method setCharged(ItemStack,boolean)
+  location: class IronBallCrossbowItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/IronBallCrossbowItem.java:32: error: method getChargeDuration in class CrossbowItem cannot be applied to given types;
+        float $$2 = (float)$$0 / (float)getChargeDuration($$1);
+                                        ^
+  required: ItemStack,LivingEntity
+  found:    ItemStack
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/IronBallCrossbowItem.java:86: error: cannot find symbol
+        CompoundTag $$2 = $$0.getOrCreateTag();
+                             ^
+  symbol:   method getOrCreateTag()
+  location: variable $$0 of type ItemStack
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/IronBallCrossbowItem.java:95: error: incompatible types: CompoundTag cannot be converted to Provider
+        $$1.save($$5);
+                 ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/HallucinatoryAcidBlock.java:44: error: HallucinatoryAcidBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public final class HallucinatoryAcidBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/ExperienceBishopItem.java:30: error: cannot find symbol
+        super($$0, $$1.defaultDurability(3));
+                      ^
+  symbol:   method defaultDurability(int)
+  location: variable $$1 of type Properties
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/LuckSwordItem.java:17: error: constructor SwordItem in class SwordItem cannot be applied to given types;
+        super($$0, (int) $$1, $$2, $$3);
+        ^
+  required: Tier,Properties
+  found:    Tier,int,float,Properties
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/ScissorItem.java:38: error: cannot find symbol
+        $$3.defaultDurability(238);
+           ^
+  symbol:   method defaultDurability(int)
+  location: variable $$3 of type Properties
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/ScissorItem.java:82: error: cannot find symbol
+                && !$$2.is(Blocks.GRASS)
+                                 ^
+  symbol:   variable GRASS
+  location: class Blocks
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/item/StoneMaskBlockItem.java:32: error: incompatible types: Holder<SoundEvent> cannot be converted to SoundEvent
+        return SoundEvents.ARMOR_EQUIP_GENERIC;
+                          ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/FakeItemEntity.java:198: error: getBlockPosBelowThatAffectsMyMovement() in FakeItemEntity cannot override getBlockPosBelowThatAffectsMyMovement() in Entity
+    protected BlockPos getBlockPosBelowThatAffectsMyMovement() {
+                       ^
+  attempting to assign weaker access privileges; was public
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/FakeItemEntity.java:278: error: cannot find symbol
+        return this.getItem().getItem().isFireResistant() || super.fireImmune();
+                                       ^
+  symbol:   method isFireResistant()
+  location: class Item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/FakeItemEntity.java:287: error: cannot find symbol
+        } else if (!this.getItem().getItem().canBeHurtBy($$0)) {
+                                            ^
+  symbol:   method canBeHurtBy(DamageSource)
+  location: class Item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RoadRollerEntity.java:881: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/presets/BlockGrabPreset.java:1066: error: cannot find symbol
+        return ServerGamePacketListenerImpl.MAX_INTERACTION_DISTANCE;
+                                           ^
+  symbol:   variable MAX_INTERACTION_DISTANCE
+  location: class ServerGamePacketListenerImpl
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/presets/BlockGrabPreset.java:1110: error: cannot find symbol
+                                            && !(state.getBlock() instanceof StemGrownBlock) && !(state.getBlock() instanceof GlassBlock))) {
+                                                                             ^
+  symbol:   class StemGrownBlock
+  location: class BlockGrabPreset
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/presets/BlockGrabPreset.java:1110: error: cannot find symbol
+                                            && !(state.getBlock() instanceof StemGrownBlock) && !(state.getBlock() instanceof GlassBlock))) {
+                                                                                                                              ^
+  symbol:   class GlassBlock
+  location: class BlockGrabPreset
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/presets/BlockGrabPreset.java:1179: error: method createMinecart in class AbstractMinecart cannot be applied to given types;
+                        AbstractMinecart $$7 = AbstractMinecart.createMinecart(
+                                                               ^
+  required: ServerLevel,double,double,double,Type,ItemStack,Player
+  found:    Level,double,double,double,Type
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/presets/BlockGrabPreset.java:1180: error: incompatible types: Level cannot be converted to ServerLevel
+                                this.getSelf().level(), (double)this.getSelf().getX(),
+                                                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingCrimson.java:2240: error: cannot find symbol
+            if (FoodUtil.getFoodProperties(item) != null || item instanceof BowlFoodItem || item instanceof PotionItem
+                                                                            ^
+  symbol:   class BowlFoodItem
+  location: class PowersKingCrimson
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersSilverChariot.java:3553: error: cannot find symbol
+                    ((IAbstractArrowAccess)aa).roundabout$GetPickupItem().getItem().canBeDepleted()
+                                                                                   ^
+  symbol:   method canBeDepleted()
+  location: class Item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/SilverChariotMountEntity.java:263: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/SilverChariotEntity.java:935: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/SilverChariotEntity.java:937: error: cannot find symbol
+        return super.getMyRidingOffset();
+                    ^
+  symbol: method getMyRidingOffset()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/SilverChariotEntity.java:967: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/SilverChariotEntity.java:969: error: cannot find symbol
+        return super.getPassengersRidingOffset();
+                    ^
+  symbol: method getPassengersRidingOffset()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/SilverChariotEntity.java:1135: error: cannot find symbol
+                if (source.getEntity() instanceof Mob attacker && !source.isIndirect()) {
+                                                                         ^
+  symbol:   method isIndirect()
+  location: variable source of type DamageSource
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/SilverChariotSwordProjectile.java:36: error: SilverChariotSwordProjectile is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class SilverChariotSwordProjectile extends AbstractArrow implements UnburnableProjectile {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/KingCrimsonCloneEntity.java:318: error: jumpFromGround() in KingCrimsonCloneEntity cannot override jumpFromGround() in LivingEntity
+    protected void jumpFromGround() {
+                   ^
+  attempting to assign weaker access privileges; was public
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/EmperorBulletEntity.java:38: error: EmperorBulletEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class EmperorBulletEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/EmperorBulletEntity.java:53: error: no suitable constructor found for AbstractArrow(EntityType<RoundaboutBulletEntity>,LivingEntity,Level)
+        super(ModEntities.ROUNDABOUT_BULLET_ENTITY, livingEntity, level);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/EmperorBulletEntity.java:56: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.ROUNDABOUT_BULLET_ENTITY, p_36862_, p_36863_, p_36864_, $$0);
+                                                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/SoftAndWetItemLaunchingBubbleEntity.java:181: error: cannot find symbol
+                } else if (bs.getBlock() instanceof AbstractGlassBlock || bs.getBlock() instanceof StainedGlassPaneBlock
+                                                    ^
+  symbol:   class AbstractGlassBlock
+  location: class SoftAndWetItemLaunchingBubbleEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/SoftAndWetExplosiveBubbleEntity.java:150: error: cannot find symbol
+                } else if (bs.getBlock() instanceof AbstractGlassBlock || bs.getBlock() instanceof StainedGlassPaneBlock
+                                                    ^
+  symbol:   class AbstractGlassBlock
+  location: class SoftAndWetExplosiveBubbleEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/gui/HairColorChangeScreen.java:388: error: cannot find symbol
+        $$0.pose().mulPoseMatrix(new Matrix4f().scaling((float)$$3, (float)$$3, (float)(-$$3)));
+                  ^
+  symbol:   method mulPoseMatrix(Matrix4f)
+  location: class PoseStack
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/D4CCloneEntity.java:806: error: jumpFromGround() in D4CCloneEntity cannot override jumpFromGround() in LivingEntity
+    protected void jumpFromGround() {
+                   ^
+  attempting to assign weaker access privileges; was public
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/gui/ModificationVisageScreen.java:512: error: cannot find symbol
+        $$0.pose().mulPoseMatrix(new Matrix4f().scaling((float)$$3, (float)$$3, (float)(-$$3)));
+                  ^
+  symbol:   method mulPoseMatrix(Matrix4f)
+  location: class PoseStack
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/gui/NailColorChangeScreen.java:342: error: cannot find symbol
+        $$0.pose().mulPoseMatrix(new Matrix4f().scaling((float)$$3, (float)$$3, (float)(-$$3)));
+                  ^
+  symbol:   method mulPoseMatrix(Matrix4f)
+  location: class PoseStack
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/models/visages/parts/FirstPersonArmsModel.java:115: error: cannot find symbol
+        return DefaultPlayerSkin.getDefaultSkin();
+                                ^
+  symbol:   method getDefaultSkin()
+  location: class DefaultPlayerSkin
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/models/visages/parts/FirstPersonArmsSlimModel.java:114: error: cannot find symbol
+        return DefaultPlayerSkin.getDefaultSkin();
+                                ^
+  symbol:   method getDefaultSkin()
+  location: class DefaultPlayerSkin
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/mobs/FalconEntity.java:233: error: constructor FollowOwnerGoal in class FollowOwnerGoal cannot be applied to given types;
+        this.goalSelector.addGoal(2, new FollowOwnerGoal(this, 1.0D, 5.0F, 1.0F, true));
+                                     ^
+  required: TamableAnimal,double,float,float
+  found:    FalconEntity,double,float,float,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/ClientEffectUtil.java:246: error: cannot find symbol
+        BufferBuilder bufferBuilder = tesselator.getBuilder();
+                                                ^
+  symbol:   method getBuilder()
+  location: variable tesselator of type Tesselator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/ClientEffectUtil.java:247: error: cannot find symbol
+        bufferBuilder.begin(VertexFormat.Mode.DEBUG_LINES, DefaultVertexFormat.POSITION_COLOR);
+                     ^
+  symbol:   method begin(Mode,VertexFormat)
+  location: variable bufferBuilder of type BufferBuilder
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/ClientEffectUtil.java:297: error: cannot find symbol
+        tesselator.end();
+                  ^
+  symbol:   method end()
+  location: variable tesselator of type Tesselator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/mobs/AnubisGuardian.java:37: error: AnubisGuardian is not abstract and does not override abstract method applyRaidBuffs(ServerLevel,int,boolean) in Raider
+public class AnubisGuardian extends AbstractIllager implements RangedAttackMob {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/mobs/AnubisGuardian.java:116: error: cannot find symbol
+        this.setMaxUpStep(1.5F);
+            ^
+  symbol: method setMaxUpStep(float)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/mobs/AnubisGuardian.java:178: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/mobs/AnubisGuardian.java:184: error: method getMobArrow in class ProjectileUtil cannot be applied to given types;
+        AbstractArrow abstractArrow = ProjectileUtil.getMobArrow(this, itemStack, f);
+                                                    ^
+  required: LivingEntity,ItemStack,float,ItemStack
+  found:    AnubisGuardian,ItemStack,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/Zombiefish.java:54: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/mobs/TerrierEntity.java:45: error: method setTame in class TamableAnimal cannot be applied to given types;
+            wolfEntity.setTame(true);
+                      ^
+  required: boolean,boolean
+  found:    boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/zombie_minion/DogMinion.java:61: error: cannot find symbol
+                    this.gameEvent(GameEvent.ENTITY_SHAKE);
+                                            ^
+  symbol:   variable ENTITY_SHAKE
+  location: class GameEvent
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/zombie_minion/AxolotlMinion.java:34: error: cannot find symbol
+        this.setMaxUpStep(1.0F);
+            ^
+  symbol: method setMaxUpStep(float)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/zombie_minion/AxolotlMinion.java:78: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/paintings/RoundaboutPainting.java:46: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/paintings/RoundaboutPainting.java:51: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/pathfinding/TuskHoleEntity.java:77: error: cannot find symbol
+        this.setMaxUpStep(1);
+            ^
+  symbol: method setMaxUpStep(int)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/pathfinding/TuskHoleEntity.java:326: error: getVisualShape(BlockState,BlockGetter,BlockPos,CollisionContext) has protected access in BlockBehaviour
+                    double height = bs.getBlock().getVisualShape(bs,this.level(),this.blockPosition(), CollisionContext.of(this)).max(Direction.Axis.Y);
+                                                 ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersMagiciansRed.java:2735: error: cannot find symbol
+                    ((IAbstractArrowAccess)aa).roundabout$GetPickupItem().getItem().canBeDepleted()
+                                                                                   ^
+  symbol:   method canBeDepleted()
+  location: class Item
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/models/projectile/renderers/PHCapsuleRenderer.java:70: error: cannot find symbol
+            VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity))).color(1.0f, 1.0f, 1.0f, transparency);
+                                                                                                                      ^
+  symbol:   method color(float,float,float,float)
+  location: interface VertexConsumer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:49: error: KnifeEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class KnifeEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:59: error: no suitable constructor found for AbstractArrow(EntityType<KnifeEntity>,LivingEntity,Level)
+        super(ModEntities.THROWN_KNIFE, player, world);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:64: error: no suitable constructor found for AbstractArrow(EntityType<KnifeEntity>,LivingEntity,Level)
+        super(ModEntities.THROWN_KNIFE, player, world);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:71: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.THROWN_KNIFE, p_36862_, p_36863_, p_36864_, world);
+                                        ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:75: error: no suitable constructor found for AbstractArrow(EntityType<KnifeEntity>,LivingEntity,Level)
+        super(ModEntities.THROWN_KNIFE, entity, world);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:142: error: cannot find symbol
+        this.setPierceLevel((byte)0);
+            ^
+  symbol: method setPierceLevel(byte)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:144: error: cannot find symbol
+        this.setShotFromCrossbow(false);
+            ^
+  symbol: method setShotFromCrossbow(boolean)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/KnifeEntity.java:269: error: no suitable constructor found for AbstractArrow(EntityType<CAP#1>,LivingEntity,Level)
+        super(type, shooter, level);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends KnifeEntity from capture of ? extends KnifeEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BoneProjectileEntity.java:16: error: BoneProjectileEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class BoneProjectileEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BoneProjectileEntity.java:27: error: no suitable constructor found for AbstractArrow(EntityType<BoneProjectileEntity>,LivingEntity,Level)
+        super(ModEntities.BONE_PROJECTILE, shooter, level);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BoneProjectileEntity.java:31: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.BONE_PROJECTILE, x, y, z, level);
+                                           ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BladedBowlerHatEntity.java:45: error: BladedBowlerHatEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class BladedBowlerHatEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BladedBowlerHatEntity.java:65: error: no suitable constructor found for AbstractArrow(EntityType<BladedBowlerHatEntity>,LivingEntity,Level)
+            super(ModEntities.BLADED_BOWLER_HAT, livingEntity, level);
+            ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BladedBowlerHatEntity.java:72: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.BLADED_BOWLER_HAT, p_36862_, p_36863_, p_36864_, $$0);
+                                             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/HarpoonEntity.java:46: error: HarpoonEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class HarpoonEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/HarpoonEntity.java:60: error: no suitable constructor found for AbstractArrow(EntityType<HarpoonEntity>,LivingEntity,Level)
+            super(ModEntities.THROWN_HARPOON, $$1, $$0);
+            ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/HarpoonEntity.java:66: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.THROWN_HARPOON, p_36862_, p_36863_, p_36864_, $$0);
+                                          ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/HarpoonEntity.java:209: error: cannot find symbol
+        this.setPierceLevel((byte)0);
+            ^
+  symbol: method setPierceLevel(byte)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/HarpoonEntity.java:211: error: cannot find symbol
+        this.setShotFromCrossbow(false);
+            ^
+  symbol: method setShotFromCrossbow(boolean)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/TuskNailEntity.java:38: error: TuskNailEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class TuskNailEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/TuskNailEntity.java:66: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.TUSK_NAIL, $$1.getX(), $$1.getEyeY() - 0.1F, $$1.getZ(), $$2);
+                                             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RattDartEntity.java:47: error: RattDartEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class RattDartEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RattDartEntity.java:209: error: no suitable constructor found for AbstractArrow(EntityType<RattDartEntity>,LivingEntity,Level)
+        super(ModEntities.RATT_DART, player, world);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RattDartEntity.java:217: error: no suitable constructor found for AbstractArrow(EntityType<RattDartEntity>,LivingEntity,Level)
+        super(ModEntities.RATT_DART, player, world);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RattDartEntity.java:346: error: cannot find symbol
+        this.setPierceLevel((byte)0);
+            ^
+  symbol: method setPierceLevel(byte)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/RattDartEntity.java:348: error: cannot find symbol
+        this.setShotFromCrossbow(false);
+            ^
+  symbol: method setShotFromCrossbow(boolean)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/StandArrowEntity.java:47: error: StandArrowEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class StandArrowEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/StandArrowEntity.java:52: error: no suitable constructor found for AbstractArrow(EntityType<StandArrowEntity>,LivingEntity,Level)
+        super(ModEntities.STAND_ARROW, $$1, $$0);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/StandArrowEntity.java:59: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.STAND_ARROW, $$1, $$2, $$3, $$0);
+                                       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/StandArrowEntity.java:63: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.STAND_ARROW, p_36862_, p_36863_, p_36864_, $$0);
+                                       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/StandArrowEntity.java:186: error: cannot find symbol
+                    if (this.getKnockback() > 0) {
+                            ^
+  symbol: method getKnockback()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/StandArrowEntity.java:188: error: cannot find symbol
+                        Vec3 $$12 = this.getDeltaMovement().multiply(1.0, 0.0, 1.0).normalize().scale((double) this.getKnockback() * 0.6 * $$11);
+                                                                                                                   ^
+  symbol: method getKnockback()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/StandArrowEntity.java:237: error: no suitable constructor found for AbstractArrow(EntityType<StandArrowEntity>,LivingEntity,Level)
+        super(ModEntities.STAND_ARROW, $$1, $$0);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/PWMeteorEntity.java:438: error: cannot find symbol
+                if (state.getBlock() instanceof net.minecraft.world.level.block.AbstractGlassBlock) {
+                                                                               ^
+  symbol:   class AbstractGlassBlock
+  location: package net.minecraft.world.level.block
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:46: error: IronBallEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class IronBallEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:51: error: no suitable constructor found for AbstractArrow(EntityType<IronBallEntity>,LivingEntity,Level)
+        super(ModEntities.IRON_BALL, $$1, $$0);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:60: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.IRON_BALL, $$1, $$2, $$3, $$0);
+                                     ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:65: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.IRON_BALL, p_36862_, p_36863_, p_36864_, $$0);
+                                     ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:146: error: cannot find symbol
+        setPierceLevel((byte) 0);
+        ^
+  symbol:   method setPierceLevel(byte)
+  location: class IronBallEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:210: error: cannot find symbol
+            setPierceLevel(pl);
+            ^
+  symbol:   method setPierceLevel(byte)
+  location: class IronBallEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:240: error: cannot find symbol
+            setPierceLevel(pl);
+            ^
+  symbol:   method setPierceLevel(byte)
+  location: class IronBallEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/IronBallEntity.java:328: error: no suitable constructor found for AbstractArrow(EntityType<IronBallEntity>,LivingEntity,Level)
+        super(ModEntities.IRON_BALL, $$1, $$0);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/models/projectile/renderers/StrayCatAirBubbleRenderer.java:71: error: cannot find symbol
+            VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(getTextureLocation(entity))).color(1.0f, 1.0f, 1.0f, transparency);
+                                                                                                                      ^
+  symbol:   method color(float,float,float,float)
+  location: interface VertexConsumer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BadCompanyBulletEntity.java:43: error: BadCompanyBulletEntity is not abstract and does not override abstract method getDefaultPickupItem() in AbstractArrow
+public class BadCompanyBulletEntity extends AbstractArrow {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BadCompanyBulletEntity.java:54: error: no suitable constructor found for AbstractArrow(EntityType<BadCompanyBulletEntity>,LivingEntity,Level)
+        super(ModEntities.BAD_COMPANY_BULLET_ENTITY, livingEntity, level);
+        ^
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,Level) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,double,double,double,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor AbstractArrow.AbstractArrow(EntityType<? extends AbstractArrow>,LivingEntity,Level,ItemStack,ItemStack) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BadCompanyBulletEntity.java:58: error: incompatible types: double cannot be converted to LivingEntity
+        super(ModEntities.BAD_COMPANY_BULLET_ENTITY, p_36862_, p_36863_, p_36864_, $$0);
+                                                     ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BadCompanyBulletEntity.java:178: error: cannot find symbol
+        this.setPierceLevel((byte)0);
+            ^
+  symbol: method setPierceLevel(byte)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BadCompanyBulletEntity.java:180: error: cannot find symbol
+        this.setShotFromCrossbow(false);
+            ^
+  symbol: method setShotFromCrossbow(boolean)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/BadCompanyBulletEntity.java:238: error: cannot find symbol
+            if (blkk instanceof AbstractGlassBlock || blkk instanceof StainedGlassPaneBlock
+                                ^
+  symbol:   class AbstractGlassBlock
+  location: class BadCompanyBulletEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/badCompanyTroops/BCSoldier.java:198: error: incompatible types: Attribute cannot be converted to Holder<Attribute>
+                return this.getAttributes().getValue($$0) * 6;
+                                                     ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/badCompanyTroops/BCSoldier.java:200: error: incompatible types: Attribute cannot be converted to Holder<Attribute>
+                return this.getAttributes().getValue($$0) * 0.8f;
+                                                     ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/badCompanyTroops/BCSoldier.java:203: error: incompatible types: Attribute cannot be converted to Holder<Attribute>
+        return this.getAttributes().getValue($$0);
+                                             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/JusticeEntity.java:250: error: isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) has protected access in BlockBehaviour
+        return (bs.isSolid() && (blk.isCollisionShapeFullBlock(bs,this.level(),bp) ||
+                                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/ManhattanTransferEntity.java:270: error: cannot find symbol
+                                        setKnockbackArrow(AA.getKnockback());
+                                                            ^
+  symbol:   method getKnockback()
+  location: variable AA of type AbstractArrow
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/ManhattanTransferEntity.java:435: error: method createArrow in class ArrowItem cannot be applied to given types;
+                AbstractArrow $$11 = $$10.createArrow(thrower.getUser().level(), item, thrower.getUser());
+                                         ^
+  required: Level,ItemStack,LivingEntity,ItemStack
+  found:    Level,ItemStack,LivingEntity
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/ManhattanTransferEntity.java:438: error: cannot find symbol
+                $$11.setKnockback(thrower.knockbackArrow);
+                    ^
+  symbol:   method setKnockback(int)
+  location: variable $$11 of type AbstractArrow
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/ManhattanTransferEntity.java:439: error: setPierceLevel(byte) has private access in AbstractArrow
+                $$11.setPierceLevel((byte)thrower.piercingArrow);
+                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:1389: error: cannot find symbol
+                    AABB yesbox = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), lent.getY(), lent.getZ());
+                                                           ^
+  symbol:   method getAABB(double,double,double)
+  location: variable BLACK_SABBATH of type EntityType<BlackSabbathEntity>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:1403: error: cannot find symbol
+                            AABB yesbox2 = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), lent.getY(), lent.getZ());
+                                                                    ^
+  symbol:   method getAABB(double,double,double)
+  location: variable BLACK_SABBATH of type EntityType<BlackSabbathEntity>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:1842: error: cannot find symbol
+        return ((AbstractClientPlayer) p).getModelName().equals("default");
+                                         ^
+  symbol:   method getModelName()
+  location: class AbstractClientPlayer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:1945: error: method createArrow in class ArrowItem cannot be applied to given types;
+                    AbstractArrow $$11 = $$10.createArrow(bs.getUser().level(), item, bs.getUser());
+                                             ^
+  required: Level,ItemStack,LivingEntity,ItemStack
+  found:    Level,ItemStack,LivingEntity
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:1981: error: no suitable method found for playSound(<null>,ThrownTrident,Holder<SoundEvent>,SoundSource,float,float)
+                            bs.level().playSound(null, $$7, SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, 1.0F);
+                                      ^
+    method Level.playSound(Entity,BlockPos,SoundEvent,SoundSource,float,float) is not applicable
+      (argument mismatch; ThrownTrident cannot be converted to BlockPos)
+    method Level.playSound(Player,BlockPos,SoundEvent,SoundSource,float,float) is not applicable
+      (argument mismatch; ThrownTrident cannot be converted to BlockPos)
+    method Level.playSound(Player,double,double,double,SoundEvent,SoundSource) is not applicable
+      (argument mismatch; ThrownTrident cannot be converted to double)
+    method Level.playSound(Player,Entity,SoundEvent,SoundSource,float,float) is not applicable
+      (argument mismatch; Holder<SoundEvent> cannot be converted to SoundEvent)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:2259: error: non-static method getEquipmentSlotForItem(ItemStack) cannot be referenced from a static context
+                        EquipmentSlot equipmentslot = Mob.getEquipmentSlotForItem(i);
+                                                         ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:2276: error: cannot find symbol
+                                        itemDamage = SI.getDamage();
+                                                       ^
+  symbol:   method getDamage()
+  location: variable SI of type SwordItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:2280: error: cannot find symbol
+                                        itemDamage = SI.getAttackDamage();
+                                                       ^
+  symbol:   method getAttackDamage()
+  location: variable SI of type DiggerItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:2284: error: cannot find symbol
+                                        itemDamage = SI.getDamage();
+                                                       ^
+  symbol:   method getDamage()
+  location: variable SI of type GlaiveItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/BlackSabbathEntity.java:2327: error: non-static method getEquipmentSlotForItem(ItemStack) cannot be referenced from a static context
+                                    EquipmentSlot equipmentslot = Mob.getEquipmentSlotForItem(i);
+                                                                     ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/models/stand/renderers/AbstractDisguiseRenderer.java:114: error: cannot find symbol
+        return currentSkin != null ? currentSkin.texture() : DefaultPlayerSkin.getDefaultSkin();
+                                                                              ^
+  symbol:   method getDefaultSkin()
+  location: class DefaultPlayerSkin
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/KingNothingEntity.java:247: error: cannot find symbol
+                                    || ($$2.getBlock() instanceof GlassBlock);
+                                                                  ^
+  symbol:   class GlassBlock
+  location: class KingNothingEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/stand/KingNothingEntity.java:266: error: cannot find symbol
+                                    || ($$2.getBlock() instanceof GlassBlock);
+                                                                  ^
+  symbol:   class GlassBlock
+  location: class KingNothingEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BlockD4CEntity.java:227: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
+                                SoundEvents.GENERIC_EXPLODE,
+                                           ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenSkeleton.java:118: error: method getMobArrow in class ProjectileUtil cannot be applied to given types;
+        return ProjectileUtil.getMobArrow(this, $$0, $$1);
+                             ^
+  required: LivingEntity,ItemStack,float,ItemStack
+  found:    FallenSkeleton,ItemStack,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenSpider.java:153: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/corpses/FallenPhantom.java:281: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/substand/SeperatedArmEntity.java:571: error: method pull in class LeverBlock cannot be applied to given types;
+                        ((LeverBlock) level().getBlockState(IsArmContactingBlock()).getBlock()).pull(level().getBlockState(IsArmContactingBlock()), this.level(), IsArmContactingBlock());
+                                                                                               ^
+  required: BlockState,Level,BlockPos,Player
+  found:    BlockState,Level,BlockPos
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/substand/SeperatedArmEntity.java:574: error: method press in class ButtonBlock cannot be applied to given types;
+                        ((ButtonBlock) level().getBlockState(IsArmContactingBlock()).getBlock()).press(level().getBlockState(IsArmContactingBlock()), this.level(), IsArmContactingBlock());
+                                                                                                ^
+  required: BlockState,Level,BlockPos,Player
+  found:    BlockState,Level,BlockPos
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/ClientUtil.java:1221: error: method getTooltipLines in class ItemStack cannot be applied to given types;
+        return p_282833_.getTooltipLines(p_281881_.player, p_281881_.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
+                        ^
+  required: TooltipContext,Player,TooltipFlag
+  found:    LocalPlayer,p_281881_.[...]ORMAL
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/client/ClientUtil.java:1221: error: incompatible types: LocalPlayer cannot be converted to TooltipContext
+        return p_282833_.getTooltipLines(p_281881_.player, p_281881_.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
+                                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersWhitesnake.java:758: error: cannot find symbol
+        entity.setMaxUpStep(0.6F);
+              ^
+  symbol:   method setMaxUpStep(float)
+  location: variable entity of type LivingEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersWhitesnake.java:1137: error: cannot find symbol
+                || item instanceof CommandDiscItem || item instanceof RecordItem;
+                                                                      ^
+  symbol:   class RecordItem
+  location: class PowersWhitesnake
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersWhitesnake.java:1420: error: method isValidBonemealTarget in class CropBlock cannot be applied to given types;
+                || !growable.isValidBonemealTarget(self.level(), pos, state, false)) return false;
+                            ^
+  required: LevelReader,BlockPos,BlockState
+  found:    Level,BlockPos,BlockState,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersWhitesnake.java:1876: error: cannot find symbol
+            state.getBlock().use(state, self.level(), pos, player, player.getUsedItemHand(), hit);
+                            ^
+  symbol:   method use(BlockState,Level,BlockPos,Player,InteractionHand,BlockHitResult)
+  location: class Block
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersWhitesnake.java:2257: error: cannot find symbol
+        self.level().getBlockState(blockPos).use(self.level(), player, InteractionHand.MAIN_HAND, blockHit);
+                                            ^
+  symbol:   method use(Level,Player,InteractionHand,BlockHitResult)
+  location: class BlockState
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoFallenLeavesBlock.java:11: error: GinkgoFallenLeavesBlock is not abstract and does not override abstract method codec() in BushBlock
+public class GinkgoFallenLeavesBlock extends BushBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/BubbleScaffoldBlock.java:32: error: BubbleScaffoldBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class BubbleScaffoldBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/handBlock/AbstractHandBlock.java:39: error: AbstractHandBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class AbstractHandBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ManorTableBlock.java:30: error: ManorTableBlock is not abstract and does not override abstract method codec() in CrossCollisionBlock
+public class ManorTableBlock extends CrossCollisionBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModBlocks.java:904: error: cannot find symbol
+    public static GEVineBlock GE_VINE_PROPERTIES = new GEVineBlock(BlockBehaviour.Properties.copy(Blocks.VINE));
+                                                                                            ^
+  symbol:   method copy(Block)
+  location: class Properties
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModBlocks.java:1192: error: incompatible types: Properties cannot be converted to WoodType
+                    .ignitedByLava(),
+                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModBlocks.java:1201: error: incompatible types: Properties cannot be converted to WoodType
+                    .ignitedByLava(),
+                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModBlocks.java:1211: error: incompatible types: Properties cannot be converted to WoodType
+                    .ignitedByLava(),
+                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModBlocks.java:1221: error: incompatible types: Properties cannot be converted to WoodType
+                    .ignitedByLava(),
+                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModBlocks.java:1277: error: incompatible types: Properties cannot be converted to WoodType
+                    .ignitedByLava(),
+                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ModBlocks.java:1281: error: cannot find symbol
+            PressurePlateBlock.Sensitivity.EVERYTHING,
+                              ^
+  symbol:   variable Sensitivity
+  location: class PressurePlateBlock
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/HallucinatoryAcidWallBlock.java:38: error: HallucinatoryAcidWallBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public final class HallucinatoryAcidWallBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:32: error: StereoBlockEntity is not abstract and does not override abstract method setTheItem(ItemStack) in ContainerSingleItem
+public class StereoBlockEntity extends BlockEntity implements Clearable, ContainerSingleItem {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:60: error: cannot find symbol
+        if (!this.getFirstItem().isEmpty()) {
+                 ^
+  symbol: method getFirstItem()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:61: error: cannot find symbol
+            $$0.put("RecordItem", this.getFirstItem().save(registries, new CompoundTag()));
+                                      ^
+  symbol: method getFirstItem()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:70: error: cannot find symbol
+        return !this.getFirstItem().isEmpty() && this.isPlaying;
+                    ^
+  symbol: method getFirstItem()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:85: error: cannot find symbol
+        this.level.levelEvent(null, 1010, this.getBlockPos(), Item.getId(this.getFirstItem().getItem()));
+                                                                             ^
+  symbol: method getFirstItem()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:99: error: cannot find symbol
+        if (this.isRecordPlaying() && this.getFirstItem().getItem() instanceof RecordItem $$3) {
+                                          ^
+  symbol: method getFirstItem()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:99: error: cannot find symbol
+        if (this.isRecordPlaying() && this.getFirstItem().getItem() instanceof RecordItem $$3) {
+                                                                               ^
+  symbol:   class RecordItem
+  location: class StereoBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:139: error: cannot find symbol
+        if ($$1.is(ItemTags.MUSIC_DISCS) && this.level != null) {
+                           ^
+  symbol:   variable MUSIC_DISCS
+  location: class ItemTags
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:158: error: cannot find symbol
+        return $$1.is(ItemTags.MUSIC_DISCS) && this.getItem($$0).isEmpty();
+                              ^
+  symbol:   variable MUSIC_DISCS
+  location: class ItemTags
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:177: error: cannot find symbol
+            ItemStack $$1 = this.getFirstItem();
+                                ^
+  symbol: method getFirstItem()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlockEntity.java:179: error: cannot find symbol
+                this.removeFirstItem();
+                    ^
+  symbol: method removeFirstItem()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GoddessStatueBlock.java:35: error: GoddessStatueBlock is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
+public class GoddessStatueBlock extends HorizontalDirectionalBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/MagiciansStatueBlock.java:28: error: MagiciansStatueBlock is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
+public class MagiciansStatueBlock extends HorizontalDirectionalBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StreetSignBlock.java:41: error: StreetSignBlock is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
+public class StreetSignBlock extends HorizontalDirectionalBlock implements CancelDataDrivenDropLimits {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StreetWallSignBlock.java:33: error: StreetWallSignBlock is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
+public class StreetWallSignBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/MirrorBlock.java:29: error: MirrorBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class MirrorBlock extends BaseEntityBlock implements SimpleWaterloggedBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ChessPieceBlock.java:34: error: ChessPieceBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class ChessPieceBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/InvisiBlock.java:43: error: InvisiBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class InvisiBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/D4CPortalBlock.java:37: error: D4CPortalBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class D4CPortalBlock extends BaseEntityBlock
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlock.java:135: error: cannot find symbol
+        if ($$1.getBlockEntity($$2) instanceof StereoBlockEntity $$3 && $$3.getFirstItem().getItem() instanceof RecordItem $$4) {
+                                                                           ^
+  symbol:   method getFirstItem()
+  location: variable $$3 of type StereoBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StereoBlock.java:135: error: cannot find symbol
+        if ($$1.getBlockEntity($$2) instanceof StereoBlockEntity $$3 && $$3.getFirstItem().getItem() instanceof RecordItem $$4) {
+                                                                                                                ^
+  symbol:   class RecordItem
+  location: class StereoBlock
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/DiverLimbBlock.java:25: error: DiverLimbBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class DiverLimbBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/SilverChariotRapierPlatformBlock.java:25: error: SilverChariotRapierPlatformBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class SilverChariotRapierPlatformBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GEBushBlock.java:25: error: GEBushBlock is not abstract and does not override abstract method codec() in BushBlock
+public class GEBushBlock extends BushBlock implements EntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StandFireBlock.java:53: error: StandFireBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class StandFireBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/StoneMaskBlock.java:40: error: StoneMaskBlock is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
+public class StoneMaskBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/FancyLighterBlock.java:46: error: FancyLighterBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class FancyLighterBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ClimbingWireBlock.java:25: error: ClimbingWireBlock is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
+public class ClimbingWireBlock extends HorizontalDirectionalBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/LocacacaBlock.java:34: error: LocacacaBlock is not abstract and does not override abstract method codec() in BushBlock
+public class LocacacaBlock extends BushBlock
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoTrapDoorBlock.java:9: error: incompatible types: Properties cannot be converted to BlockSetType
+        super(properties, BlockSetType.OAK);
+              ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GamblingTableBlock.java:33: error: GamblingTableBlock is not abstract and does not override abstract method codec() in HorizontalDirectionalBlock
+public class GamblingTableBlock extends HorizontalDirectionalBlock implements EntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoDoorBlock.java:10: error: incompatible types: Properties cannot be converted to BlockSetType
+        super(properties, BlockSetType.OAK);
+              ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/AutumnLeavesBlock.java:35: error: AutumnLeavesBlock is not abstract and does not override abstract method codec() in BushBlock
+public class AutumnLeavesBlock extends BushBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/PlantBlock.java:31: error: PlantBlock is not abstract and does not override abstract method codec() in BushBlock
+public class PlantBlock
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/OasisMudBlock.java:23: error: OasisMudBlock is not abstract and does not override abstract method codec() in BaseEntityBlock
+public class OasisMudBlock extends BaseEntityBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/AjaOreBlock.java:17: error: constructor DropExperienceBlock in class DropExperienceBlock cannot be applied to given types;
+        super($$0);
+        ^
+  required: IntProvider,Properties
+  found:    Properties
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoButtonBlock.java:15: error: constructor ButtonBlock in class ButtonBlock cannot be applied to given types;
+        super(properties, blockSetType, ticksToStayPressed, arrowCanPress);
+        ^
+  required: BlockSetType,int,Properties
+  found:    Properties,BlockSetType,int,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoTreeGrower.java:31: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/PoisonTrailMushroomBlock.java:27: error: PoisonTrailMushroomBlock is not abstract and does not override abstract method codec() in BushBlock
+public class PoisonTrailMushroomBlock extends BushBlock {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/GinkgoSaplingBlock.java:10: error: incompatible types: GinkgoTreeGrower cannot be converted to TreeGrower
+        super(new GinkgoTreeGrower(), properties);
+              ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ProtectionSavedData.java:14: error: ProtectionSavedData is not abstract and does not override abstract method save(CompoundTag,Provider) in SavedData
+public class ProtectionSavedData extends SavedData {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ProtectionSavedData.java:20: error: method computeIfAbsent in class DimensionDataStorage cannot be applied to given types;
+        return level.getDataStorage().computeIfAbsent(
+                                     ^
+  required: Factory<T>,String
+  found:    Protection[...]:load,Protection[...]::new,String
+  reason: cannot infer type-variable(s) T
+    (actual and formal argument lists differ in length)
+  where T is a type-variable:
+    T extends SavedData declared in method <T>computeIfAbsent(Factory<T>,String)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/block/ProtectionSavedData.java:74: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/fates/powers/ZombieFate.java:318: error: method createArrow in class ArrowItem cannot be applied to given types;
+                AbstractArrow $$11 = $$10.createArrow(self.level(), stack, self);
+                                         ^
+  required: Level,ItemStack,LivingEntity,ItemStack
+  found:    Level,ItemStack,LivingEntity
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersCalifornia.java:1127: error: method getExperienceReward in class LivingEntity cannot be applied to given types;
+                if (!((StandUser)LE).rdbt$getExperienceTaken() && LE.getExperienceReward() > 0) {
+                                                                    ^
+  required: ServerLevel,Entity
+  found:    no arguments
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1246: error: method createArrow in class ArrowItem cannot be applied to given types;
+            AbstractArrow arrow = arrowItem.createArrow(level, sourceStack.copy(), owner);
+                                           ^
+  required: Level,ItemStack,LivingEntity,ItemStack
+  found:    Level,ItemStack,LivingEntity
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1348: error: cannot find symbol
+        } else if (sourceStack.getItem() instanceof RecordItem) {
+                                                    ^
+  symbol:   class RecordItem
+  location: class PowersGoldExperience
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1352: error: cannot find symbol
+                if (be instanceof JukeboxBlockEntity je && je.getFirstItem().isEmpty()) {
+                                                             ^
+  symbol:   method getFirstItem()
+  location: variable je of type JukeboxBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1355: error: cannot find symbol
+                } else if (be instanceof StereoBlockEntity se && se.getFirstItem().isEmpty()) {
+                                                                   ^
+  symbol:   method getFirstItem()
+  location: variable se of type StereoBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1364: error: cannot find symbol
+                weaponDamage = sword.getDamage() + 1.0F;
+                                    ^
+  symbol:   method getDamage()
+  location: variable sword of type SwordItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1366: error: cannot find symbol
+                weaponDamage = digger.getAttackDamage() + 1.0F;
+                                     ^
+  symbol:   method getAttackDamage()
+  location: variable digger of type DiggerItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1665: error: cannot find symbol
+                weaponDamage = sword.getDamage() + 1.0F;
+                                    ^
+  symbol:   method getDamage()
+  location: variable sword of type SwordItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:1667: error: cannot find symbol
+                weaponDamage = digger.getAttackDamage() + 1.0F;
+                                     ^
+  symbol:   method getAttackDamage()
+  location: variable digger of type DiggerItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGoldExperience.java:2442: error: cannot find symbol
+        return block instanceof StemGrownBlock; // pumpkin and melon
+                                ^
+  symbol:   class StemGrownBlock
+  location: class PowersGoldExperience
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersOasis.java:353: error: isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) has protected access in BlockBehaviour
+                    if (blockState.getBlock().isCollisionShapeFullBlock(blockState,this.self.level(),packetBlockPos)
+                                             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersOasis.java:499: error: isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) has protected access in BlockBehaviour
+                                && blockState.getBlock().isCollisionShapeFullBlock(blockState,this.self.level(),packetBlockPos)
+                                                        ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersManhattanTransfer.java:951: error: incompatible types: double cannot be converted to LivingEntity
+                                            Arrow $$11 = new Arrow(this.getSelf().level(), ME.getX(), ME.getY(), ME.getZ());
+                                                                                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/presets/TWAndSPSharedPowers.java:270: error: cannot find symbol
+                                        blk.use(state, this.getSelf().level(), bpos, PE, PE.getUsedItemHand(), blockHit);
+                                           ^
+  symbol:   method use(BlockState,Level,BlockPos,Player,InteractionHand,BlockHitResult)
+  location: variable blk of type Block
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersGreenDay.java:1112: error: cannot find symbol
+        boolean isWide = ((AbstractClientPlayer) this.self).getModelName().equals("default");
+                                                           ^
+  symbol:   method getModelName()
+  location: class AbstractClientPlayer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/Powers20thCenturyBoy.java:555: error: cannot find symbol
+                            block.use(state, this.getSelf().level(), targetPos, PE, PE.getUsedItemHand(), blockHit);
+                                 ^
+  symbol:   method use(BlockState,Level,BlockPos,Player,InteractionHand,BlockHitResult)
+  location: variable block of type Block
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersCatchTheRainbow.java:878: error: cannot find symbol
+                        if ((abstractClientPlayer).getModelName().equals("default")) {
+                                                  ^
+  symbol:   method getModelName()
+  location: variable abstractClientPlayer of type AbstractClientPlayer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:886: error: non-static method getEquipmentSlotForItem(ItemStack) cannot be referenced from a static context
+                        LivingEntity.getEquipmentSlotForItem(trackedItem.getDefaultInstance())).is(trackedItem))) {
+                                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:1025: error: cannot find symbol
+                                    blk.use(state, PE.level(), bpos, PE, PE.getUsedItemHand(), blockHit);
+                                       ^
+  symbol:   method use(BlockState,Level,BlockPos,Player,InteractionHand,BlockHitResult)
+  location: variable blk of type Block
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:1134: error: method pickupBlock in interface BucketPickup cannot be applied to given types;
+            ItemStack stacko = pickup.pickupBlock(stand.level(), bpos, bstate);
+                                     ^
+  required: Player,LevelAccessor,BlockPos,BlockState
+  found:    Level,BlockPos,BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:1134: error: incompatible types: Level cannot be converted to Player
+            ItemStack stacko = pickup.pickupBlock(stand.level(), bpos, bstate);
+                                                             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:1663: error: method canBeLeashed in class Mob cannot be applied to given types;
+                            && MB.canBeLeashed(PE)) {
+                                 ^
+  required: no arguments
+  found:    Player
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:1931: error: method setTame in class TamableAnimal cannot be applied to given types;
+                            stray.setTame(true);
+                                 ^
+  required: boolean,boolean
+  found:    boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:2063: error: cannot find symbol
+                ingredientStacks = AI.getMaterial().getRepairIngredient().getItems();
+                                                   ^
+  symbol:   method getRepairIngredient()
+  location: interface Holder<ArmorMaterial>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersKingNothing.java:2105: error: cannot find symbol
+                ingredientStacks = AI.getMaterial().getRepairIngredient().getItems();
+                                                   ^
+  symbol:   method getRepairIngredient()
+  location: interface Holder<ArmorMaterial>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersTheWorld.java:1337: error: incompatible types: double cannot be converted to LivingEntity
+                                        Arrow $$7 = new Arrow(this.getSelf().level(), pos.x, pos.y, pos.z);
+                                                                                         ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersStarPlatinum.java:740: error: incompatible types: Reference<SoundEvent> cannot be converted to SoundEvent
+                                                            this.getSelf().getZ(), SoundEvents.GENERIC_EXPLODE, this.getSelf().getSoundSource(), 2.0F, 1.0F);
+                                                                                              ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersJumpinJackFlash.java:1141: error: cannot find symbol
+                || stack.is(Items.SCUTE)
+                                 ^
+  symbol:   variable SCUTE
+  location: class Items
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersJumpinJackFlash.java:1254: error: cannot find symbol
+                || item.is(Items.CACTUS) || item.is(Items.SCUTE)
+                                                         ^
+  symbol:   variable SCUTE
+  location: class Items
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersJumpinJackFlash.java:1983: error: method getMobArrow in class ProjectileUtil cannot be applied to given types;
+                    ProjectileUtil.getMobArrow(
+                                  ^
+  required: LivingEntity,ItemStack,float,ItemStack
+  found:    Player,ItemStack,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersAchtungBaby.java:266: error: isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) has protected access in BlockBehaviour
+                            if (!blockItem.getBlock().isCollisionShapeFullBlock(
+                                                     ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersAchtungBaby.java:385: error: isCollisionShapeFullBlock(BlockState,BlockGetter,BlockPos) has protected access in BlockBehaviour
+                                if (!oldState.isAir() && !(oldState.getBlock() instanceof RoundaboutAttackBlock) && !oldState.is(Blocks.OBSIDIAN) && oldState.getBlock().isCollisionShapeFullBlock(oldState, this.self.level(), targetPos)
+                                                                                                                                                                        ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersD4C.java:1175: error: cannot find symbol
+                AABB yesbox = EntityType.HORSE.getAABB(self.getX(),self.getY(),self.getZ());
+                                              ^
+  symbol:   method getAABB(double,double,double)
+  location: variable HORSE of type EntityType<Horse>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersD4C.java:1218: error: cannot find symbol
+                AABB yesbox = EntityType.PLAYER.getAABB(self.getX(),self.getY(),self.getZ());
+                                               ^
+  symbol:   method getAABB(double,double,double)
+  location: variable PLAYER of type EntityType<Player>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersD4C.java:1701: error: incompatible types: Holder<SoundEvent> cannot be converted to SoundEvent
+            playSoundIfPossible(self.level(),null, pl.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER,
+                                                                                  ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersBlackSabbath.java:1118: error: cannot find symbol
+            AABB yesbox = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), Mth.floor(lent.getY()), lent.getZ());
+                                                   ^
+  symbol:   method getAABB(double,int,double)
+  location: variable BLACK_SABBATH of type EntityType<BlackSabbathEntity>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersBlackSabbath.java:1139: error: cannot find symbol
+                        AABB yesbox3 = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), Mth.floor(lent.getY()), lent.getZ());
+                                                                ^
+  symbol:   method getAABB(double,int,double)
+  location: variable BLACK_SABBATH of type EntityType<BlackSabbathEntity>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/stand/powers/PowersBlackSabbath.java:1158: error: cannot find symbol
+                                    AABB yesbox2 = ModEntities.BLACK_SABBATH.getAABB(lent.getX(), lent.getY(), lent.getZ());
+                                                                            ^
+  symbol:   method getAABB(double,double,double)
+  location: variable BLACK_SABBATH of type EntityType<BlackSabbathEntity>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/jumpin_jack_flash/AirPressureHudMixin.java:86: error: cannot find symbol
+        BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+                                                       ^
+  symbol:   method getBuilder()
+  location: class Tesselator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/jumpin_jack_flash/AirPressureHudMixin.java:87: error: cannot find symbol
+        buffer.begin(VertexFormat.Mode.TRIANGLES, DefaultVertexFormat.POSITION_TEX_COLOR);
+              ^
+  symbol:   method begin(Mode,VertexFormat)
+  location: variable buffer of type BufferBuilder
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/jumpin_jack_flash/AirPressureHudMixin.java:115: error: cannot find symbol
+        BufferUploader.drawWithShader(buffer.end());
+                                            ^
+  symbol:   method end()
+  location: variable buffer of type BufferBuilder
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/whitesnake/control/WhitesnakeSoundListenerMixin.java:38: error: cannot find symbol
+                executor.execute(() -> listener.setListenerPosition(position));
+                                               ^
+  symbol:   method setListenerPosition(Vec3)
+  location: variable listener of type Listener
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/client/shader/RCoreShader.java:16: error: cannot find symbol
+        this.program = new ShaderInstance(provider, name, DefaultVertexFormat.POSITION_COLOR_TEX);
+                                                                             ^
+  symbol:   variable POSITION_COLOR_TEX
+  location: class DefaultVertexFormat
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/ZLivingEntityRenderer.java:474: error: method renderNameTag in class EntityRenderer<T#2> cannot be applied to given types;
+                        this.renderNameTag(entity, Component.literal(disguiseName), poseStack, buffer, packedLight);
+                            ^
+  required: T#1,Component,PoseStack,MultiBufferSource,int,float
+  found:    T#1,MutableComponent,PoseStack,MultiBufferSource,int
+  reason: actual and formal argument lists differ in length
+  where T#1,T#2 are type-variables:
+    T#1 extends LivingEntity declared in class ZLivingEntityRenderer
+    T#2 extends Entity declared in class EntityRenderer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/WorldTickClient.java:219: error: method lerpTo in class Entity cannot be applied to given types;
+                $$0.lerpTo($$0.getX(),$$0.getY(),$$0.getZ(),$$0.getYRot(),$$0.getXRot(),3,false);
+                   ^
+  required: double,double,double,float,float,int
+  found:    double,double,double,float,float,int,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/StandUserEntity.java:4212: error: cannot find symbol
+        if ($$0.getEntity() instanceof Player pe && !$$0.isIndirect()
+                                                        ^
+  symbol:   method isIndirect()
+  location: variable $$0 of type DamageSource
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/StandUserEntity.java:5514: error: incompatible types: Holder<Attribute> cannot be converted to Attribute
+                                    (float) this.getAttributeValue(Attributes.ARMOR_TOUGHNESS)));
+                                                                             ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/StandUserEntity.java:5513: error: method getDamageAfterAbsorb in class CombatRules cannot be applied to given types;
+                            damageAmount += (CombatRules.getDamageAfterAbsorb(power, (float) this.getArmorValue(),
+                                                        ^
+  required: LivingEntity,float,DamageSource,float,float
+  found:    float,float,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/time_stop/TimeStopGameRenderer.java:129: error: invalid method reference
+        RenderSystem.setShader(GameRenderer::getPositionColorTexShader);
+                               ^
+  cannot find symbol
+    symbol:   method getPositionColorTexShader()
+    location: class GameRenderer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/time_stop/TimeStopGameRenderer.java:130: error: cannot find symbol
+        BufferBuilder $$2 = Tesselator.getInstance().getBuilder();
+                                                    ^
+  symbol:   method getBuilder()
+  location: class Tesselator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/time_stop/TimeStopGameRenderer.java:142: error: cannot find symbol
+        $$2.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX);
+                                                              ^
+  symbol:   variable POSITION_COLOR_TEX
+  location: class DefaultVertexFormat
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/time_stop/TimeStopGameRenderer.java:147: error: cannot find symbol
+        BufferUploader.drawWithShader($$2.end());
+                                         ^
+  symbol:   method end()
+  location: variable $$2 of type BufferBuilder
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/data_and_structures/LootPoolMixin.java:48: error: incompatible types: ResourceKey<LootTable> cannot be converted to ResourceLocation
+        if (roundabout$doesLootTableContain(context.getLevel(),BuiltInLootTables.FISHING_TREASURE)) {
+                                                                                ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/data_and_structures/LootPoolMixin.java:55: error: incompatible types: ResourceKey<LootTable> cannot be converted to ResourceLocation
+        if (roundabout$doesLootTableContain($$1.getLevel(),BuiltInLootTables.FISHING_TREASURE)) {
+                                                                            ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/data_and_structures/LootPoolMixin.java:63: error: cannot find symbol
+        return ((ILootTable)level.getServer().getLootData().getLootTable(location)).roundabout$getPools().contains(this);
+                                             ^
+  symbol:   method getLootData()
+  location: class MinecraftServer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/data_and_structures/FishingLootMixin.java:35: error: cannot find symbol
+        LootTable table = this.level().getServer().getLootData().getLootTable(BuiltInLootTables.FISHING);
+                                                  ^
+  symbol:   method getLootData()
+  location: class MinecraftServer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/data_and_structures/BrushableBlockMixin.java:80: error: cannot find symbol
+            LootTable table = this.level.getServer().getLootData().getLootTable(this.roundabout$saveLootTable);
+                                                    ^
+  symbol:   method getLootData()
+  location: class MinecraftServer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityPillagerMixin.java:56: error: cannot find symbol
+        Vector3f vec3f = this.getProjectileShotVector(this, new Vec3(d, g, e), multishotSpray);
+                             ^
+  symbol: method getProjectileShotVector(GravityPillagerMixin,Vec3,float)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityCrossbowItemMixin.java:71: error: cannot find symbol
+            ironBallEntity.setShotFromCrossbow(true);
+                          ^
+  symbol:   method setShotFromCrossbow(boolean)
+  location: variable ironBallEntity of type IronBallEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityCrossbowItemMixin.java:74: error: cannot find symbol
+                ironBallEntity.setPierceLevel((byte)$$6);
+                              ^
+  symbol:   method setPierceLevel(byte)
+  location: variable ironBallEntity of type IronBallEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityCrossbowItemMixin.java:110: error: cannot find symbol
+                $$13.shootCrossbowProjectile($$13.getTarget(), $$3, $$11, $$9);
+                    ^
+  symbol:   method shootCrossbowProjectile(LivingEntity,ItemStack,Projectile,float)
+  location: variable $$13 of type CrossbowAttackMob
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityPiglinMixin.java:51: error: cannot find symbol
+        Vector3f vec3f = this.getProjectileShotVector(this, new Vec3(d, g, e), multishotSpray);
+                             ^
+  symbol: method getProjectileShotVector(GravityPiglinMixin,Vec3,float)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityEntityMixin.java:874: error: cannot find symbol
+            double $$2 = this.getPassengersRidingOffset() + $$0.getMyRidingOffset();
+                                                               ^
+  symbol:   method getMyRidingOffset()
+  location: variable $$0 of type Entity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityIllusionerMixin.java:45: error: method getMobArrow in class ProjectileUtil cannot be applied to given types;
+        AbstractArrow $$3 = ProjectileUtil.getMobArrow(this, $$2, $$1);
+                                          ^
+  required: LivingEntity,ItemStack,float,ItemStack
+  found:    GravityIllusionerMixin,ItemStack,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityLlamaMixin.java:37: error: cannot find symbol
+                    this.getPassengersRidingOffset() + $$0.getMyRidingOffset(),
+                        ^
+  symbol: method getPassengersRidingOffset()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityLlamaMixin.java:37: error: cannot find symbol
+                    this.getPassengersRidingOffset() + $$0.getMyRidingOffset(),
+                                                          ^
+  symbol:   method getMyRidingOffset()
+  location: variable $$0 of type Entity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/client/GravityClientPacketListener.java:129: error: no suitable constructor found for Explosion(ClientLevel,<null>,double,double,double,float,List<BlockPos>)
+        Explosion $$1 = new Explosion(this.minecraft.level, null, $$0.getX(), $$0.getY(), $$0.getZ(), $$0.getPower(), $$0.getToBlow());
+                        ^
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,List<BlockPos>,BlockInteraction,ParticleOptions,ParticleOptions,Holder<SoundEvent>) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,boolean,BlockInteraction,List<BlockPos>) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,boolean,BlockInteraction) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,DamageSource,ExplosionDamageCalculator,double,double,double,float,boolean,BlockInteraction,ParticleOptions,ParticleOptions,Holder<SoundEvent>) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/client/GravityClientPlayNetworkHandlerMixin.java:75: error: no suitable constructor found for Explosion(ClientLevel,<null>,double,double,double,float,List<BlockPos>)
+        Explosion $$1 = new Explosion(this.minecraft.level, null, $$0.getX(), $$0.getY(), $$0.getZ(), $$0.getPower(), $$0.getToBlow());
+                        ^
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,List<BlockPos>,BlockInteraction,ParticleOptions,ParticleOptions,Holder<SoundEvent>) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,boolean,BlockInteraction,List<BlockPos>) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,double,double,double,float,boolean,BlockInteraction) is not applicable
+      (actual and formal argument lists differ in length)
+    constructor Explosion.Explosion(Level,Entity,DamageSource,ExplosionDamageCalculator,double,double,double,float,boolean,BlockInteraction,ParticleOptions,ParticleOptions,Holder<SoundEvent>) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityServerGamePacketListenerImplMixin.java:253: error: cannot find symbol
+                                        .setOnGroundWithKnownMovement(
+                                        ^
+  symbol:   method setOnGroundWithKnownMovement(boolean,Vec3)
+  location: variable player of type ServerPlayer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityCamelMixin.java:37: error: cannot find symbol
+            float $$5 = (float)(this.isRemoved() ? 0.01F : this.getBodyAnchorAnimationYOffset($$3, 0.0F) + $$0.getMyRidingOffset());
+                                                                                                              ^
+  symbol:   method getMyRidingOffset()
+  location: variable $$0 of type Entity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityShulkerBoxBlockEntityMixin.java:41: error: method getProgressDeltaAabb in class Shulker cannot be applied to given types;
+            AABB $$4 = Shulker.getProgressDeltaAabb($$3, this.progressOld, this.progress).move($$1);
+                              ^
+  required: float,Direction,float,float
+  found:    Direction,float,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityChickenMixin.java:37: error: cannot find symbol
+                 $$0.getMyRidingOffset() + 0.0,
+                    ^
+  symbol:   method getMyRidingOffset()
+  location: variable $$0 of type Entity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityAbstractHorseMixin.java:51: error: cannot find symbol
+                    this.getPassengersRidingOffset() + $$0.getMyRidingOffset() + (double)$$5,
+                        ^
+  symbol: method getPassengersRidingOffset()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityAbstractHorseMixin.java:51: error: cannot find symbol
+                    this.getPassengersRidingOffset() + $$0.getMyRidingOffset() + (double)$$5,
+                                                          ^
+  symbol:   method getMyRidingOffset()
+  location: variable $$0 of type Entity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityMoveControlMixin.java:267: error: cannot find symbol
+                            && $$3.getBlockPathType(this.mob.level(),
+                                  ^
+  symbol:   method getBlockPathType(Level,int,int,int)
+  location: variable $$3 of type NodeEvaluator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityMoveControlMixin.java:278: error: cannot find symbol
+                            && $$3.getBlockPathType(this.mob.level(),
+                                  ^
+  symbol:   method getBlockPathType(Level,int,int,int)
+  location: variable $$3 of type NodeEvaluator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityMoveControlMixin.java:290: error: cannot find symbol
+                            && $$3.getBlockPathType(this.mob.level(),
+                                  ^
+  symbol:   method getBlockPathType(Level,int,int,int)
+  location: variable $$3 of type NodeEvaluator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityLivingEntityMixin.java:721: error: incompatible types: bad type in conditional expression
+                                $$4 ? ParticleTypes.AMBIENT_ENTITY_EFFECT : ParticleTypes.ENTITY_EFFECT,
+                                                                                         ^
+    ParticleType<ColorParticleOption> cannot be converted to ParticleOptions
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityLivingEntityMixin.java:721: error: cannot find symbol
+                                $$4 ? ParticleTypes.AMBIENT_ENTITY_EFFECT : ParticleTypes.ENTITY_EFFECT,
+                                                   ^
+  symbol:   variable AMBIENT_ENTITY_EFFECT
+  location: class ParticleTypes
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityPlayerMixin.java:46: error: getDimensions(Pose) in GravityPlayerMixin cannot override getDimensions(Pose) in LivingEntity
+    public abstract EntityDimensions getDimensions(Pose pose);
+                                     ^
+  overridden method is final
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityBoatMixin.java:40: error: cannot find symbol
+            float $$3 = (float)((this.isRemoved() ? 0.01F : this.getPassengersRidingOffset()) + $$0.getMyRidingOffset());
+                                                                ^
+  symbol: method getPassengersRidingOffset()
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/gravity/GravityBoatMixin.java:40: error: cannot find symbol
+            float $$3 = (float)((this.isRemoved() ? 0.01F : this.getPassengersRidingOffset()) + $$0.getMyRidingOffset());
+                                                                                                   ^
+  symbol:   method getMyRidingOffset()
+  location: variable $$0 of type Entity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/magicians_red/StandFireScreenEffectRendererMixin.java:41: error: cannot find symbol
+            BufferBuilder bufferbuilder = Tesselator.getInstance().getBuilder();
+                                                                  ^
+  symbol:   method getBuilder()
+  location: class Tesselator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/magicians_red/StandFireScreenEffectRendererMixin.java:42: error: invalid method reference
+            RenderSystem.setShader(GameRenderer::getPositionColorTexShader);
+                                   ^
+  cannot find symbol
+    symbol:   method getPositionColorTexShader()
+    location: class GameRenderer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/magicians_red/StandFireScreenEffectRendererMixin.java:77: error: cannot find symbol
+                bufferbuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX);
+                                                                                ^
+  symbol:   variable POSITION_COLOR_TEX
+  location: class DefaultVertexFormat
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/magicians_red/StandFireScreenEffectRendererMixin.java:82: error: cannot find symbol
+                BufferUploader.drawWithShader(bufferbuilder.end());
+                                                           ^
+  symbol:   method end()
+  location: variable bufferbuilder of type BufferBuilder
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/HudRendering.java:472: error: invalid method reference
+        RenderSystem.setShader(GameRenderer::getPositionColorTexShader);
+                               ^
+  cannot find symbol
+    symbol:   method getPositionColorTexShader()
+    location: class GameRenderer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/HudRendering.java:473: error: cannot find symbol
+        BufferBuilder $$2 = Tesselator.getInstance().getBuilder();
+                                                    ^
+  symbol:   method getBuilder()
+  location: class Tesselator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/HudRendering.java:485: error: cannot find symbol
+        $$2.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX);
+                                                              ^
+  symbol:   variable POSITION_COLOR_TEX
+  location: class DefaultVertexFormat
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/HudRendering.java:490: error: cannot find symbol
+        BufferUploader.drawWithShader($$2.end());
+                                         ^
+  symbol:   method end()
+  location: variable $$2 of type BufferBuilder
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/WorldTickServer.java:257: error: method lerpTo in class Entity cannot be applied to given types;
+                    $$0.lerpTo($$0.getX(),$$0.getY(),$$0.getZ(),$$0.getYRot(),$$0.getXRot(),3,false);
+                       ^
+  required: double,double,double,float,float,int
+  found:    double,double,double,float,float,int,boolean
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntityAbstractClient.java:222: error: cannot find symbol
+        return $$0 == null ? DefaultPlayerSkin.getDefaultSkin(this.getUUID()) : $$0.getSkinLocation();
+                                              ^
+  symbol:   method getDefaultSkin(UUID)
+  location: class DefaultPlayerSkin
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntityAbstractClient.java:222: error: cannot find symbol
+        return $$0 == null ? DefaultPlayerSkin.getDefaultSkin(this.getUUID()) : $$0.getSkinLocation();
+                                                                                   ^
+  symbol:   method getSkinLocation()
+  location: variable $$0 of type PlayerInfo
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/items/MaskItemEntity.java:69: error: incompatible types: @org.jetbrains.annotations.Nullable UUID cannot be converted to Entity
+        $$4.setThrower(this.thrower);
+                           ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/items/StereoRecordItem.java:40: error: cannot find symbol
+                    stereoBlockEntity.setFirstItem(itemstack.copy());
+                                     ^
+  symbol:   method setFirstItem(ItemStack)
+  location: variable stereoBlockEntity of type StereoBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/items/StandArrowBowItem.java:53: error: cannot find symbol
+                                $$11.setKnockback($$13);
+                                    ^
+  symbol:   method setKnockback(int)
+  location: variable $$11 of type StandArrowEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/items/FancyLighterItemEntity.java:85: error: incompatible types: @org.jetbrains.annotations.Nullable UUID cannot be converted to Entity
+            $$4.setThrower(this.thrower);
+                               ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/justice/JusticeFogRenderer.java:162: error: cannot find symbol
+                            if (!mi.getFactorData().isEmpty()) {
+                                   ^
+  symbol:   method getFactorData()
+  location: variable mi of type MobEffectInstance
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/justice/JusticeFogRenderer.java:163: error: cannot find symbol
+                                float joever = Mth.lerp(mi.getFactorData().get().getFactor($$9, $$4), $$2, 15.0F);
+                                                          ^
+  symbol:   method getFactorData()
+  location: variable mi of type MobEffectInstance
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1090: error: cannot find symbol
+            if ($$0.getEntity() instanceof Player pe && !$$0.isIndirect()
+                                                            ^
+  symbol:   method isIndirect()
+  location: variable $$0 of type DamageSource
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1118: error: cannot find symbol
+            if (bound != null && !$$0.isIndirect() && !$$0.is(ModDamageTypes.STAND_FIRE)){
+                                     ^
+  symbol:   method isIndirect()
+  location: variable $$0 of type DamageSource
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1667: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.DIAMOND_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                        ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1669: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.IRON_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                     ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1671: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.STONE_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                      ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1673: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.WOODEN_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                       ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1686: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.DIAMOND_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                        ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1688: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.IRON_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                     ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1690: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.STONE_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                      ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntity.java:1692: error: method isCorrectToolForDrops in class Item cannot be applied to given types;
+                cir.setReturnValue(Items.WOODEN_PICKAXE.isCorrectToolForDrops($$0) || !$$0.requiresCorrectToolForDrops());
+                                                       ^
+  required: ItemStack,BlockState
+  found:    BlockState
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntityServer.java:550: error: incompatible types: Blaze cannot be converted to double
+                SmallFireball fireball = new SmallFireball(sl, blaze, dx, dy, dz) {
+                                                               ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/PlayerEntityServer.java:550: error: cannot find symbol
+                SmallFireball fireball = new SmallFireball(sl, blaze, dx, dy, dz) {
+                                         ^
+  symbol: constructor (ServerLevel,Blaze,double,double,double)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/ZItemInHandRenderer.java:419: error: method getChargeDuration in class CrossbowItem cannot be applied to given types;
+                    float $$16 = $$15 / (float)IronBallCrossbowItem.getChargeDuration(itemStack);
+                                                                   ^
+  required: ItemStack,LivingEntity
+  found:    ItemStack
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/achtung/AchtungModelPart.java:68: error: no suitable method found for render(PoseStack,VertexConsumer,int,int,float,float,float,float)
+                        $$8.render($$0, newConsumer, $$2, $$3, $$4, $$5, $$6, originalAlpha);
+                           ^
+    method ModelPart.render(PoseStack,VertexConsumer,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+    method ModelPart.render(PoseStack,VertexConsumer,int,int,int) is not applicable
+      (actual and formal argument lists differ in length)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/achtung/AchtungGameRenderer.java:56: error: cannot find symbol
+                            double $$2 = (double)this.minecraft.gameMode.getPickRange();
+                                                                        ^
+  symbol:   method getPickRange()
+  location: variable gameMode of type MultiPlayerGameMode
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/achtung/AchtungGameRenderer.java:62: error: cannot find symbol
+                            if (this.minecraft.gameMode.hasFarPickRange()) {
+                                                       ^
+  symbol:   method hasFarPickRange()
+  location: variable gameMode of type MultiPlayerGameMode
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/achtung/AchtungArrowRenderer.java:93: error: incompatible types: Matrix3f cannot be converted to Pose
+                .setNormal($$1, (float)$$8, (float)$$10, (float)$$9);
+                           ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/achtung/AchtungItemRenderer.java:232: error: cannot find symbol
+                vc.vertex($$36.x(), $$36.y(), $$36.z(), $$27, $$28, $$29, ClientUtil.getThrowFadeToTheEther(), $$34, $$35, $$7, $$33, $$14.x(), $$14.y(), $$14.z());
+                  ^
+  symbol:   method vertex(float,float,float,float,float,float,float,float,float,int,int,float,float,float)
+  location: variable vc of type VertexConsumer
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/stand_users/ZVillager.java:267: error: cannot find symbol
+                            Items.GRASS
+                                 ^
+  symbol:   variable GRASS
+  location: class Items
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/stand_users/WanderingTraderMixin.java:127: error: incompatible types: ItemStack cannot be converted to ItemCost
+                        offer = new MerchantOffer(offer.getBaseCostA(),arrow,1,1,1);
+                                                                    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/stand_users/PowersItemStack.java:96: error: method getTooltipLines in class ItemStack cannot be applied to given types;
+                lines.addAll(fake.getTooltipLines(player, flag));
+                                 ^
+  required: TooltipContext,Player,TooltipFlag
+  found:    Player,TooltipFlag
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/ZMob.java:702: error: cannot find symbol
+                Stream<WrappedGoal> wrappedGoalStream = this.targetSelector.getRunningGoals();
+                                                                           ^
+  symbol:   method getRunningGoals()
+  location: variable targetSelector of type GoalSelector
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/mixin/ZMob.java:730: error: cannot find symbol
+                Stream<WrappedGoal> wrappedGoalStream = this.targetSelector.getRunningGoals();
+                                                                           ^
+  symbol:   method getRunningGoals()
+  location: variable targetSelector of type GoalSelector
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/gold_experience/GEBeeEntity.java:149: error: cannot find symbol
+        this.goalSelector.getRunningGoals().forEach(WrappedGoal::stop);
+                         ^
+  symbol:   method getRunningGoals()
+  location: variable goalSelector of type GoalSelector
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/FakeExperienceOrb.java:127: error: getBlockPosBelowThatAffectsMyMovement() in FakeExperienceOrb cannot override getBlockPosBelowThatAffectsMyMovement() in Entity
+    protected BlockPos getBlockPosBelowThatAffectsMyMovement() {
+                       ^
+  attempting to assign weaker access privileges; was public
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedArrow.java:26: error: incompatible types: double cannot be converted to LivingEntity
+        super($$0, $$1, $$2, $$3);
+                   ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedArrow.java:30: error: incompatible types: Level cannot be converted to EntityType<? extends Arrow>
+        super($$0, $$1);
+              ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedArrow.java:35: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedArrow.java:37: error: cannot find symbol
+        super.setEffectsFromItem($$0);
+             ^
+  symbol: method setEffectsFromItem(ItemStack)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedSpectralArrow.java:22: error: incompatible types: Level cannot be converted to EntityType<? extends SpectralArrow>
+        super($$0, $$1);
+              ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/BombPlantedSpectralArrow.java:26: error: incompatible types: double cannot be converted to LivingEntity
+        super($$0, $$1, $$2, $$3);
+                   ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:316: error: method createArrow in class ArrowItem cannot be applied to given types;
+                AbstractArrow $$11 = $$10.createArrow(thrower.level(), item, thrower);
+                                         ^
+  required: Level,ItemStack,LivingEntity,ItemStack
+  found:    Level,ItemStack,LivingEntity
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:558: error: cannot find symbol
+                    if (this.places && (blkk instanceof AbstractGlassBlock || blkk instanceof StainedGlassPaneBlock
+                                                        ^
+  symbol:   class AbstractGlassBlock
+  location: class ThrownObjectEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:592: error: cannot find symbol
+                } else if (this.getItem().getItem() instanceof RecordItem se) {
+                                                               ^
+  symbol:   class RecordItem
+  location: class ThrownObjectEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:594: error: cannot find symbol
+                    if (blke instanceof JukeboxBlockEntity je && je.getFirstItem().isEmpty()) {
+                                                                   ^
+  symbol:   method getFirstItem()
+  location: variable je of type JukeboxBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:596: error: cannot find symbol
+                    } else if (blke instanceof StereoBlockEntity je && je.getFirstItem().isEmpty()) {
+                                                                         ^
+  symbol:   method getFirstItem()
+  location: variable je of type StereoBlockEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:684: error: cannot find symbol
+            if ((((BlockItem) this.getItem().getItem()).getBlock()) instanceof AbstractGlassBlock ||
+                                                                               ^
+  symbol:   class AbstractGlassBlock
+  location: class ThrownObjectEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:719: error: cannot find symbol
+                damage = (float) (5+ (((SwordItem)this.getItem().getItem()).getDamage()*1.5));
+                                                                           ^
+  symbol:   method getDamage()
+  location: class SwordItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:722: error: cannot find symbol
+                damage = (float) (5+ (((DiggerItem)this.getItem().getItem()).getAttackDamage()*1.5));
+                                                                            ^
+  symbol:   method getAttackDamage()
+  location: class DiggerItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:725: error: cannot find symbol
+                damage = (float) (5+ (((GlaiveItem)this.getItem().getItem()).getDamage()*1.5));
+                                                                            ^
+  symbol:   method getDamage()
+  location: class GlaiveItem
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:951: error: cannot find symbol
+                    if (blk instanceof CactusBlock || blk instanceof AbstractGlassBlock ||
+                                                                     ^
+  symbol:   class AbstractGlassBlock
+  location: class ThrownObjectEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:1037: error: cannot find symbol
+        boolean musicDisc = stack.getItem() instanceof RecordItem && canImplantMusicDisc();
+                                                       ^
+  symbol:   class RecordItem
+  location: class ThrownObjectEntity
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:1117: error: method canBeLeashed in class Mob cannot be applied to given types;
+            if (entity.canBeLeashed(player)) {
+                      ^
+  required: no arguments
+  found:    Player
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:1130: error: method equipSaddle in interface Saddleable cannot be applied to given types;
+                    $$4.equipSaddle(SoundSource.NEUTRAL);
+                       ^
+  required: ItemStack,SoundSource
+  found:    SoundSource
+  reason: actual and formal argument lists differ in length
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:1224: error: cannot find symbol
+        if (this.level().noCollision(entityType.getAABB(candidate.x, candidate.y, candidate.z))) {
+                                               ^
+  symbol:   method getAABB(double,double,double)
+  location: variable entityType of type EntityType<?>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:1229: error: cannot find symbol
+        if (this.level().noCollision(entityType.getAABB(blockCenter.x, blockCenter.y, blockCenter.z))) {
+                                               ^
+  symbol:   method getAABB(double,double,double)
+  location: variable entityType of type EntityType<?>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/projectile/ThrownObjectEntity.java:1235: error: cannot find symbol
+        if (this.level().noCollision(entityType.getAABB(aboveCenter.x, aboveCenter.y, aboveCenter.z))) {
+                                               ^
+  symbol:   method getAABB(double,double,double)
+  location: variable entityType of type EntityType<?>
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/pathfinding/AnubisPossessorEntity.java:107: error: cannot find symbol
+        this.setMaxUpStep(1.5F);
+            ^
+  symbol: method setMaxUpStep(float)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/pathfinding/CommandDiscPossession.java:33: error: cannot find symbol
+        setMaxUpStep(1.5F);
+        ^
+  symbol:   method setMaxUpStep(float)
+  location: class CommandDiscPossession
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/paintings/VanGoughPainting.java:30: error: VanGoughPainting is not abstract and does not override abstract method calculateBoundingBox(BlockPos,Direction) in HangingEntity
+public class VanGoughPainting extends RoundaboutPainting {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/paintings/MonaLisaPainting.java:16: error: MonaLisaPainting is not abstract and does not override abstract method calculateBoundingBox(BlockPos,Direction) in HangingEntity
+public class MonaLisaPainting extends RoundaboutPainting {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/paintings/BirthOfVenusPainting.java:16: error: BirthOfVenusPainting is not abstract and does not override abstract method calculateBoundingBox(BlockPos,Direction) in HangingEntity
+public class BirthOfVenusPainting extends RoundaboutPainting {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/paintings/ZombieHorsePainting.java:16: error: ZombieHorsePainting is not abstract and does not override abstract method calculateBoundingBox(BlockPos,Direction) in HangingEntity
+public class ZombieHorsePainting extends RoundaboutPainting {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/paintings/ZombieHorseMural.java:20: error: ZombieHorseMural is not abstract and does not override abstract method calculateBoundingBox(BlockPos,Direction) in HangingEntity
+public class ZombieHorseMural extends RoundaboutPainting {
+       ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/goals/CorpseFollowCommanderGoal.java:138: error: cannot find symbol
+        PathType $$1 = WalkNodeEvaluator.getBlockPathTypeStatic(this.level, $$0.mutable());
+                                        ^
+  symbol:   method getBlockPathTypeStatic(LevelReader,MutableBlockPos)
+  location: class WalkNodeEvaluator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/goals/MinionFollowCommanderGoal.java:172: error: cannot find symbol
+        PathType $$1 = WalkNodeEvaluator.getBlockPathTypeStatic(this.level, $$0.mutable());
+                                        ^
+  symbol:   method getBlockPathTypeStatic(LevelReader,MutableBlockPos)
+  location: class WalkNodeEvaluator
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/navigation/AvoidLightNodeEvaluator.java:12: error: method does not override or implement a method from a supertype
+    @Override
+    ^
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/navigation/AvoidLightNodeEvaluator.java:27: error: cannot find symbol
+            return super.getBlockPathType(level, x, y, z);
+                        ^
+  symbol: method getBlockPathType(BlockGetter,int,int,int)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/hydra/jojomod/entity/navigation/AvoidLightNodeEvaluator.java:29: error: cannot find symbol
+        return super.getBlockPathType(level, x, y, z);
+                    ^
+  symbol: method getBlockPathType(BlockGetter,int,int,int)
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:49: error: incompatible types: invalid method reference
+        DECODERS.put(UUID.class, FriendlyByteBuf::readUUID);
+                                 ^
+    reference to readUUID is ambiguous
+      both method readUUID(ByteBuf) in FriendlyByteBuf and method readUUID() in FriendlyByteBuf match
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:51: error: incompatible types: invalid method reference
+        DECODERS.put(BlockPos.MutableBlockPos.class, FriendlyByteBuf::readBlockPos);
+                                                     ^
+    reference to readBlockPos is ambiguous
+      both method readBlockPos(ByteBuf) in FriendlyByteBuf and method readBlockPos() in FriendlyByteBuf match
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:52: error: incompatible types: invalid method reference
+        DECODERS.put(BlockPos.class, FriendlyByteBuf::readBlockPos);
+                                     ^
+    reference to readBlockPos is ambiguous
+      both method readBlockPos(ByteBuf) in FriendlyByteBuf and method readBlockPos() in FriendlyByteBuf match
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:53: error: incompatible types: invalid method reference
+        DECODERS.put(Vector3f.class, FriendlyByteBuf::readVector3f);
+                                     ^
+    reference to readVector3f is ambiguous
+      both method readVector3f(ByteBuf) in FriendlyByteBuf and method readVector3f() in FriendlyByteBuf match
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:54: error: invalid method reference
+        DECODERS.put(ItemStack.class, FriendlyByteBuf::readItem);
+                                      ^
+  cannot find symbol
+    symbol:   method readItem()
+    location: class FriendlyByteBuf
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:56: error: incompatible types: invalid method reference
+        DECODERS.put(CompoundTag.class, FriendlyByteBuf::readNbt);
+                                        ^
+    reference to readNbt is ambiguous
+      both method readNbt(ByteBuf) in FriendlyByteBuf and method readNbt() in FriendlyByteBuf match
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:79: error: cannot find symbol
+        ENCODERS.put(ItemStack.class, (buf, o) -> buf.writeItem((ItemStack) o));
+                                                     ^
+  symbol:   method writeItem(ItemStack)
+  location: variable buf of type FriendlyByteBuf
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:119: error: cannot find symbol
+        con.send(new ServerboundCustomPayloadPacket(buildFromClassName(packetType.getClass()), createBufferFromVArgs(args)));
+                     ^
+  symbol:   class ServerboundCustomPayloadPacket
+  location: class ModNetworking
+/home/runner/work/p/p/RoundaboutModPort-master/common/src/main/java/net/zetalasis/networking/packet/impl/ModNetworking.java:128: error: cannot find symbol
+            con.send(new ClientboundCustomPayloadPacket(
+                         ^
+  symbol:   class ClientboundCustomPayloadPacket
+  location: class ModNetworking
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+481 errors
+
+> Task :common:compileJava FAILED
+> Task :common:processResources
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':common:compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 2m 16s
+12 actionable tasks: 12 executed
+exit code: 1
