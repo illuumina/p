@@ -64,7 +64,7 @@ public final class WhitesnakeDisguiseRenderer
         if (entity.isDisguiseMining()) entity.swingingArm = InteractionHand.MAIN_HAND;
         super.render(entity, yaw, partialTick, poseStack, buffers, packedLight);
         entity.swingingArm = previousSwingingArm;
-        renderNameTag(entity, Component.literal(entity.getDisguiseName()), poseStack, buffers, packedLight);
+        renderNameTag(entity, Component.literal(entity.getDisguiseName()), poseStack, buffers, packedLight, partialTick);
     }
 
     @Override
@@ -100,19 +100,8 @@ public final class WhitesnakeDisguiseRenderer
     }
 
     private SkinData getSkin(WhitesnakeEntity entity) {
-        GameProfile profile = entity.getDisguiseProfile();
-        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultSkin(), false);
-        UUID id = profile.getId();
-        SkinData current = skins.computeIfAbsent(id, ignored -> new SkinData(
-                DefaultPlayerSkin.getDefaultSkin(id), "slim".equals(DefaultPlayerSkin.getSkinModelName(id))));
-        if (requestedSkins.add(id)) {
-            Minecraft.getInstance().getSkinManager().registerSkins(profile, (type, location, texture) -> {
-                if (type == MinecraftProfileTexture.Type.SKIN) {
-                    skins.put(id, new SkinData(location, "slim".equals(texture.getMetadata("model"))));
-                }
-            }, false);
-        }
-        return current;
+        net.hydra.jojomod.util.SkinUtil.SkinData skin = net.hydra.jojomod.util.SkinUtil.getSkin(entity.getDisguiseProfile());
+        return new SkinData(skin.texture(), skin.slim());
     }
 
     private static ItemStack heldItem(WhitesnakeEntity entity) {

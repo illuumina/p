@@ -4877,19 +4877,12 @@ public class MainUtil {
             }
         }
         if (player.getGameProfile() != null) {
-            if (!player.getGameProfile().isComplete()) {
+            if (!(player.getGameProfile().getId() != null && player.getGameProfile().getName() != null)) {
                 return ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "textures/stand/green_day/part_four_green_day.png");
             } else {
                 final Minecraft minecraft = Minecraft.getInstance();
                 SkinManager skinManager = minecraft.getSkinManager();
-                final Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> loadSkinFromCache = skinManager
-                        .getInsecureSkinInformation(player.getGameProfile()); // returned map may or may not be typed
-                if (loadSkinFromCache.containsKey(MinecraftProfileTexture.Type.SKIN)) {
-                    return skinManager.registerTexture(loadSkinFromCache.get(MinecraftProfileTexture.Type.SKIN),
-                            MinecraftProfileTexture.Type.SKIN);
-                } else {
-                    return DefaultPlayerSkin.getDefaultSkin(player.getGameProfile().getId());
-                }
+                return skinManager.getInsecureSkin(player.getGameProfile()).texture();
             }
         }
 
@@ -4901,19 +4894,12 @@ public class MainUtil {
         if (player instanceof AbstractClientPlayer lpe) {
             IPlayerEntity pl = ((IPlayerEntity) player);
             if (player.getGameProfile() != null) {
-                if (!player.getGameProfile().isComplete()) {
+                if (!(player.getGameProfile().getId() != null && player.getGameProfile().getName() != null)) {
                     return ResourceLocation.fromNamespaceAndPath(Roundabout.MOD_ID, "textures/stand/green_day/part_four_green_day.png");
                 } else {
                     final Minecraft minecraft = Minecraft.getInstance();
                     SkinManager skinManager = minecraft.getSkinManager();
-                    final Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> loadSkinFromCache = skinManager
-                            .getInsecureSkinInformation(player.getGameProfile()); // returned map may or may not be typed
-                    if (loadSkinFromCache.containsKey(MinecraftProfileTexture.Type.SKIN)) {
-                        return skinManager.registerTexture(loadSkinFromCache.get(MinecraftProfileTexture.Type.SKIN),
-                                MinecraftProfileTexture.Type.SKIN);
-                    } else {
-                        return DefaultPlayerSkin.getDefaultSkin(player.getGameProfile().getId());
-                    }
+                    return skinManager.getInsecureSkin(player.getGameProfile()).texture();
                 }
             }
         }

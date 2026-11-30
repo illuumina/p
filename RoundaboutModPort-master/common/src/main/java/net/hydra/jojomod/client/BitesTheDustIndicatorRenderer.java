@@ -33,7 +33,7 @@ public final class BitesTheDustIndicatorRenderer {
     public static void renderHost(LivingEntity LE, PoseStack matrixStack, MultiBufferSource bufferSource, EntityRenderDispatcher renderDispatcher) {
         matrixStack.pushPose();
 
-        float height = (LE.getNameTagOffsetY() + 0.275F);
+        float height = ((LE.getBbHeight() + 0.5F) + 0.275F);
 
         // Orient the texture
         matrixStack.scale(1, 1, 1);
@@ -42,7 +42,7 @@ public final class BitesTheDustIndicatorRenderer {
         matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F));
 
         // Draw flat quad here
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_PLANTED)).color(1.0f, 1.0f, 1.0f, 1.0f);
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_PLANTED)).setColor(1.0f, 1.0f, 1.0f, 1.0f);
         Matrix4f matrix = matrixStack.last().pose();
         Matrix3f normal = matrixStack.last().normal();
 
@@ -58,7 +58,7 @@ public final class BitesTheDustIndicatorRenderer {
     public static void renderTarget(LivingEntity LE, PoseStack matrixStack, MultiBufferSource bufferSource, EntityRenderDispatcher renderDispatcher) {
         matrixStack.pushPose();
 
-        float height = (LE.getNameTagOffsetY() + 0.275F);
+        float height = ((LE.getBbHeight() + 0.5F) + 0.275F);
 
         // Orient the texture
         matrixStack.scale(1, 1, 1);
@@ -67,7 +67,7 @@ public final class BitesTheDustIndicatorRenderer {
         matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F));
 
         // Draw flat quad here
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_TARGET)).color(1.0f, 1.0f, 1.0f, 1.0f);
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BITES_THE_DUST_TARGET)).setColor(1.0f, 1.0f, 1.0f, 1.0f);
         Matrix4f matrix = matrixStack.last().pose();
         Matrix3f normal = matrixStack.last().normal();
 

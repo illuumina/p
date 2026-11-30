@@ -55,17 +55,12 @@ public class SeperatedArmSlimRenderer extends StandRenderer<SeperatedArmSlimEnti
     }
 
     private ResourceLocation getSkin(GameProfile gameProfile) {
-        if (!gameProfile.isComplete()) {
+        if (!(gameProfile.getId() != null && gameProfile.getName() != null)) {
             return PART_FIVE_GREEN_DAY;
         } else {
             final Minecraft minecraft = Minecraft.getInstance();
             SkinManager skinManager = minecraft.getSkinManager();
-            final Map<MinecraftProfileTexture.Type, MinecraftProfileTexture> loadSkinFromCache = skinManager.getInsecureSkinInformation(gameProfile); // returned map may or may not be typed
-            if (loadSkinFromCache.containsKey(MinecraftProfileTexture.Type.SKIN)) {
-                return skinManager.registerTexture(loadSkinFromCache.get(MinecraftProfileTexture.Type.SKIN), MinecraftProfileTexture.Type.SKIN);
-            } else {
-                return DefaultPlayerSkin.getDefaultSkin(gameProfile.getId());
-            }
+            return skinManager.getInsecureSkin(gameProfile).texture();
         }
     }
 

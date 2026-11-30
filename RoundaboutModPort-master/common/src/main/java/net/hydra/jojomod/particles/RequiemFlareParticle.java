@@ -92,10 +92,12 @@ public class RequiemFlareParticle extends TextureSheetParticle {
         RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
 
         Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder builder = tesselator.getBuilder();
-        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
+        BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
         super.render(builder, camera, partialTicks);
-        tesselator.end();
+        com.mojang.blaze3d.vertex.MeshData mesh = builder.build();
+        if (mesh != null) {
+            com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(mesh);
+        }
 
         RenderSystem.defaultBlendFunc();
         RenderSystem.depthMask(true);

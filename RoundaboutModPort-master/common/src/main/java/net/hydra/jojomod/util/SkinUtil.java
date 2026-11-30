@@ -22,20 +22,9 @@ public class SkinUtil {
     }
 
     static public SkinData getSkin(GameProfile profile) {
-
-        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultSkin(), false);
-        UUID id = profile.getId();
-        SkinData current = skins.computeIfAbsent(id, ignored -> new SkinData(
-                DefaultPlayerSkin.getDefaultSkin(id), "slim".equals(DefaultPlayerSkin.getSkinModelName(id))));
-        if (requestedSkins.add(id)) {
-            Minecraft.getInstance().getSkinManager().registerSkins(profile, (type, location, texture) -> {
-                if (type == MinecraftProfileTexture.Type.SKIN) {
-                    skins.put(id, new SkinData(location, "slim".equals(texture.getMetadata("model"))));
-                }
-            }, false);
-        }
-        return current;
+        if (profile == null) return new SkinData(DefaultPlayerSkin.getDefaultTexture(), false);
+        net.minecraft.client.resources.PlayerSkin skin = Minecraft.getInstance().getSkinManager().getInsecureSkin(profile);
+        return new SkinData(skin.texture(), skin.model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM);
     }
-
 
 }

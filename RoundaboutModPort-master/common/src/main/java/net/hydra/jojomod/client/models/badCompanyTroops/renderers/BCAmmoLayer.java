@@ -60,7 +60,7 @@ public class BCAmmoLayer<T extends BCTroop, M extends StandModel<T>> extends Ren
 
             matrixStack.pushPose();
 
-            float height = (mobEntity.getNameTagOffsetY() + 0.275F);
+            float height = ((mobEntity.getBbHeight() + 0.5F) + 0.275F);
 
             // Orient the texture
             matrixStack.scale(1, 1, 1);
@@ -69,7 +69,7 @@ public class BCAmmoLayer<T extends BCTroop, M extends StandModel<T>> extends Ren
             matrixStack.mulPose(Axis.YP.rotationDegrees(180.0F));
 
             // Draw flat quad here
-            VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BAD_COMPANY_AMMUNITION)).color(1.0f, 1.0f, 1.0f, 0.6f);
+            VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.entityTranslucent(StandIcons.BAD_COMPANY_AMMUNITION)).setColor(1.0f, 1.0f, 1.0f, 0.6f);
             Matrix4f matrix = matrixStack.last().pose();
             Matrix3f normal = matrixStack.last().normal();
 

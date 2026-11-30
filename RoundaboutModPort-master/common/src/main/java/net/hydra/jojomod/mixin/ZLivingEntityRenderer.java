@@ -467,7 +467,7 @@ public abstract class ZLivingEntityRenderer<T extends LivingEntity, M extends En
                     String disguiseName = profile.getName();
                     if (disguiseName != null && !disguiseName.isEmpty()) {
                         float targetY = (entity.isCrouching() ? 2.0F : 2.3F);
-                        float yDiff = targetY - entity.getNameTagOffsetY();
+                        float yDiff = targetY - (entity.getBbHeight() + 0.5F);
 
                         poseStack.pushPose();
                         poseStack.translate(0.0D, yDiff, 0.0D);

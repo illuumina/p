@@ -48,7 +48,7 @@ public class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel<But
             }
             @Override
             public float[] getColor(Butterfly entity) {
-                return entity.getBodyColor().getTextureDiffuseColors();
+                return rdbt$rgb(entity.getBodyColor());
             }
         }));
 
@@ -59,7 +59,7 @@ public class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel<But
             }
             @Override
             public float[] getColor(Butterfly entity) {
-                return entity.getInnerWingColor().getTextureDiffuseColors();
+                return rdbt$rgb(entity.getInnerWingColor());
             }
         }));
 
@@ -70,7 +70,7 @@ public class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel<But
             }
             @Override
             public float[] getColor(Butterfly entity) {
-                return entity.getOuterWingColor().getTextureDiffuseColors();
+                return rdbt$rgb(entity.getOuterWingColor());
             }
         }));
     }
@@ -83,5 +83,10 @@ public class ButterflyRenderer extends MobRenderer<Butterfly, ButterflyModel<But
     public interface TextureAndColorProvider {
         ResourceLocation getTexture(Butterfly entity);
         float[] getColor(Butterfly entity);
+    }
+
+    private static float[] rdbt$rgb(net.minecraft.world.item.DyeColor color) {
+        int argb = color.getTextureDiffuseColor();
+        return new float[]{(argb >> 16 & 255) / 255.0F, (argb >> 8 & 255) / 255.0F, (argb & 255) / 255.0F};
     }
 }

@@ -130,13 +130,13 @@ public class StrayCatEntity extends TamableAnimal implements RangedAttackMob {
         return false;
     }
 
-    @Override
+    // Entity#getNameTagOffsetY was removed in 1.21 (name tags use entity attachments); kept for callers only.
     public float getNameTagOffsetY() {
         if (getPotted()) {
-            return super.getNameTagOffsetY() + 0.25f;
+            return (super.getBbHeight() + 0.5F) + 0.25f;
         }
 
-        return super.getNameTagOffsetY();
+        return (super.getBbHeight() + 0.5F);
     }
 
     public final AnimationState idle = new AnimationState();
