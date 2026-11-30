@@ -9,6 +9,7 @@ import net.hydra.jojomod.block.ModBlocks;
 import net.hydra.jojomod.client.ClientUtil;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BannerRenderer;
@@ -56,7 +57,7 @@ public class AchtungBannerRendererMixin {
                                        MultiBufferSource $$3, int $$4, int $$5, CallbackInfo ci) {
         if (ClientUtil.getThrowFadeToTheEther() != 1){
             ci.cancel();
-            List<Pair<Holder<BannerPattern>, DyeColor>> $$6 = $$0.getPatterns();
+            BannerPatternLayers $$6 = $$0.getPatterns();
             float $$7 = 0.6666667F;
             boolean $$8 = $$0.getLevel() == null;
             $$2.pushPose();
@@ -91,13 +92,13 @@ public class AchtungBannerRendererMixin {
             float $$16 = ((float)Math.floorMod((long)($$15.getX() * 7 + $$15.getY() * 9 + $$15.getZ() * 13) + $$9, 100L) + $$1) / 100.0F;
             this.flag.xRot = (-0.0125F + 0.01F * Mth.cos((float) (Math.PI * 2) * $$16)) * (float) Math.PI;
             this.flag.y = -32.0F;
-            renderPatterns($$2, $$3, $$4, $$5, this.flag, ModelBakery.BANNER_BASE, true, $$6);
+            renderPatterns($$2, $$3, $$4, $$5, this.flag, ModelBakery.BANNER_BASE, true, $$0.getBaseColor(), $$6);
             $$2.popPose();
             $$2.popPose();
         }
     }
 
-    @Inject(method = "renderPatterns(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/resources/model/Material;ZLjava/util/List;Z)V", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "renderPatterns(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/resources/model/Material;ZLnet/minecraft/world/item/DyeColor;Lnet/minecraft/world/level/block/entity/BannerPatternLayers;Z)V", at = @At("HEAD"), cancellable = true)
     private static void roundabout$renderPatterns(PoseStack $$0,
                                                   MultiBufferSource $$1,
                                                   int $$2,
@@ -105,22 +106,27 @@ public class AchtungBannerRendererMixin {
                                                   ModelPart $$4,
                                                   Material $$5,
                                                   boolean $$6,
-                                                  List<Pair<Holder<BannerPattern>, DyeColor>> $$7,
-                                                  boolean $$8, CallbackInfo ci) {
+                                                  DyeColor $$7,
+                                                  BannerPatternLayers $$8,
+                                                  boolean $$9, CallbackInfo ci) {
         if (ClientUtil.getThrowFadeToTheEther() != 1) {
             ci.cancel();
-            $$4.render($$0, $$5.buffer($$1, RenderType::entityTranslucent, $$8), $$2, $$3);
+            $$4.render($$0, $$5.buffer($$1, RenderType::entityTranslucent, $$9), $$2, $$3);
+            roundabout$renderTranslucentLayer($$0, $$1, $$2, $$3, $$4, $$6 ? ModelBakery.BANNER_BASE : ModelBakery.SHIELD_BASE, $$7);
 
-            for (int $$9 = 0; $$9 < 17 && $$9 < $$7.size(); $$9++) {
-                Pair<Holder<BannerPattern>, DyeColor> $$10 = $$7.get($$9);
-                float[] $$11 = $$10.getSecond().getTextureDiffuseColors();
-                $$10.getFirst()
-                        .unwrapKey()
-                        .map($$1x -> $$6 ? Sheets.getBannerMaterial((ResourceKey<BannerPattern>)$$1x) : Sheets.getShieldMaterial((ResourceKey<BannerPattern>)$$1x))
-                        .ifPresent($$6x -> $$4.render($$0, $$6x.buffer($$1, RenderType::entityTranslucent), $$2, $$3, $$11[0], $$11[1], $$11[2], 1.0F));
+            for (int $$10 = 0; $$10 < 16 && $$10 < $$8.layers().size(); $$10++) {
+                BannerPatternLayers.Layer $$11 = $$8.layers().get($$10);
+                Material $$12 = $$6 ? Sheets.getBannerMaterial($$11.pattern()) : Sheets.getShieldMaterial($$11.pattern());
+                roundabout$renderTranslucentLayer($$0, $$1, $$2, $$3, $$4, $$12, $$11.color());
             }
         }
     }
+
+    @Unique
+    private static void roundabout$renderTranslucentLayer(PoseStack $$0, MultiBufferSource $$1, int $$2, int $$3, ModelPart $$4, Material $$5, DyeColor $$6) {
+        $$4.render($$0, $$5.buffer($$1, RenderType::entityTranslucent), $$2, $$3, $$6.getTextureDiffuseColor());
+    }
+
     /**Shadows, ignore
      * -------------------------------------------------------------------------------------------------------------
      * */
@@ -137,7 +143,7 @@ public class AchtungBannerRendererMixin {
     private ModelPart bar;
     @Shadow
     public static void renderPatterns(
-            PoseStack $$0, MultiBufferSource $$1, int $$2, int $$3, ModelPart $$4, Material $$5, boolean $$6, List<Pair<Holder<BannerPattern>, DyeColor>> $$7
+            PoseStack $$0, MultiBufferSource $$1, int $$2, int $$3, ModelPart $$4, Material $$5, boolean $$6, DyeColor $$7, BannerPatternLayers $$8
     ) {
     }
 }

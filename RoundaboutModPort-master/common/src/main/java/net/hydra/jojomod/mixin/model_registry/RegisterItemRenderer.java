@@ -50,11 +50,11 @@ public abstract class RegisterItemRenderer implements IItemRenderer {
                 return this.itemModelShaper.getModelManager().getModel(ModItemModels.WORTHY_BOW);
             }
         } if ($$0.is(Items.CROSSBOW) && $$2 !=null){
-            if (CrossbowItem.containsChargedProjectile($$0,ModItems.STAND_ARROW)){
+            if (roundabout$chargedWith($$0, ModItems.STAND_ARROW)){
                 return this.itemModelShaper.getModelManager().getModel(ModItemModels.STAND_ARROW_CROSSBOW);
-            } else if (CrossbowItem.containsChargedProjectile($$0,ModItems.STAND_BEETLE_ARROW)){
+            } else if (roundabout$chargedWith($$0, ModItems.STAND_BEETLE_ARROW)){
                 return this.itemModelShaper.getModelManager().getModel(ModItemModels.STAND_BEETLE_CROSSBOW);
-            } else if (CrossbowItem.containsChargedProjectile($$0,ModItems.WORTHY_ARROW)){
+            } else if (roundabout$chargedWith($$0, ModItems.WORTHY_ARROW)){
                 return this.itemModelShaper.getModelManager().getModel(ModItemModels.STAND_WORTHY_CROSSBOW);
             }
         }
@@ -64,7 +64,7 @@ public abstract class RegisterItemRenderer implements IItemRenderer {
                     return this.itemModelShaper.getModelManager().getModel(ModItemModels.IRON_BALL_CROSSBOW_LOADED);
                 } else {
                     if ($$2.isUsingItem() && $$2.getUseItem() == $$0){
-                        float charge = (float) ($$0.getUseDuration($$2) - $$2.getUseItemRemainingTicks()) / (float) IronBallCrossbowItem.getChargeDuration($$0);
+                        float charge = (float) ($$0.getUseDuration($$2) - $$2.getUseItemRemainingTicks()) / (float) IronBallCrossbowItem.getChargeDuration($$0, $$2);
                         if (charge > 1.0) {
                             return this.itemModelShaper.getModelManager().getModel(ModItemModels.IRON_BALL_CROSSBOW_PULLING_2);
                         } else if (charge > 0.58) {
@@ -271,4 +271,10 @@ public abstract class RegisterItemRenderer implements IItemRenderer {
     }
 
 
+
+    @org.spongepowered.asm.mixin.Unique
+    private static boolean roundabout$chargedWith(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.Item item) {
+        net.minecraft.world.item.component.ChargedProjectiles charged = stack.get(net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES);
+        return charged != null && charged.contains(item);
+    }
 }

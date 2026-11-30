@@ -31,7 +31,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.DyeableArmorItem;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.FastColor;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.armortrim.ArmorTrim;
 import org.spongepowered.asm.mixin.Unique;
@@ -136,33 +140,17 @@ public class HumanoidLikeArmorLayer<T extends JojoNPC, M extends PlayerLikeModel
                     usethis = model2;
                 }
                 boolean flag = this.usesInnerModel(slot);
-                if (Objects.equals(ModPacketHandler.PLATFORM_ACCESS.getPlatformName(), "Forge") && armorItem instanceof net.minecraft.world.item.DyeableLeatherItem){
-                    int i = ((net.minecraft.world.item.DyeableLeatherItem)armorItem).getColor(itemStack);
-                    float f = (float)(i >> 16 & 255) / 255.0F;
-                    float f1 = (float)(i >> 8 & 255) / 255.0F;
-                    float f2 = (float)(i & 255) / 255.0F;
-
-                    this.renderModel($$0, $$1, $$4, armorItem, usethis, flag, f, f1, f2, null,
-                            entity, itemStack, slot
-                    );
-                } else if (armorItem instanceof DyeableArmorItem $$10) {
-                    int $$11 = $$10.getColor(itemStack);
-                    float $$12 = (float)($$11 >> 16 & 0xFF) / 255.0F;
-                    float $$13 = (float)($$11 >> 8 & 0xFF) / 255.0F;
-                    float $$14 = (float)($$11 & 0xFF) / 255.0F;
-                    this.renderModel($$0, $$1, $$4, armorItem, usethis, flag, $$12, $$13, $$14, null,
-                            entity, itemStack, slot
-                            );
-                    this.renderModel($$0, $$1, $$4, armorItem, usethis, flag, 1.0F, 1.0F, 1.0F, "overlay",
-                            entity, itemStack, slot
-                            );
-                } else {
-                    this.renderModel($$0, $$1, $$4, armorItem, usethis, flag, 1.0F, 1.0F, 1.0F, null,
-                            entity, itemStack, slot
-                            );
+                ArmorMaterial armorMaterial = armorItem.getMaterial().value();
+                int dyeColor = itemStack.is(ItemTags.DYEABLE) ? DyedItemColor.getOrDefault(itemStack, -6265536) : -1;
+                for (ArmorMaterial.Layer layer : armorMaterial.layers()) {
+                    int layerColor = layer.dyeable() ? FastColor.ARGB32.opaque(dyeColor) : -1;
+                    this.renderModel($$0, $$1, $$4, usethis, layerColor, layer.texture(flag));
                 }
 
-                ArmorTrim.getTrim(entity.level().registryAccess(), itemStack).ifPresent($$6x -> this.renderTrim(armorItem.getMaterial(), $$0, $$1, $$4, $$6x, model, flag));
+                ArmorTrim armorTrim = itemStack.get(DataComponents.TRIM);
+                if (armorTrim != null) {
+                    this.renderTrim(armorItem.getMaterial(), $$0, $$1, $$4, armorTrim, model, flag);
+                }
                 if (itemStack.hasFoil()) {
                     this.renderGlint($$0, $$1, $$4, model);
                 }
@@ -220,32 +208,14 @@ public class HumanoidLikeArmorLayer<T extends JojoNPC, M extends PlayerLikeModel
         }
     }
 
-    private void renderModel(
-            PoseStack $$0, MultiBufferSource $$1, int $$2, ArmorItem $$3, Model $$4, boolean $$5, float $$6, float $$7, float $$8, @Nullable String $$9,
-            Entity ent, ItemStack stack, EquipmentSlot slot
-    ) {
-        if (Objects.equals(ModPacketHandler.PLATFORM_ACCESS.getPlatformName(), "Forge")) {
-            ResourceLocation rl = getArmorResource(ent,stack,slot,$$9);
-            if (rl != null){
-                renderModel($$0,$$1,$$2,$$3,$$4,$$5,$$6,$$7,$$8,rl);
-            } else {
-                VertexConsumer $$10 = $$1.getBuffer(RenderType.armorCutoutNoCull(this.getArmorLocation($$3, $$5, $$9)));
-                $$4.renderToBuffer($$0, $$10, $$2, OverlayTexture.NO_OVERLAY, net.hydra.jojomod.util.ColorUtil.argb($$6, $$7, $$8, 1.0F));
-            }
-        } else {
-            VertexConsumer $$10 = $$1.getBuffer(RenderType.armorCutoutNoCull(this.getArmorLocation($$3, $$5, $$9)));
-            $$4.renderToBuffer($$0, $$10, $$2, OverlayTexture.NO_OVERLAY, net.hydra.jojomod.util.ColorUtil.argb($$6, $$7, $$8, 1.0F));
-        }
+    private void renderModel(PoseStack $$0, MultiBufferSource $$1, int $$2, net.minecraft.client.model.Model $$3, int $$4, ResourceLocation $$5) {
+        VertexConsumer $$6 = $$1.getBuffer(RenderType.armorCutoutNoCull($$5));
+        $$3.renderToBuffer($$0, $$6, $$2, OverlayTexture.NO_OVERLAY, $$4);
     }
 
-    private void renderModel(PoseStack p_289664_, MultiBufferSource p_289689_, int p_289681_, ArmorItem p_289650_, net.minecraft.client.model.Model p_289658_, boolean p_289668_, float p_289678_, float p_289674_, float p_289693_, ResourceLocation armorResource) {
-        VertexConsumer vertexconsumer = p_289689_.getBuffer(RenderType.armorCutoutNoCull(armorResource));
-        p_289658_.renderToBuffer(p_289664_, vertexconsumer, p_289681_, OverlayTexture.NO_OVERLAY, net.hydra.jojomod.util.ColorUtil.argb(p_289678_, p_289674_, p_289693_, 1.0F));
-    }
-
-    private void renderTrim(ArmorMaterial $$0, PoseStack $$1, MultiBufferSource $$2, int $$3, ArmorTrim $$4, A $$5, boolean $$6) {
+    private void renderTrim(Holder<ArmorMaterial> $$0, PoseStack $$1, MultiBufferSource $$2, int $$3, ArmorTrim $$4, A $$5, boolean $$6) {
         TextureAtlasSprite $$7 = this.armorTrimAtlas.getSprite($$6 ? $$4.innerTexture($$0) : $$4.outerTexture($$0));
-        VertexConsumer $$8 = $$7.wrap($$2.getBuffer(Sheets.armorTrimsSheet()));
+        VertexConsumer $$8 = $$7.wrap($$2.getBuffer(Sheets.armorTrimsSheet($$4.pattern().value().decal())));
         $$5.renderToBuffer($$1, $$8, $$3, OverlayTexture.NO_OVERLAY, -1);
     }
 
@@ -259,31 +229,5 @@ public class HumanoidLikeArmorLayer<T extends JojoNPC, M extends PlayerLikeModel
 
     private boolean usesInnerModel(EquipmentSlot $$0) {
         return $$0 == EquipmentSlot.LEGS;
-    }
-
-    private ResourceLocation getArmorLocation(ArmorItem $$0, boolean $$1, @Nullable String $$2) {
-        String $$3 = "textures/models/armor/" + $$0.getMaterial().getName() + "_layer_" + ($$1 ? 2 : 1) + ($$2 == null ? "" : "_" + $$2) + ".png";
-        return ARMOR_LOCATION_CACHE.computeIfAbsent($$3, ResourceLocation::parse);
-    }
-    public ResourceLocation getArmorResource(net.minecraft.world.entity.Entity entity, ItemStack stack, EquipmentSlot slot, @Nullable String type) {
-            ArmorItem item = (ArmorItem) stack.getItem();
-            String texture = item.getMaterial().getName();
-            String domain = "minecraft";
-            int idx = texture.indexOf(':');
-            if (idx != -1) {
-                domain = texture.substring(0, idx);
-                texture = texture.substring(idx + 1);
-            }
-            String s1 = String.format(java.util.Locale.ROOT, "%s:textures/models/armor/%s_layer_%d%s.png", domain, texture, (usesInnerModel(slot) ? 2 : 1), type == null ? "" : String.format(java.util.Locale.ROOT, "_%s", type));
-
-            s1 = ClientPlatform.PLATFORM_ACCESS_CLIENT.getArmorTexture(entity,stack,s1,slot,type);
-            ResourceLocation resourcelocation = ARMOR_LOCATION_CACHE.get(s1);
-
-            if (resourcelocation == null && s1 != null) {
-                resourcelocation = ResourceLocation.parse(s1);
-                ARMOR_LOCATION_CACHE.put(s1, resourcelocation);
-            }
-
-            return resourcelocation;
     }
 }
