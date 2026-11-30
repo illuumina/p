@@ -97,3 +97,25 @@ To test in game:
   but not for Smite, which checks the entity type tag only.
 - Screens draw their background from `render()` and override `renderBackground` with nothing, so it is not drawn twice.
 
+
+## 16_vertex_builder.py to 19_networking.py (written without a compile; verify with the next CI run)
+
+- **Vertex builder (16):** `Tesselator#begin` returns the builder, drawing goes through `util/BufferUtil` (skips empty builders).
+  `POSITION_COLOR_TEX` and `getPositionColorTexShader` are gone, so vanilla users switched to `POSITION_TEX_COLOR`; the custom core
+  shaders keep Position, Color, UV0 through `RCoreVertexFormats`. `TimeStopParticleEngine` was rewritten for
+  `ParticleEngine#render(LightTexture, Camera, float)` and no longer touches the model view stack. The `getBuffer(...).color(...)`
+  calls before any vertex were removed.
+- **Skins (17):** `PlayerSkin` based. `HandRenderer` now always uses the translucent render type (it used cutout for the default skin).
+- **Misc (18):** glass checks use `BlockTypeUtil.isGlass`, which excludes ice, slime and honey. Step height is the `STEP_HEIGHT`
+  attribute set in constructors, so it throws if a mob's attribute supplier lacks it. Name tag reads use `getBbHeight() + 0.5F`.
+- **Networking (19):** common side only. `RoundaboutPayloads.C2S` / `.S2C` must be registered by each loader (Fabric:
+  `PayloadTypeRegistry.playC2S/playS2C().register(TYPE, CODEC)` plus a receiver calling `ModNetworking.handleC2S/handleS2C`;
+  NeoForge: `RegisterPayloadHandlersEvent`). Messages whose name contains `thread_hop` used to run on the network thread; loader
+  receivers run on the main thread, so that shortcut is gone.
+
+Not done, needs a decision or a rewrite:
+- Ride offsets: `getMyRidingOffset` / `getPassengersRidingOffset` overrides, the gravity mixins that shadow them, and the
+  `getNameTagOffsetY` mixin and override (these now live in entity attachments, `getVehicleAttachmentPoint` and friends).
+- Stereo jukebox and music discs: `RecordItem` is gone (discs use `JUKEBOX_PLAYABLE` and `JukeboxSong`), so `StereoBlockEntity`,
+  `StereoBlock`, `MusicDiscController`, `StereoRecordItem` and the Fabric/Forge disc registration need a rewrite.
+- Particle options still use `ParticleOptions.Deserializer` (`ColorParticleOptions`, `GESkinCrackParticleOptions`); 1.21 wants a `MapCodec` and `StreamCodec`.

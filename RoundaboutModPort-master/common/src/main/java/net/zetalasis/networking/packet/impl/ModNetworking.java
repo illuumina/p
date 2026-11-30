@@ -1,5 +1,11 @@
 package net.zetalasis.networking.packet.impl;
 
+import net.zetalasis.networking.packet.api.args.s2c.PacketArgsS2C;
+import net.zetalasis.networking.packet.api.args.c2s.PacketArgsC2S;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.Minecraft;
 import io.netty.buffer.Unpooled;
 import net.hydra.jojomod.Roundabout;
 import net.hydra.jojomod.client.ClientUtil;
@@ -12,8 +18,8 @@ import net.zetalasis.networking.packet.api.args.s2c.AbstractBaseS2CPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.Connection;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.protocol.game.ClientboundCustomPayloadPacket;
-import net.minecraft.network.protocol.game.ServerboundCustomPayloadPacket;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
+import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -38,22 +44,22 @@ public class ModNetworking {
     }
 
     static {
-        DECODERS.put(Integer.class, FriendlyByteBuf::readInt);
-        DECODERS.put(Long.class, FriendlyByteBuf::readLong);
-        DECODERS.put(Float.class, FriendlyByteBuf::readFloat);
-        DECODERS.put(Double.class, FriendlyByteBuf::readDouble);
-        DECODERS.put(Boolean.class, FriendlyByteBuf::readBoolean);
-        DECODERS.put(Byte.class, FriendlyByteBuf::readByte);
-        DECODERS.put(Short.class, FriendlyByteBuf::readShort);
-        DECODERS.put(String.class, FriendlyByteBuf::readUtf);
-        DECODERS.put(UUID.class, FriendlyByteBuf::readUUID);
-        DECODERS.put(ResourceLocation.class, FriendlyByteBuf::readResourceLocation);
-        DECODERS.put(BlockPos.MutableBlockPos.class, FriendlyByteBuf::readBlockPos);
-        DECODERS.put(BlockPos.class, FriendlyByteBuf::readBlockPos);
-        DECODERS.put(Vector3f.class, FriendlyByteBuf::readVector3f);
-        DECODERS.put(ItemStack.class, FriendlyByteBuf::readItem);
-        DECODERS.put(BlockHitResult.class, FriendlyByteBuf::readBlockHitResult);
-        DECODERS.put(CompoundTag.class, FriendlyByteBuf::readNbt);
+        DECODERS.put(Integer.class, buf -> buf.readInt());
+        DECODERS.put(Long.class, buf -> buf.readLong());
+        DECODERS.put(Float.class, buf -> buf.readFloat());
+        DECODERS.put(Double.class, buf -> buf.readDouble());
+        DECODERS.put(Boolean.class, buf -> buf.readBoolean());
+        DECODERS.put(Byte.class, buf -> buf.readByte());
+        DECODERS.put(Short.class, buf -> buf.readShort());
+        DECODERS.put(String.class, buf -> buf.readUtf());
+        DECODERS.put(UUID.class, buf -> buf.readUUID());
+        DECODERS.put(ResourceLocation.class, buf -> buf.readResourceLocation());
+        DECODERS.put(BlockPos.MutableBlockPos.class, buf -> buf.readBlockPos());
+        DECODERS.put(BlockPos.class, buf -> buf.readBlockPos());
+        DECODERS.put(Vector3f.class, buf -> buf.readVector3f());
+        DECODERS.put(ItemStack.class, buf -> ItemStack.OPTIONAL_STREAM_CODEC.decode(asRegistryBuf(buf)));
+        DECODERS.put(BlockHitResult.class, buf -> buf.readBlockHitResult());
+        DECODERS.put(CompoundTag.class, buf -> buf.readNbt());
 
         ENCODERS.put(Integer.class, (buf, o) -> buf.writeInt((Integer) o));
         ENCODERS.put(int.class, (buf, o) -> buf.writeInt((Integer) o));
@@ -76,7 +82,7 @@ public class ModNetworking {
         ENCODERS.put(ResourceLocation.class, (buf, o) -> buf.writeResourceLocation((ResourceLocation) o));
         ENCODERS.put(BlockPos.MutableBlockPos.class, (buf, o) -> buf.writeBlockPos((BlockPos) o));
         ENCODERS.put(BlockPos.class, (buf, o) -> buf.writeBlockPos((BlockPos) o));
-        ENCODERS.put(ItemStack.class, (buf, o) -> buf.writeItem((ItemStack) o));
+        ENCODERS.put(ItemStack.class, (buf, o) -> ItemStack.OPTIONAL_STREAM_CODEC.encode(asRegistryBuf(buf), (ItemStack) o));
         ENCODERS.put(Vector3f.class, (buf, o) -> buf.writeVector3f((Vector3f)o));
         ENCODERS.put(BlockHitResult.class, (buf, o) -> buf.writeBlockHitResult((BlockHitResult) o));
         ENCODERS.put(CompoundTag.class, (buf, o) -> buf.writeNbt((CompoundTag) o));
@@ -116,7 +122,7 @@ public class ModNetworking {
         if (con == null)
             return;
 
-        con.send(new ServerboundCustomPayloadPacket(buildFromClassName(packetType.getClass()), createBufferFromVArgs(args)));
+        con.send(new ServerboundCustomPayloadPacket(new RoundaboutPayloads.C2S(args)));
     }
 
     public static <T extends AbstractBaseS2CPacket> void send(T packetType, ServerPlayer recipient, Object... args) {
@@ -125,10 +131,7 @@ public class ModNetworking {
             if (con == null)
                 return;
 
-            con.send(new ClientboundCustomPayloadPacket(
-                    buildFromClassName(packetType.getClass()),
-                    createBufferFromVArgs(args)
-            ));
+            con.send(new ClientboundCustomPayloadPacket(new RoundaboutPayloads.S2C(args)));
         }
     }
 
@@ -163,20 +166,13 @@ public class ModNetworking {
         return sig.toString();
     }
 
-    private static FriendlyByteBuf createBufferFromVArgs(Object... args) {
-        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-
-        // type metadata
+    /** Writes the signature, then each value. Used by the payload codecs. */
+    public static void writeVArgs(FriendlyByteBuf buf, Object... args) {
         buf.writeUtf(generateSignature(args));
 
-        // actual params
         for (Object arg : args) {
             encodeValue(buf, arg);
         }
-
-        // final buffer looks like:
-        // ["Ljava/lang/String;IJD", "Hello", 42, 10000000000L, 3.14]
-        return buf;
     }
 
     public static Object[] decodeBufferToVArgs(FriendlyByteBuf buf) {
@@ -219,5 +215,31 @@ public class ModNetworking {
     public static @Nullable AbstractBaseS2CPacket getS2C(ResourceLocation location)
     {
         return registrarS2C.get(location);
+    }
+
+    /** Server-side entry point. The loader's C2S receiver calls this on the server thread. */
+    public static void handleC2S(ServerGamePacketListenerImpl handler, Object[] vargs) {
+        AbstractBaseC2SPacket p = getC2S(RoundaboutPayloads.C2S.TYPE.id());
+        if (p == null) {
+            return;
+        }
+        ServerPlayer sender = handler.player;
+        p.handle(new PacketArgsC2S(sender.server, sender, handler, vargs), new FriendlyByteBuf(Unpooled.EMPTY_BUFFER));
+    }
+
+    /** Client-side entry point. The loader's S2C receiver calls this on the client thread. */
+    public static void handleS2C(ClientPacketListener listener, Object[] vargs) {
+        AbstractBaseS2CPacket p = getS2C(RoundaboutPayloads.S2C.TYPE.id());
+        if (p == null) {
+            return;
+        }
+        p.handle(new PacketArgsS2C(Minecraft.getInstance(), listener, vargs), new FriendlyByteBuf(Unpooled.EMPTY_BUFFER));
+    }
+
+    private static RegistryFriendlyByteBuf asRegistryBuf(FriendlyByteBuf buf) {
+        if (buf instanceof RegistryFriendlyByteBuf registryBuf) {
+            return registryBuf;
+        }
+        throw new IllegalStateException("ItemStack arguments need a play payload buffer, which carries registry access");
     }
 }
